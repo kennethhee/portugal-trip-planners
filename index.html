@@ -580,12 +580,31 @@
 
     .popup-photo {
       width: 100%;
-      height: 130px;
+      height: 150px;
       object-fit: cover;
       border-radius: 6px;
       margin: 6px 0;
       display: block;
       background: var(--surface-subtle);
+    }
+
+    .popup-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--surface-subtle);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .popup-links a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .popup-links a:hover {
+      text-decoration: underline;
     }
 
     .photo-card {
@@ -1492,6 +1511,8 @@
     let state = loadState(activePlanId);
     let activeRegion = "all";
     let selectedDay = null;
+    let openPopupStopId = null;
+    let isRebuildingMap = false;
     let showDayOnly = false;
     let activeTileIdx = 0;
 
@@ -1615,6 +1636,7 @@
       state = loadState(planId);
       activeRegion = "all";
       selectedDay = null;
+      openPopupStopId = null;
       showDayOnly = false;
       document.getElementById("btnDayOnly").classList.remove("active");
 
@@ -1653,6 +1675,7 @@
 
     function renderMap() {
       const plan = currentPlan();
+      isRebuildingMap = true;
       markersLayer.clearLayers();
       routeLayer.clearLayers();
       markerIndex.clear();
@@ -1705,10 +1728,12 @@
           const photoUrl = meta.wiki ? wikiPhotoCache[meta.wiki] : null;
           const photoHtml = photoUrl
             ? `<img class="popup-photo" src="${photoUrl}" alt="${escapeHtml(stop.name)}" loading="lazy" />`
-            : "";
+            : `<div class="popup-photo" style="display:flex;align-items:center;justify-content:center;font-size:0.74rem;color:#5b6472;">Loading photo...</div>`;
           const bookHtml = stop.bookAhead
             ? `<div style="margin-top:4px;font-size:0.72rem;font-weight:700;color:#c85a32;">BOOK AHEAD RECOMMENDED</div>`
             : "";
+          const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.name)}&query_place_id=&center=${stop.lat},${stop.lng}`;
+          const wikiUrl = meta.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(meta.wiki)}` : null;
 
           marker.bindPopup(`
             <div class="popup-day">Day ${d.day} &middot; ${plan.regions[d.region].label}</div>
@@ -1716,10 +1741,22 @@
             ${photoHtml}
             <div class="popup-desc">${escapeHtml(meta.details || stop.desc)}</div>
             ${bookHtml}
-            <div class="popup-coords">${stop.lat.toFixed(4)}, ${stop.lng.toFixed(4)}</div>
-          `, { maxWidth: 270 });
+            <div class="popup-links">
+              <a href="https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lng}" target="_blank" rel="noopener">Google Maps &rarr;</a>
+              ${wikiUrl ? `<a href="${wikiUrl}" target="_blank" rel="noopener">Wikipedia &rarr;</a>` : ""}
+            </div>
+          `, { maxWidth: 300, minWidth: 250 });
 
-          marker.on("click", () => selectDay(d.day, false));
+          marker.on("click", () => {
+            openPopupStopId = stop.id;
+            selectDay(d.day, false, stop.id);
+          });
+
+          marker.on("popupclose", () => {
+            if (!isRebuildingMap && openPopupStopId === stop.id) {
+              openPopupStopId = null;
+            }
+          });
 
           marker.addTo(markersLayer);
           markerIndex.set(stop.id, marker);
@@ -1738,6 +1775,12 @@
           }).addTo(routeLayer);
         }
       }
+
+      isRebuildingMap = false;
+
+      if (openPopupStopId && markerIndex.has(openPopupStopId)) {
+        markerIndex.get(openPopupStopId).openPopup();
+      }
     }
 
     function fitBoundsForDays(days) {
@@ -1751,11 +1794,18 @@
       }
     }
 
-    function selectDay(dayNum, zoomToDay = true) {
+    function selectDay(dayNum, zoomToDay = true, popupStopId = null) {
       selectedDay = dayNum;
+      openPopupStopId = popupStopId;
+      let activeCard = null;
       document.querySelectorAll(".day-card").forEach(el => {
-        el.classList.toggle("selected", Number(el.dataset.day) === dayNum);
+        const match = Number(el.dataset.day) === dayNum;
+        el.classList.toggle("selected", match);
+        if (match) activeCard = el;
       });
+      if (activeCard && !zoomToDay) {
+        activeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
       renderMap();
       if (zoomToDay) {
         const dayObj = currentPlan().itinerary.find(d => d.day === dayNum);
@@ -1765,6 +1815,7 @@
 
     function focusStop(dayNum, stopId) {
       selectedDay = dayNum;
+      openPopupStopId = stopId;
       document.querySelectorAll(".day-card").forEach(el => {
         el.classList.toggle("selected", Number(el.dataset.day) === dayNum);
       });
