@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portugal &amp; Southern Spain 14-Day Trip Planner</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-subtle: #f2f0eb;
+      --border: #e3dfd7;
+      --text: #1c2430;
+      --text-muted: #5b6472;
+      --navy: #1b365d;
+      --terracotta: #c85a32;
+      --sage: #3f6a58;
+      --ochre: #b87d1e;
+      --plum: #6d435a;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(27, 54, 93, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: minmax(420px, 520px) 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 18px 20px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #cfc9be;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-top: 14px;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: 8px;
+    }
+
+    .tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 7px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab.active {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 20px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: #bfb8ab;
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .panel-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 20px 28px;
+    }
+
+    .panel-view {
+      display: none;
+    }
+
+    .panel-view.active {
+      display: block;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .day-card:hover {
+      border-color: #c8c1b4;
+    }
+
+    .day-card.selected {
+      box-shadow: 0 0 0 2px rgba(27, 54, 93, 0.22), var(--shadow);
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .day-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .day-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .day-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .region-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .day-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .day-meta span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: var(--surface-subtle);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .stops-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .stop-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.84rem;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: background 0.12s;
+    }
+
+    .stop-item:hover {
+      background: var(--surface-subtle);
+    }
+
+    .stop-item input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .stop-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stop-name {
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .stop-name:hover {
+      text-decoration: underline;
+      color: var(--navy);
+    }
+
+    .stop-item.done .stop-name,
+    .stop-item.done .stop-desc {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .stop-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .book-tag {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #fbeae4;
+      color: var(--terracotta);
+      vertical-align: middle;
+    }
+
+    .day-notes-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .day-notes-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .day-notes {
+      width: 100%;
+      min-height: 44px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--text);
+      background: #fcfbf9;
+    }
+
+    .day-notes:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #fff;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--sage);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .booking-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--surface-subtle);
+      font-size: 0.83rem;
+    }
+
+    .booking-row:last-child {
+      border-bottom: none;
+    }
+
+    .booking-row input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--sage);
+      cursor: pointer;
+    }
+
+    .booking-row.done .booking-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .booking-title {
+      font-weight: 600;
+    }
+
+    .booking-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .hotel-input {
+      width: 100%;
+      margin-top: 5px;
+      padding: 5px 8px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #fcfbf9;
+    }
+
+    .hotel-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #fff;
+    }
+
+    table.transit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    table.transit-table th,
+    table.transit-table td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--surface-subtle);
+      vertical-align: top;
+    }
+
+    table.transit-table th {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    table.transit-table td.mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    .map-pane {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      background: #e8ecef;
+    }
+
+    #map {
+      height: 100%;
+      width: 100%;
+      z-index: 1;
+    }
+
+    .map-toolbar {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 500;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .map-btn {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .map-btn:hover {
+      background: #fff;
+      border-color: var(--navy);
+    }
+
+    .map-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .map-legend {
+      position: absolute;
+      bottom: 20px;
+      right: 14px;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      font-size: 0.74rem;
+    }
+
+    .legend-title {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .legend-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .custom-pin {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s;
+    }
+
+    .custom-pin.highlight {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.35), 0 3px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px;
+      font-family: var(--font-sans);
+    }
+
+    .popup-day {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .popup-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 2px 0 4px;
+    }
+
+    .popup-desc {
+      font-size: 0.8rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .popup-coords {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .popup-photo {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin: 6px 0;
+      display: block;
+      background: var(--surface-subtle);
+    }
+
+    /* Photos & Guide Cards */
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .photo-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 175px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .photo-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .photo-card:hover .photo-img-wrap img {
+      transform: scale(1.02);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .photo-badge-row {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .photo-day-pill {
+      background: rgba(28, 36, 48, 0.82);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .photo-body {
+      padding: 12px 14px 14px;
+    }
+
+    .photo-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .photo-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .photo-desc {
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .photo-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .photo-link {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .photo-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 920px) {
+      .app {
+        grid-template-columns: 1fr;
+        grid-template-rows: 42vh 58vh;
+      }
+      .map-pane {
+        grid-row: 1;
+        height: 42vh;
+      }
+      .sidebar {
+        grid-row: 2;
+        height: 58vh;
+        border-right: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    @media print {
+      .app { display: block; height: auto; overflow: visible; }
+      .map-pane, .header-actions, .tabs, .filters { display: none !important; }
+      .sidebar { height: auto; border: none; }
+      .panel-content { overflow: visible; padding: 0; }
+      .panel-view { display: block !important; margin-bottom: 20px; }
+      .day-card, .photo-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="header">
+        <div class="header-top">
+          <div>
+            <h1 class="title">Portugal &amp; Southern Spain (14d)</h1>
+            <div class="subtitle">OPO -> Douro -> Obidos -> Lisbon/Sintra -> Seville -> Ronda -> Granada -> AGP</div>
+          </div>
+          <div class="header-actions">
+            <a class="btn" href="index.html" style="text-decoration:none;">All Plans</a>
+            <button class="btn" id="btnExport" title="Export saved notes and checklist as JSON">Export</button>
+            <button class="btn" id="btnPrint" title="Print itinerary">Print</button>
+            <button class="btn" id="btnReset" title="Reset checkboxes and notes">Reset</button>
+          </div>
+        </div>
+
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="itinerary">Itinerary</button>
+          <button class="tab" data-tab="photos">Photos &amp; Guide</button>
+          <button class="tab" data-tab="bookings">Bookings</button>
+          <button class="tab" data-tab="transit">Transit</button>
+        </nav>
+      </header>
+
+      <div class="filters" id="regionFilters"></div>
+
+      <main class="panel-content">
+        <section class="panel-view active" id="view-itinerary"></section>
+        <section class="panel-view" id="view-photos"></section>
+        <section class="panel-view" id="view-bookings"></section>
+        <section class="panel-view" id="view-transit"></section>
+      </main>
+    </aside>
+
+    <section class="map-pane">
+      <div class="map-toolbar">
+        <button class="map-btn" id="btnFitAll">Fit All</button>
+        <button class="map-btn" id="btnZoomPT">Portugal</button>
+        <button class="map-btn" id="btnZoomES">Andalusia</button>
+        <button class="map-btn" id="btnDayOnly">Selected Day Only</button>
+        <button class="map-btn" id="btnTileToggle">Map: Topo</button>
+      </div>
+      <div id="map"></div>
+      <div class="map-legend" id="mapLegend"></div>
+    </section>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script>
+    const STORAGE_KEY = "portugal_spain_trip_planner_v1";
+
+    const REGIONS = {
+      douro:   { label: "Douro Valley",    color: "#6d435a", country: "PT" },
+      lisbon:  { label: "Obidos & Lisbon", color: "#1b365d", country: "PT" },
+      seville: { label: "Seville",         color: "#b87d1e", country: "ES" },
+      ronda:   { label: "Ronda & Gorges",  color: "#c85a32", country: "ES" },
+      granada: { label: "Granada & Sierra",color: "#3f6a58", country: "ES" }
+    };
+
+    const ITINERARY = [
+      {
+        day: 1,
+        region: "douro",
+        base: "Douro Valley (Night 1/3)",
+        title: "Arrive Porto & Scenic Drive into Douro",
+        transit: "Arrive OPO -> Pinhao quinta (1h30m drive via N222)",
+        stops: [
+          { id: "d1-s1", name: "Porto Airport (OPO)", lat: 41.2481, lng: -8.6814, desc: "Pick up rental car for Days 1-4 (drop in Lisbon) and drive east into wine country." },
+          { id: "d1-s2", name: "Peso da Regua & N222 Drive", lat: 41.1631, lng: -7.7897, desc: "27 km riverside drive along terraced schist vineyards to Pinhao." },
+          { id: "d1-s3", name: "Pinhao Valley Quinta", lat: 41.1897, lng: -7.5476, desc: "Check into a quiet vineyard estate and unwind over sunset." }
+        ]
+      },
+      {
+        day: 2,
+        region: "douro",
+        base: "Douro Valley (Night 2/3)",
+        title: "Vineyard Trails, Miradouros & Quintas",
+        transit: "Short scenic drives (15-25m)",
+        stops: [
+          { id: "d2-s1", name: "Miradouro de Sao Leonardo de Galafura", lat: 41.1753, lng: -7.6745, desc: "Sweeping 560m viewpoint high above a bend in the Douro River." },
+          { id: "d2-s2", name: "Quinta Walk & Wine Tasting", lat: 41.1904, lng: -7.5425, desc: "Terraced vineyard walk and seated small-estate tasting (e.g., Quinta do Crasto or Bomfim).", bookAhead: true },
+          { id: "d2-s3", name: "Miradouro de Casal de Loivos", lat: 41.2015, lng: -7.5529, desc: "Golden-hour hilltop overlook right above Pinhao." }
+        ]
+      },
+      {
+        day: 3,
+        region: "douro",
+        base: "Douro Valley (Night 3/3)",
+        title: "Rabelo River Boat & Tua Nature Park",
+        transit: "30m scenic drive or boat",
+        stops: [
+          { id: "d3-s1", name: "Pinhao Rabelo River Boat", lat: 41.1886, lng: -7.5484, desc: "Peaceful 1-2h morning cruise along the quietest stretch of the Douro." },
+          { id: "d3-s2", name: "Foz Tua & Vale do Tua Nature Park", lat: 41.2102, lng: -7.4285, desc: "Quiet granite canyons, olive groves, and a slow riverside lunch." }
+        ]
+      },
+      {
+        day: 4,
+        region: "lisbon",
+        base: "Lisbon (Night 1/3)",
+        title: "Douro -> Obidos Walled Town -> Lisbon",
+        transit: "3h00m drive to Obidos -> 1h05m to Lisbon (drop car)",
+        stops: [
+          { id: "d4-s1", name: "Obidos Medieval Walled Town", lat: 39.3606, lng: -9.1567, desc: "Zero-backtrack stop en route south: whitewashed lanes, castle ramparts walk, bookshops, and ginjinha." },
+          { id: "d4-s2", name: "Alfama & Miradouro da Graca", lat: 38.7166, lng: -9.1314, desc: "Drop car in Lisbon, check into a quiet neighborhood, and catch sunset over the Tagus." }
+        ]
+      },
+      {
+        day: 5,
+        region: "lisbon",
+        base: "Lisbon (Night 2/3)",
+        title: "Sintra Forests, Palaces & Wild Coast",
+        transit: "40m train from Rossio to Sintra",
+        stops: [
+          { id: "d5-s1", name: "Quinta da Regaleira (Sintra)", lat: 38.7963, lng: -9.3960, desc: "Mossy gardens, grottos, forest paths, and the spiral Initiation Well.", bookAhead: true },
+          { id: "d5-s2", name: "Pena Palace or Moorish Castle", lat: 38.7876, lng: -9.3906, desc: "Book first slot for Pena Palace, or walk the quieter stone ramparts of the Moorish Castle above the forest.", bookAhead: true },
+          { id: "d5-s3", name: "Cabo da Roca & Cascais Coast", lat: 38.7804, lng: -9.4991, desc: "Westernmost cliffs of mainland Europe, then seaside dinner in Cascais and coastal train back." }
+        ]
+      },
+      {
+        day: 6,
+        region: "lisbon",
+        base: "Lisbon (Night 3/3)",
+        title: "Chill Lisbon: Belem, Gardens & Sunset",
+        transit: "Tram 15E / Walking",
+        stops: [
+          { id: "d6-s1", name: "Belem Waterfront & Jeronimos", lat: 38.6979, lng: -9.2067, desc: "Morning riverfront walk, Pasteis de Belem, and optional monastery cloisters.", bookAhead: true },
+          { id: "d6-s2", name: "Principe Real Botanical Garden", lat: 38.7163, lng: -9.1489, desc: "Shaded 19th-century botanical sanctuary and laid-back cafes." },
+          { id: "d6-s3", name: "Miradouro de Santa Catarina", lat: 38.7095, lng: -9.1477, desc: "Local sunset terrace looking down the river to the 25 de Abril Bridge." }
+        ]
+      },
+      {
+        day: 7,
+        region: "seville",
+        base: "Seville (Night 1/3)",
+        title: "Fly Lisbon -> Seville & Plaza de Espana",
+        transit: "1h05m direct flight LIS -> SVQ + 20m taxi",
+        stops: [
+          { id: "d7-s1", name: "Seville Airport (SVQ)", lat: 37.4180, lng: -5.8931, desc: "Quick hop across the border — skips a 9h rail detour via Madrid. No car needed in Seville." },
+          { id: "d7-s2", name: "Barrio Santa Cruz", lat: 37.3860, lng: -5.9896, desc: "Orange-tree plazas, whitewashed courtyards, and car-free pedestrian alleys." },
+          { id: "d7-s3", name: "Plaza de Espana & Maria Luisa Park", lat: 37.3772, lng: -5.9869, desc: "Golden-hour stroll along tiled canal bridges and shaded park avenues." }
+        ]
+      },
+      {
+        day: 8,
+        region: "seville",
+        base: "Seville (Night 2/3)",
+        title: "Real Alcazar Gardens & Triana",
+        transit: "Walking",
+        stops: [
+          { id: "d8-s1", name: "Real Alcazar of Seville", lat: 37.3831, lng: -5.9902, desc: "Moorish-Mudejar royal palace and sprawling tranquil palm/citrus gardens.", bookAhead: true },
+          { id: "d8-s2", name: "Triana Riverfront & Tapas", lat: 37.3842, lng: -6.0040, desc: "Cross Isabel II Bridge for ceramics, riverside drinks, and relaxed evening tapas." }
+        ]
+      },
+      {
+        day: 9,
+        region: "seville",
+        base: "Seville (Night 3/3)",
+        title: "Slow Seville: Courtyards & Flamenco",
+        transit: "Walking (rest day pace)",
+        stops: [
+          { id: "d9-s1", name: "Casa de Pilatos & Las Setas", lat: 37.3900, lng: -5.9871, desc: "Quiet 16th-century tiled palace gardens, followed by rooftop sunset views at Metropol Parasol." },
+          { id: "d9-s2", name: "Intimate Flamenco Evening", lat: 37.3879, lng: -5.9935, desc: "Small-venue tablao (e.g., Casa de la Memoria) — book a couple days ahead." }
+        ]
+      },
+      {
+        day: 10,
+        region: "ronda",
+        base: "Ronda / White Villages (Night 1/2)",
+        title: "Drive to Zahara de la Sierra & Ronda",
+        transit: "Pick up car in Seville -> 1h45m scenic mountain drive",
+        stops: [
+          { id: "d10-s1", name: "Zahara de la Sierra", lat: 36.8405, lng: -5.3906, desc: "Quiet whitewashed hilltop village perched above a bright turquoise reservoir inside Grazalema Natural Park." },
+          { id: "d10-s2", name: "Ronda & Puente Nuevo Gorge", lat: 36.7406, lng: -5.1659, desc: "18th-century stone bridge spanning the 120m El Tajo canyon — peaceful once day-trippers leave at dusk." }
+        ]
+      },
+      {
+        day: 11,
+        region: "ronda",
+        base: "Ronda / White Villages (Night 2/2)",
+        title: "Hike #1: El Caminito del Rey & White Villages",
+        transit: "1h00m drive from Ronda to Ardales/El Chorro",
+        stops: [
+          { id: "d11-s1", name: "El Caminito del Rey", lat: 36.9159, lng: -4.7728, desc: "Spectacular, mostly flat 8 km cliffside boardwalk pinned to a 100m limestone gorge. Book tickets weeks ahead.", bookAhead: true },
+          { id: "d11-s2", name: "Sierra de Grazalema / Setenil", lat: 36.8639, lng: -5.1815, desc: "Slow afternoon coffee under rock-overhang houses in Setenil or mountain views back toward Ronda." }
+        ]
+      },
+      {
+        day: 12,
+        region: "granada",
+        base: "Granada (Night 1/2)",
+        title: "Drive to Granada, Alhambra & Albaicin",
+        transit: "2h00m scenic drive east from Ronda",
+        stops: [
+          { id: "d12-s1", name: "Alhambra & Generalife Gardens", lat: 37.1761, lng: -3.5881, desc: "Nasrid palaces, reflecting pools, and terraced hillside gardens beneath the Sierra Nevada. Book 2-3 months ahead.", bookAhead: true },
+          { id: "d12-s2", name: "Albaicin & Mirador de San Nicolas", lat: 37.1810, lng: -3.5926, desc: "Quiet cobbled Moorish hillside quarter with the classic sunset view across to the Alhambra." }
+        ]
+      },
+      {
+        day: 13,
+        region: "granada",
+        base: "Granada (Night 2/2)",
+        title: "Chill Nature Day: Las Alpujarras (Sierra Nevada)",
+        transit: "1h15m mountain drive south of Granada",
+        stops: [
+          { id: "d13-s1", name: "Las Alpujarras (Pampaneira & Capileira)", lat: 36.9403, lng: -3.3612, desc: "Peaceful white mountain villages on the southern flank of Sierra Nevada — optional gentle valley walk between villages and long mountain lunch." }
+        ]
+      },
+      {
+        day: 14,
+        region: "granada",
+        base: "Departure",
+        title: "Drive to Malaga Airport (AGP) & Fly Home",
+        transit: "1h30m easy motorway drive from Granada to AGP",
+        stops: [
+          { id: "d14-s1", name: "Malaga Airport (AGP)", lat: 36.6749, lng: -4.4991, desc: "Drop rental car at AGP for your flight home." }
+        ]
+      }
+    ];
+
+    const STOP_WIKI = {
+      "d1-s1": { wiki: "Francisco_Sá_Carneiro_Airport", details: "Porto's compact international airport and the quickest gateway straight east onto the A4 highway into the Douro Valley." },
+      "d1-s2": { wiki: "Peso_da_Régua", details: "The historic heart of the Douro wine region; from here, the N222 hugs the river through 27 km of hand-terraced schist vineyards to Pinhao." },
+      "d1-s3": { wiki: "Pinhão_railway_station", details: "A tiny riverside village surrounded by steep hillside quintas — silent mornings, vineyard trails, and golden-hour views over the Douro." },
+      "d2-s1": { wiki: "Alto_Douro_Wine_Region", details: "One of the highest, quietest viewpoints in the valley (560m), looking straight down into a sweeping bend of terraced vineyards." },
+      "d2-s2": { wiki: "Douro_DOC", details: "Family-run Douro estates where you can pair a slow vineyard walk with a seated tasting of dry reds, crisp whites, and vintage Ports." },
+      "d2-s3": { wiki: "Douro", details: "Perched in a whitewashed hilltop village 10 minutes above Pinhao — widely considered the finest sunset panorama in the Douro Valley." },
+      "d3-s1": { wiki: "Rabelo_boat", details: "Traditional flat-bottomed wooden boats originally built to haul Port barrels downriver — a calm 1-2h cruise past roadless estates." },
+      "d3-s2": { wiki: "Tua_River", details: "Protected regional nature park where the Tua meets the Douro: quiet granite gorges, olive groves, and far fewer visitors than the central valley." },
+      "d4-s1": { wiki: "Óbidos,_Portugal", details: "A compact, completely walled medieval hilltop town right on the route from Douro to Lisbon — cobblestone lanes, flower-draped whitewashed houses, castle rampart views, and cherry ginjinha." },
+      "d4-s2": { wiki: "Alfama", details: "Lisbon's oldest hillside quarter — Moorish alleys, tile facades, pine-shaded miradouros, and traditional Fado houses." },
+      "d5-s1": { wiki: "Quinta_da_Regaleira", details: "A romantic 19th-century UNESCO estate in Sintra's cool forested hills, famous for mossy botanical gardens, hidden tunnels, and the spiral Initiation Well." },
+      "d5-s2": { wiki: "Pena_Palace", details: "Colorful hilltop Romanticist palace above Sintra's misty forests — book the first morning slot to beat crowds, or opt for the quieter Moorish Castle ramparts next door." },
+      "d5-s3": { wiki: "Cabo_da_Roca", details: "Mainland Europe's westernmost headland: 140m granite cliffs and lighthouse above the Atlantic, paired with a breezy evening in Cascais." },
+      "d6-s1": { wiki: "Jerónimos_Monastery", details: "16th-century UNESCO masterpiece of ornate Manueline limestone carving along the Tagus riverfront, steps from the original Pasteis de Belem." },
+      "d6-s2": { wiki: "Lisbon_Botanical_Garden", details: "A tranquil 19th-century hilltop botanical sanctuary tucked beside Principe Real's leafy plaza and independent cafes." },
+      "d6-s3": { wiki: "25_de_Abril_Bridge", details: "A relaxed local sunset terrace looking straight down the Tagus River toward Lisbon's iconic red suspension bridge." },
+      "d7-s1": { wiki: "Seville_Airport", details: "Direct 1h flight from Lisbon into Andalusia, avoiding a 9-hour train detour via Madrid." },
+      "d7-s2": { wiki: "Santa_Cruz,_Seville", details: "Seville's historic Jewish quarter: car-free whitewashed alleys, shaded orange-tree squares, and tucked-away tapas bars." },
+      "d7-s3": { wiki: "Plaza_de_España,_Seville", details: "Sweeping semi-circular Renaissance Revival pavilion framed by tiled provincial alcoves, canal bridges, and lush Maria Luisa Park." },
+      "d8-s1": { wiki: "Alcázar_of_Seville", details: "Europe's oldest royal palace still in use — intricate Moorish-Mudejar courtyards surrounded by expansive, peaceful palm and citrus gardens." },
+      "d8-s2": { wiki: "Triana,_Seville", details: "Seville's traditional riverside neighborhood across the Guadalquivir, famous for hand-painted ceramics, flamenco roots, and unhurried evening tapas." },
+      "d9-s1": { wiki: "Casa_de_Pilatos", details: "An uncrowded 16th-century Andalusian palace with lush courtyard gardens and azulejo tilework, paired with sunset views from Las Setas." },
+      "d9-s2": { wiki: "Flamenco", details: "Experience authentic, unamplified Andalusian flamenco in an intimate small courtyard venue rather than a large tourist hall." },
+      "d10-s1": { wiki: "Zahara_de_la_Sierra", details: "One of Andalusia's most striking white villages (pueblos blancos), crowned by a Moorish tower overlooking a bright turquoise mountain reservoir." },
+      "d10-s2": { wiki: "Puente_Nuevo", details: "Ronda's dramatic 120m stone bridge spanning the El Tajo gorge — staying overnight lets you enjoy the quiet cliffs and old town after day-trippers depart." },
+      "d11-s1": { wiki: "Caminito_del_Rey", details: "A thrilling yet mostly flat 8 km wooden boardwalk pinned to the sheer limestone walls of the El Chorro gorge — one of Spain's best half-day nature walks." },
+      "d11-s2": { wiki: "Sierra_de_Grazalema_Natural_Park", details: "Limestone peaks, rare Spanish fir forests, griffon vultures, and quiet rock-carved white villages like Setenil de las Bodegas." },
+      "d12-s1": { wiki: "Alhambra", details: "Granada's breathtaking hilltop Nasrid palace complex and Generalife water gardens set against the snow-dusted Sierra Nevada mountains." },
+      "d12-s2": { wiki: "Albaicín", details: "UNESCO-listed hillside maze of cobbled lanes, jasmine-scented carmenes (walled gardens), and the iconic Mirador de San Nicolas sunset view." },
+      "d13-s1": { wiki: "Alpujarras", details: "Quiet, whitewashed Berber-style mountain villages (Pampaneira, Bubion, Capileira) terraced across the sunny southern slopes of the Sierra Nevada — ideal for a gentle valley walk." },
+      "d14-s1": { wiki: "Málaga_Airport", details: "Major international hub 1h30m from Granada with easy rental car drop-off right at the terminal." }
+    };
+
+    const BOOKINGS = [
+      { id: "bk-alhambra", title: "Alhambra & Nasrid Palaces (Granada)", sub: "Day 12 — Book 2-3 months ahead (sells out fastest of anything on this trip)" },
+      { id: "bk-caminito", title: "El Caminito del Rey Tickets", sub: "Day 11 — Book 4-8 weeks ahead via official site (timed entry + shuttle)" },
+      { id: "bk-alcazar", title: "Real Alcazar of Seville", sub: "Day 8 — Book timed entry 2-4 weeks ahead" },
+      { id: "bk-flight-svq", title: "Direct Flight: Lisbon (LIS) -> Seville (SVQ)", sub: "Day 7 — ~1h05m (TAP / Ryanair / Vueling)" },
+      { id: "bk-car-pt", title: "Car Rental #1: Portugal (Days 1-4)", sub: "Pick up OPO, drop off in Lisbon after Obidos stop" },
+      { id: "bk-car-es", title: "Car Rental #2: Andalusia (Days 10-14)", sub: "Pick up Seville (Santa Justa/Airport), drop off Malaga Airport (AGP)" },
+      { id: "bk-sintra", title: "Quinta da Regaleira / Pena Palace (Sintra)", sub: "Day 5 — Timed entry slots" },
+      { id: "bk-douro", title: "Douro Valley Quinta Stay & Tastings", sub: "Days 1-3 — Reserve small family estates ahead" }
+    ];
+
+    const STAYS = [
+      { id: "stay-douro", label: "Douro Valley — Pinhao Quinta (Nights 1-3)", placeholder: "Vineyard quinta confirmation" },
+      { id: "stay-lisbon", label: "Lisbon (Nights 4-6)", placeholder: "Quiet neighborhood (Principe Real, Graca, or Santos)" },
+      { id: "stay-seville", label: "Seville (Nights 7-9)", placeholder: "Santa Cruz, El Arenal, or Triana hotel" },
+      { id: "stay-ronda", label: "Ronda / White Villages (Nights 10-11)", placeholder: "Gorge-view hotel or countryside cortijo" },
+      { id: "stay-granada", label: "Granada (Nights 12-13)", placeholder: "Albaicin or Realejo boutique stay" }
+    ];
+
+    const TRANSIT_LEGS = [
+      { leg: "OPO -> Douro Valley", car: "1h 30m (A4/N222)", alt: "2h 20m train", rec: "Car (for quintas)" },
+      { leg: "Douro -> Obidos -> Lisbon", car: "3h 00m + 1h 05m", alt: "No direct train", rec: "Car, drop in Lisbon" },
+      { leg: "Lisbon -> Sintra & Coast", car: "40m (tight parking)", alt: "40m CP Rossio train", rec: "Train" },
+      { leg: "Lisbon (LIS) -> Seville (SVQ)", car: "4h 45m (cross-border fee)", alt: "1h 05m direct flight", rec: "Direct flight" },
+      { leg: "Seville -> Zahara -> Ronda", car: "1h 45m scenic", alt: "2h 15m bus", rec: "Car (Days 10-14)" },
+      { leg: "Ronda -> Caminito del Rey", car: "1h 00m", alt: "Limited transit", rec: "Car" },
+      { leg: "Ronda -> Granada", car: "2h 00m", alt: "2h 30m train/bus", rec: "Car" },
+      { leg: "Granada -> Malaga (AGP)", car: "1h 30m (A-92)", alt: "1h 45m bus", rec: "Car, drop at AGP" }
+    ];
+
+    // State
+    let state = loadState();
+    let activeRegion = "all";
+    let selectedDay = null;
+    let showDayOnly = false;
+    let activeTileIdx = 0;
+    const wikiPhotoCache = {};
+
+    function defaultState() {
+      return { checkedStops: {}, checkedBookings: {}, dayNotes: {}, stays: {} };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    // Map Setup (Keyless Free Tile Layers)
+    const map = L.map("map", { zoomControl: true }).setView([38.8, -6.8], 6);
+
+    const TILE_LAYERS = [
+      {
+        label: "Map: Topo",
+        layer: L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+          { attribution: "Tiles &copy; Esri", maxZoom: 19 }
+        )
+      },
+      {
+        label: "Map: Streets",
+        layer: L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+          { attribution: "Tiles &copy; Esri", maxZoom: 19 }
+        )
+      },
+      {
+        label: "Map: OSM",
+        layer: L.tileLayer(
+          "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+          { attribution: "&copy; OpenStreetMap contributors", maxZoom: 19 }
+        )
+      },
+      {
+        label: "Map: Satellite",
+        layer: L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          { attribution: "Tiles &copy; Esri", maxZoom: 19 }
+        )
+      }
+    ];
+
+    TILE_LAYERS[0].layer.addTo(map);
+
+    const markersLayer = L.layerGroup().addTo(map);
+    const routeLayer = L.layerGroup().addTo(map);
+    const markerIndex = new Map();
+
+    const LAND_ROUTES = [
+      // Portugal: OPO -> Douro -> Obidos -> Lisbon -> Sintra
+      [
+        [41.2481, -8.6814],
+        [41.1631, -7.7897],
+        [41.1897, -7.5476],
+        [41.2102, -7.4285],
+        [41.1897, -7.5476],
+        [39.3606, -9.1567],
+        [38.7166, -9.1314],
+        [38.7963, -9.3960],
+        [38.7804, -9.4991],
+        [38.7166, -9.1314]
+      ],
+      // Andalusia: Seville -> Zahara -> Ronda -> Caminito -> Granada -> Alpujarras -> Malaga
+      [
+        [37.4180, -5.8931],
+        [37.3831, -5.9902],
+        [36.8405, -5.3906],
+        [36.7406, -5.1659],
+        [36.9159, -4.7728],
+        [36.7406, -5.1659],
+        [37.1761, -3.5881],
+        [36.9403, -3.3612],
+        [37.1761, -3.5881],
+        [36.6749, -4.4991]
+      ]
+    ];
+
+    const FLIGHT_ROUTES = [
+      [[38.7166, -9.1314], [37.4180, -5.8931]] // LIS -> SVQ
+    ];
+
+    async function fetchAllWikiPhotos() {
+      const titles = [...new Set(Object.values(STOP_WIKI).map(x => x.wiki).filter(Boolean))];
+      const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(titles.join("|"))}&prop=pageimages&pithumbsize=640&redirects=1&format=json&origin=*`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        const pages = data?.query?.pages || {};
+        const normMap = {};
+        (data?.query?.normalized || []).forEach(n => { normMap[n.from] = n.to; });
+        const redirMap = {};
+        (data?.query?.redirects || []).forEach(r => { redirMap[r.from] = r.to; });
+
+        const titleToImg = {};
+        Object.values(pages).forEach(p => {
+          if (p.thumbnail && p.thumbnail.source) titleToImg[p.title] = p.thumbnail.source;
+        });
+
+        titles.forEach(rawTitle => {
+          let t = rawTitle.replace(/_/g, " ");
+          if (normMap[rawTitle]) t = normMap[rawTitle];
+          if (normMap[t]) t = normMap[t];
+          if (redirMap[t]) t = redirMap[t];
+          if (titleToImg[t]) wikiPhotoCache[rawTitle] = titleToImg[t];
+        });
+
+        renderPhotos();
+        renderMap();
+      } catch {}
+    }
+
+    function renderMap() {
+      markersLayer.clearLayers();
+      routeLayer.clearLayers();
+      markerIndex.clear();
+
+      LAND_ROUTES.forEach(coords => {
+        L.polyline(coords, {
+          color: "#1b365d",
+          weight: 2.5,
+          opacity: showDayOnly && selectedDay ? 0.16 : 0.5,
+          dashArray: "5 5"
+        }).addTo(routeLayer);
+      });
+
+      FLIGHT_ROUTES.forEach(coords => {
+        L.polyline(coords, {
+          color: "#c85a32",
+          weight: 2.2,
+          opacity: showDayOnly && selectedDay ? 0.15 : 0.6,
+          dashArray: "2 8"
+        }).addTo(routeLayer);
+      });
+
+      const visibleDays = ITINERARY.filter(d => {
+        if (activeRegion !== "all" && d.region !== activeRegion) return false;
+        if (showDayOnly && selectedDay && d.day !== selectedDay) return false;
+        return true;
+      });
+
+      const dayCoords = [];
+
+      visibleDays.forEach(d => {
+        const regionColor = REGIONS[d.region].color;
+        const isSelected = selectedDay === d.day;
+
+        d.stops.forEach(stop => {
+          const icon = L.divIcon({
+            className: "",
+            html: `<div class="custom-pin ${isSelected ? "highlight" : ""}" style="background:${regionColor}">${d.day}</div>`,
+            iconSize: [26, 26],
+            iconAnchor: [13, 13],
+            popupAnchor: [0, -14]
+          });
+
+          const marker = L.marker([stop.lat, stop.lng], {
+            icon,
+            zIndexOffset: isSelected ? 600 : 100
+          });
+
+          const meta = STOP_WIKI[stop.id] || {};
+          const photoUrl = meta.wiki ? wikiPhotoCache[meta.wiki] : null;
+          const photoHtml = photoUrl
+            ? `<img class="popup-photo" src="${photoUrl}" alt="${escapeHtml(stop.name)}" loading="lazy" />`
+            : "";
+          const bookHtml = stop.bookAhead
+            ? `<div style="margin-top:4px;font-size:0.72rem;font-weight:700;color:#c85a32;">BOOK AHEAD RECOMMENDED</div>`
+            : "";
+
+          marker.bindPopup(`
+            <div class="popup-day">Day ${d.day} &middot; ${REGIONS[d.region].label}</div>
+            <div class="popup-title">${escapeHtml(stop.name)}</div>
+            ${photoHtml}
+            <div class="popup-desc">${escapeHtml(meta.details || stop.desc)}</div>
+            ${bookHtml}
+            <div class="popup-coords">${stop.lat.toFixed(4)}, ${stop.lng.toFixed(4)}</div>
+          `, { maxWidth: 270 });
+
+          marker.on("click", () => selectDay(d.day, false));
+
+          marker.addTo(markersLayer);
+          markerIndex.set(stop.id, marker);
+
+          if (isSelected) dayCoords.push([stop.lat, stop.lng]);
+        });
+      });
+
+      if (dayCoords.length > 1) {
+        const selObj = ITINERARY.find(x => x.day === selectedDay);
+        L.polyline(dayCoords, {
+          color: REGIONS[selObj.region].color,
+          weight: 3.5,
+          opacity: 0.9
+        }).addTo(routeLayer);
+      }
+    }
+
+    function fitBoundsForDays(days) {
+      const pts = [];
+      days.forEach(d => d.stops.forEach(s => pts.push([s.lat, s.lng])));
+      if (!pts.length) return;
+      if (pts.length === 1) {
+        map.flyTo(pts[0], 13, { duration: 0.6 });
+      } else {
+        map.flyToBounds(pts, { padding: [50, 50], maxZoom: 13, duration: 0.6 });
+      }
+    }
+
+    function selectDay(dayNum, zoomToDay = true) {
+      selectedDay = dayNum;
+      document.querySelectorAll(".day-card").forEach(el => {
+        el.classList.toggle("selected", Number(el.dataset.day) === dayNum);
+      });
+      renderMap();
+      if (zoomToDay) {
+        const dayObj = ITINERARY.find(d => d.day === dayNum);
+        if (dayObj) fitBoundsForDays([dayObj]);
+      }
+    }
+
+    function focusStop(dayNum, stopId) {
+      selectedDay = dayNum;
+      document.querySelectorAll(".day-card").forEach(el => {
+        el.classList.toggle("selected", Number(el.dataset.day) === dayNum);
+      });
+      renderMap();
+      const marker = markerIndex.get(stopId);
+      if (marker) {
+        map.flyTo(marker.getLatLng(), 14, { duration: 0.55 });
+        marker.openPopup();
+      }
+    }
+
+    function renderFilters() {
+      const container = document.getElementById("regionFilters");
+      const chips = [
+        `<button class="chip ${activeRegion === "all" ? "active" : ""}" data-region="all">All (14d)</button>`
+      ];
+      Object.entries(REGIONS).forEach(([key, r]) => {
+        chips.push(
+          `<button class="chip ${activeRegion === key ? "active" : ""}" data-region="${key}">
+            <span class="dot" style="background:${r.color}"></span>${r.label}
+          </button>`
+        );
+      });
+      container.innerHTML = chips.join("");
+
+      container.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeRegion = btn.dataset.region;
+          selectedDay = null;
+          renderFilters();
+          renderItinerary();
+          renderPhotos();
+          renderMap();
+          const filtered = activeRegion === "all"
+            ? ITINERARY
+            : ITINERARY.filter(d => d.region === activeRegion);
+          fitBoundsForDays(filtered);
+        });
+      });
+    }
+
+    function renderLegend() {
+      const el = document.getElementById("mapLegend");
+      const items = Object.values(REGIONS).map(r => `
+        <div class="legend-item">
+          <span class="dot" style="background:${r.color}"></span>
+          <span>${r.label}</span>
+        </div>
+      `).join("");
+      el.innerHTML = `<div class="legend-title">Regions</div>${items}`;
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById("view-itinerary");
+      const days = activeRegion === "all"
+        ? ITINERARY
+        : ITINERARY.filter(d => d.region === activeRegion);
+
+      container.innerHTML = days.map(d => {
+        const r = REGIONS[d.region];
+        const stopsHtml = d.stops.map(s => {
+          const checked = !!state.checkedStops[s.id];
+          return `
+            <li class="stop-item ${checked ? "done" : ""}" data-stop-id="${s.id}">
+              <input type="checkbox" ${checked ? "checked" : ""} data-stop-check="${s.id}" aria-label="Mark ${escapeHtml(s.name)} done" />
+              <div class="stop-main">
+                <div>
+                  <span class="stop-name" data-focus-day="${d.day}" data-focus-stop="${s.id}">${escapeHtml(s.name)}</span>
+                  ${s.bookAhead ? `<span class="book-tag">Book ahead</span>` : ""}
+                </div>
+                <div class="stop-desc">${escapeHtml(s.desc)}</div>
+              </div>
+            </li>
+          `;
+        }).join("");
+
+        const noteVal = state.dayNotes[d.day] || "";
+
+        return `
+          <article class="day-card ${selectedDay === d.day ? "selected" : ""}" data-day="${d.day}" style="border-left-color:${r.color}">
+            <div class="day-header">
+              <div class="day-title-group">
+                <span class="day-num">Day ${d.day}</span>
+                <h2 class="day-title">${escapeHtml(d.title)}</h2>
+              </div>
+              <span class="region-badge" style="background:${r.color}">${r.label}</span>
+            </div>
+            <div class="day-meta">
+              <span>${escapeHtml(d.base)}</span>
+              <span>${escapeHtml(d.transit)}</span>
+            </div>
+            <ul class="stops-list">${stopsHtml}</ul>
+            <div class="day-notes-wrap">
+              <label class="day-notes-label" for="note-${d.day}">Personal Notes / Confirmations</label>
+              <textarea class="day-notes" id="note-${d.day}" data-note-day="${d.day}" placeholder="Add flight times, restaurant picks, or hotel details...">${escapeHtml(noteVal)}</textarea>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".day-card").forEach(card => {
+        card.addEventListener("click", e => {
+          if (e.target.closest("input, textarea, .stop-name")) return;
+          selectDay(Number(card.dataset.day), true);
+        });
+      });
+
+      container.querySelectorAll(".stop-name").forEach(el => {
+        el.addEventListener("click", e => {
+          e.stopPropagation();
+          focusStop(Number(el.dataset.focusDay), el.dataset.focusStop);
+        });
+      });
+
+      container.querySelectorAll("[data-stop-check]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.checkedStops[cb.dataset.stopCheck] = cb.checked;
+          saveState();
+          cb.closest(".stop-item").classList.toggle("done", cb.checked);
+        });
+      });
+
+      container.querySelectorAll("[data-note-day]").forEach(ta => {
+        ta.addEventListener("input", () => {
+          state.dayNotes[ta.dataset.noteDay] = ta.value;
+          saveState();
+        });
+      });
+    }
+
+    function renderPhotos() {
+      const container = document.getElementById("view-photos");
+      const days = activeRegion === "all"
+        ? ITINERARY
+        : ITINERARY.filter(d => d.region === activeRegion);
+
+      const cards = [];
+      days.forEach(d => {
+        const r = REGIONS[d.region];
+        d.stops.forEach(stop => {
+          if (stop.name.includes("Airport")) return;
+          const meta = STOP_WIKI[stop.id] || {};
+          const imgUrl = meta.wiki ? wikiPhotoCache[meta.wiki] : null;
+          const wikiLink = meta.wiki
+            ? `https://en.wikipedia.org/wiki/${encodeURIComponent(meta.wiki)}`
+            : null;
+
+          cards.push(`
+            <article class="photo-card">
+              <div class="photo-img-wrap">
+                ${imgUrl
+                  ? `<img src="${imgUrl}" alt="${escapeHtml(stop.name)}" loading="lazy" />`
+                  : `<div class="photo-placeholder">Loading photo...</div>`}
+                <div class="photo-badge-row">
+                  <span class="photo-day-pill">Day ${d.day}</span>
+                  <span class="region-badge" style="background:${r.color}">${r.label}</span>
+                </div>
+              </div>
+              <div class="photo-body">
+                <div class="photo-title-row">
+                  <h3 class="photo-title">${escapeHtml(stop.name)}</h3>
+                  ${stop.bookAhead ? `<span class="book-tag">Book ahead</span>` : ""}
+                </div>
+                <p class="photo-desc">${escapeHtml(meta.details || stop.desc)}</p>
+                <div class="photo-footer">
+                  <button class="btn" data-photo-focus-day="${d.day}" data-photo-focus-stop="${stop.id}">Show on Map</button>
+                  ${wikiLink ? `<a class="photo-link" href="${wikiLink}" target="_blank" rel="noopener">Wikipedia &rarr;</a>` : ""}
+                </div>
+              </div>
+            </article>
+          `);
+        });
+      });
+
+      container.innerHTML = cards.join("");
+
+      container.querySelectorAll("[data-photo-focus-stop]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          focusStop(Number(btn.dataset.photoFocusDay), btn.dataset.photoFocusStop);
+        });
+      });
+    }
+
+    function renderBookings() {
+      const container = document.getElementById("view-bookings");
+      const doneCount = BOOKINGS.filter(b => state.checkedBookings[b.id]).length;
+      const pct = Math.round((doneCount / BOOKINGS.length) * 100);
+
+      const bookingRows = BOOKINGS.map(b => {
+        const checked = !!state.checkedBookings[b.id];
+        return `
+          <div class="booking-row ${checked ? "done" : ""}">
+            <input type="checkbox" ${checked ? "checked" : ""} data-bk-check="${b.id}" />
+            <div>
+              <div class="booking-title">${escapeHtml(b.title)}</div>
+              <div class="booking-sub">${escapeHtml(b.sub)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const stayRows = STAYS.map(st => `
+        <div class="booking-row" style="display:block;">
+          <div class="booking-title">${escapeHtml(st.label)}</div>
+          <input class="hotel-input" type="text" data-stay-id="${st.id}" value="${escapeHtml(state.stays[st.id] || "")}" placeholder="${escapeHtml(st.placeholder)}" />
+        </div>
+      `).join("");
+
+      container.innerHTML = `
+        <div class="section-card">
+          <div class="section-title">
+            <span>Advance Bookings Checklist</span>
+            <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-muted);">${doneCount}/${BOOKINGS.length} (${pct}%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          ${bookingRows}
+        </div>
+        <div class="section-card">
+          <div class="section-title"><span>Accommodation Bases (13 Nights)</span></div>
+          ${stayRows}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-bk-check]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.checkedBookings[cb.dataset.bkCheck] = cb.checked;
+          saveState();
+          renderBookings();
+        });
+      });
+
+      container.querySelectorAll("[data-stay-id]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          state.stays[inp.dataset.stayId] = inp.value;
+          saveState();
+        });
+      });
+    }
+
+    function renderTransit() {
+      const container = document.getElementById("view-transit");
+      const rows = TRANSIT_LEGS.map(t => `
+        <tr>
+          <td><strong>${escapeHtml(t.leg)}</strong></td>
+          <td class="mono">${escapeHtml(t.car)}</td>
+          <td class="mono">${escapeHtml(t.alt)}</td>
+          <td>${escapeHtml(t.rec)}</td>
+        </tr>
+      `).join("");
+
+      container.innerHTML = `
+        <div class="section-card">
+          <div class="section-title"><span>Point-to-Point Transit Comparison</span></div>
+          <table class="transit-table">
+            <thead>
+              <tr>
+                <th>Leg</th>
+                <th>Drive</th>
+                <th>Train / Flight</th>
+                <th>Suggested</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="section-card">
+          <div class="section-title"><span>Practical Transport Notes</span></div>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">
+            <strong>Avoid cross-border car drop fees:</strong> Rent Car #1 in Portugal (OPO -> Lisbon, Days 1-4) and Car #2 in Spain (Seville -> Malaga, Days 10-14). Dropping a Portuguese car in Spain usually incurs EUR 300-600+ in international drop fees; the 1h LIS -> SVQ flight avoids that completely.
+          </p>
+          <p style="font-size:0.82rem;color:var(--text-muted);">
+            <strong>Season tip:</strong> Seville and Granada reach 38-42 C in July-August. Best in April-June or September-November.
+          </p>
+        </div>
+      `;
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".panel-view").forEach(v => v.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(`view-${tab.dataset.tab}`).classList.add("active");
+        document.getElementById("regionFilters").style.display =
+          (tab.dataset.tab === "itinerary" || tab.dataset.tab === "photos") ? "flex" : "none";
+      });
+    });
+
+    // Map Toolbar Controls
+    document.getElementById("btnFitAll").addEventListener("click", () => {
+      selectedDay = null;
+      showDayOnly = false;
+      document.getElementById("btnDayOnly").classList.remove("active");
+      document.querySelectorAll(".day-card").forEach(el => el.classList.remove("selected"));
+      renderMap();
+      fitBoundsForDays(ITINERARY);
+    });
+
+    document.getElementById("btnZoomPT").addEventListener("click", () => {
+      fitBoundsForDays(ITINERARY.filter(d => REGIONS[d.region].country === "PT"));
+    });
+
+    document.getElementById("btnZoomES").addEventListener("click", () => {
+      fitBoundsForDays(ITINERARY.filter(d => REGIONS[d.region].country === "ES"));
+    });
+
+    document.getElementById("btnDayOnly").addEventListener("click", e => {
+      showDayOnly = !showDayOnly;
+      e.target.classList.toggle("active", showDayOnly);
+      if (showDayOnly && !selectedDay) {
+        selectedDay = 1;
+        document.querySelector('.day-card[data-day="1"]')?.classList.add("selected");
+      }
+      renderMap();
+      if (showDayOnly && selectedDay) {
+        const d = ITINERARY.find(x => x.day === selectedDay);
+        if (d) fitBoundsForDays([d]);
+      }
+    });
+
+    document.getElementById("btnTileToggle").addEventListener("click", e => {
+      map.removeLayer(TILE_LAYERS[activeTileIdx].layer);
+      activeTileIdx = (activeTileIdx + 1) % TILE_LAYERS.length;
+      TILE_LAYERS[activeTileIdx].layer.addTo(map);
+      e.target.textContent = TILE_LAYERS[activeTileIdx].label;
+    });
+
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "portugal-spain-trip-planner-state.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Reset all checkboxes, hotel entries, and personal notes?")) return;
+      state = defaultState();
+      saveState();
+      renderItinerary();
+      renderBookings();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Init
+    renderFilters();
+    renderLegend();
+    renderItinerary();
+    renderPhotos();
+    renderBookings();
+    renderTransit();
+    renderMap();
+    fitBoundsForDays(ITINERARY);
+    fetchAllWikiPhotos();
+  </script>
+</body>
+</html>

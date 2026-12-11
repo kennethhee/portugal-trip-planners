@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portugal 14-Day Trip Planners</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-subtle: #f2f0eb;
+      --border: #e3dfd7;
+      --text: #1c2430;
+      --text-muted: #5b6472;
+      --navy: #1b365d;
+      --terracotta: #c85a32;
+      --sage: #3f6a58;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(27, 54, 93, 0.07);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 44px 20px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 640px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card.spain {
+      border-top-color: var(--terracotta);
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .route {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--surface-subtle);
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    .highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .highlights li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .highlights li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--navy);
+    }
+
+    .card.spain .highlights li::before {
+      background: var(--terracotta);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      background: var(--surface-subtle);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .cta {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+
+    .cta:hover {
+      background: #142a4a;
+    }
+
+    .card.spain .cta {
+      background: var(--terracotta);
+    }
+
+    .card.spain .cta:hover {
+      background: #ad4b27;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .note strong {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">14-Day Interactive Trip Planners</div>
+      <h1>Portugal &amp; Iberia Route Comparison</h1>
+      <p class="lead">
+        Two low-backtrack, nature-and-chill 14-day itineraries with interactive maps, live attraction photos, advance booking checklists, and local auto-saved notes.
+      </p>
+    </header>
+
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="card-tag">Option A &middot; Island Hiking &amp; Wine Country</div>
+          <h2>Portugal &amp; Madeira</h2>
+        </div>
+        <div class="route">OPO -> Douro (3n) -> Porto/Geres (2n) -> Madeira (5n) -> Lisbon/Sintra (3n) -> LIS</div>
+        <ul class="highlights">
+          <li><strong>Douro Valley (3n):</strong> Quiet hillside quinta, N222 drive, miradouros, rabelo boat &amp; Tua Nature Park.</li>
+          <li><strong>Porto &amp; Peneda-Geres (2n):</strong> National park waterfalls en route, Ribeira &amp; Gaia Port cellars.</li>
+          <li><strong>Madeira (5n, 1 base):</strong> Ponta do Sol chill base with 2 spaced hikes (PR1 ridge + PR9 levada), Fanal laurel forest &amp; Porto Moniz lava pools.</li>
+          <li><strong>Lisbon &amp; Sintra (3n):</strong> Alfama, Quinta da Regaleira gardens, Cabo da Roca &amp; Belem.</li>
+        </ul>
+        <div class="meta-row">
+          <span class="pill">4 bases</span>
+          <span class="pill">2 domestic flights</span>
+          <span class="pill">Best year-round</span>
+        </div>
+        <a class="cta" href="madeira.html">Open Portugal &amp; Madeira Planner &rarr;</a>
+      </article>
+
+      <article class="card spain">
+        <div>
+          <div class="card-tag">Option B &middot; Vineyards, Castles &amp; Andalusia</div>
+          <h2>Portugal &amp; Southern Spain</h2>
+        </div>
+        <div class="route">OPO -> Douro (3n) -> Obidos -> Lisbon/Sintra (3n) -> Seville (3n) -> Ronda (2n) -> Granada (2n) -> AGP</div>
+        <ul class="highlights">
+          <li><strong>Douro Valley (3n):</strong> Same slow vineyard start with N222, miradouros, quintas &amp; river cruise.</li>
+          <li><strong>Obidos, Sintra &amp; Lisbon (3n):</strong> Zero-backtrack stop in walled Obidos, full day in Sintra &amp; Cabo da Roca, relaxed Lisbon.</li>
+          <li><strong>Seville (3n):</strong> Direct 1h flight from Lisbon; Real Alcazar gardens, Barrio Santa Cruz &amp; Triana tapas.</li>
+          <li><strong>Ronda &amp; Granada (4n):</strong> White villages (Zahara), El Caminito del Rey gorge hike, Alhambra &amp; Las Alpujarras mountain villages.</li>
+        </ul>
+        <div class="meta-row">
+          <span class="pill">5 bases</span>
+          <span class="pill">1 short flight</span>
+          <span class="pill">Best Apr-Jun / Sep-Nov</span>
+        </div>
+        <a class="cta" href="spain.html">Open Portugal &amp; Southern Spain Planner &rarr;</a>
+      </article>
+    </div>
+
+    <div class="note">
+      <strong>Shared features in both planners:</strong> Keyless interactive Leaflet maps (Topo, Streets, OSM, Satellite), live Wikipedia photo guides and map popups, region filters, advance ticket checklists, and browser <code>localStorage</code> persistence with JSON export and print views.
+    </div>
+  </div>
+</body>
+</html>
