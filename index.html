@@ -65,8 +65,8 @@
     /* Plan Switcher */
     .plan-switcher {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       padding: 4px;
       background: #eceae3;
       border-radius: 9px;
@@ -77,7 +77,7 @@
       border: 1px solid transparent;
       background: transparent;
       border-radius: 7px;
-      padding: 7px 10px;
+      padding: 6px 8px;
       text-align: left;
       cursor: pointer;
       transition: all 0.15s;
@@ -109,7 +109,7 @@
 
     .plan-btn-name {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--navy);
       margin-top: 1px;
@@ -694,12 +694,16 @@
       <header class="header">
         <div class="plan-switcher" role="group" aria-label="Switch trip itinerary">
           <button class="plan-btn active" data-plan="madeira" id="planBtnMadeira">
-            <span class="plan-btn-kicker">Option A &middot; 4 Bases</span>
+            <span class="plan-btn-kicker">Opt A &middot; 14d</span>
             <span class="plan-btn-name">Portugal &amp; Madeira</span>
           </button>
           <button class="plan-btn" data-plan="spain" id="planBtnSpain">
-            <span class="plan-btn-kicker">Option B &middot; 5 Bases</span>
-            <span class="plan-btn-name">Portugal &amp; Southern Spain</span>
+            <span class="plan-btn-kicker">Opt B &middot; 14d</span>
+            <span class="plan-btn-name">Portugal &amp; Spain</span>
+          </button>
+          <button class="plan-btn" data-plan="combined" id="planBtnCombined">
+            <span class="plan-btn-kicker">Opt C &middot; 18d</span>
+            <span class="plan-btn-name">Combined + Porto</span>
           </button>
         </div>
 
@@ -738,6 +742,7 @@
         <button class="map-btn" id="btnFitAll">Fit All</button>
         <button class="map-btn" id="btnZoomZone1">Mainland</button>
         <button class="map-btn" id="btnZoomZone2">Madeira</button>
+        <button class="map-btn" id="btnZoomZone3" style="display:none;">Andalusia</button>
         <button class="map-btn" id="btnDayOnly">Selected Day Only</button>
         <button class="map-btn" id="btnTileToggle">Map: Topo</button>
       </div>
@@ -1198,6 +1203,284 @@
         flightRoutes: [
           [[38.7166, -9.1314], [37.4180, -5.8931]]
         ]
+      },
+
+      combined: {
+        id: "combined",
+        storageKey: "portugal_combined_18d_planner_v1",
+        title: "Combined Iberia + Madeira (18d)",
+        subtitle: "FNC Madeira (5n) -> Douro (3n) -> Porto (2n) -> Obidos/Lisbon/Sintra (3n) -> Seville (2n) -> Ronda (2n) -> AGP",
+        zoomZones: [
+          { label: "Madeira",   filter: d => d.region === "madeira" },
+          { label: "Portugal",  filter: d => d.region === "douro" || d.region === "porto" || d.region === "lisbon" },
+          { label: "Andalusia", filter: d => d.region === "seville" || d.region === "ronda" }
+        ],
+        regions: {
+          madeira: { label: "Madeira",         color: "#c85a32" },
+          douro:   { label: "Douro Valley",    color: "#6d435a" },
+          porto:   { label: "Porto / Geres",   color: "#3f6a58" },
+          lisbon:  { label: "Obidos & Lisbon", color: "#1b365d" },
+          seville: { label: "Seville",         color: "#b87d1e" },
+          ronda:   { label: "Ronda & Gorges",  color: "#8f3d2e" }
+        },
+        itinerary: [
+          {
+            day: 1, region: "madeira", base: "Madeira — Ponta do Sol (Night 1/5)",
+            title: "Arrive Madeira & Southwest Coast",
+            transit: "Arrive FNC -> Ponta do Sol (40m scenic drive)",
+            stops: [
+              { id: "c1-s1", name: "Madeira Airport (FNC)", lat: 32.6979, lng: -16.7745, desc: "Pick up Car #1 (compact automatic recommended for steep mountain roads)." },
+              { id: "c1-s2", name: "Cabo Girao Skywalk", lat: 32.6565, lng: -17.0044, desc: "Quick 580m sea-cliff overlook on the drive west." },
+              { id: "c1-s3", name: "Ponta do Sol", lat: 32.6808, lng: -17.1046, desc: "Sunniest, chillest coastal village on Madeira — your single base for all 5 nights." }
+            ]
+          },
+          {
+            day: 2, region: "madeira", base: "Madeira — Ponta do Sol (Night 2/5)",
+            title: "Hike #1: PR1 Pico do Arieiro to Pico Ruivo",
+            transit: "50m drive to Pico do Arieiro (early for sunrise)",
+            stops: [
+              { id: "c2-s1", name: "Pico do Arieiro (1,818m)", lat: 32.7355, lng: -16.9287, desc: "Sunrise above the clouds on Madeira's signature volcanic ridge. Book SIMplifica permit ahead.", bookAhead: true },
+              { id: "c2-s2", name: "Pico Ruivo (1,862m)", lat: 32.7589, lng: -16.9424, desc: "Highest summit in Madeira (or gentler PR1.2 from Achada do Teixeira). Lazy afternoon at Ponta do Sol." }
+            ]
+          },
+          {
+            day: 3, region: "madeira", base: "Madeira — Ponta do Sol (Night 3/5)",
+            title: "Rest & Scenic Drive: Fanal Forest & Lava Pools",
+            transit: "40-55m scenic drives across Paul da Serra (no big hike)",
+            stops: [
+              { id: "c3-s1", name: "Fanal Forest (Laurisilva)", lat: 32.8087, lng: -17.1419, desc: "Flat, surreal morning stroll among ancient misty laurel trees." },
+              { id: "c3-s2", name: "Porto Moniz Natural Lava Pools", lat: 32.8679, lng: -17.1705, desc: "Soak tired legs in volcanic ocean pools and enjoy a long north-coast seafood lunch." },
+              { id: "c3-s3", name: "Seixal Black-Sand Beach", lat: 32.8253, lng: -17.1056, desc: "Chill afternoon below sheer emerald sea cliffs." }
+            ]
+          },
+          {
+            day: 4, region: "madeira", base: "Madeira — Ponta do Sol (Night 4/5)",
+            title: "Hike #2: PR9 Caldeirao Verde (Gentle Levada)",
+            transit: "1h drive to Queimadas Forestry Park",
+            stops: [
+              { id: "c4-s1", name: "PR9 Caldeirao Verde (Queimadas)", lat: 32.7836, lng: -16.9056, desc: "Mostly flat, shaded emerald canyon walk to a 100m waterfall (or swap for shorter PR6 25 Fontes).", bookAhead: true },
+              { id: "c4-s2", name: "Santana / Sao Jorge Coast", lat: 32.8266, lng: -16.9080, desc: "Relaxed north-coast lunch overlooking green cliffs." }
+            ]
+          },
+          {
+            day: 5, region: "madeira", base: "Madeira — Ponta do Sol (Night 5/5)",
+            title: "Chill Day: Gardens, Harbor & Optional Short Walk",
+            transit: "25-50m coastal drives (rest day pace)",
+            stops: [
+              { id: "c5-s1", name: "Monte Palace Tropical Garden", lat: 32.6754, lng: -16.9022, desc: "Unhurried hillside botanical gardens, koi ponds, and tiled walkways above Funchal." },
+              { id: "c5-s2", name: "Camara de Lobos Fishing Harbor", lat: 32.6486, lng: -16.9762, desc: "Seaside coffee or poncha in a colorful cove." },
+              { id: "c5-s3", name: "Optional: PR8 Ponta de Sao Lourenco", lat: 32.7434, lng: -16.7010, desc: "Only if legs feel fresh — walk 30-45m out to the dramatic sea-cliff overlook." }
+            ]
+          },
+          {
+            day: 6, region: "douro", base: "Douro Valley (Night 1/3)",
+            title: "Fly Madeira -> Porto & Drive into Douro",
+            transit: "2h direct flight FNC -> OPO + 1h30m drive via N222",
+            stops: [
+              { id: "c6-s1", name: "Porto Airport (OPO)", lat: 41.2481, lng: -8.6814, desc: "Pick up Car #2 (Days 6-11, drop in Lisbon) and head east into the Douro." },
+              { id: "c6-s2", name: "Peso da Regua & N222 Drive", lat: 41.1631, lng: -7.7897, desc: "27 km riverside drive along hand-terraced schist vineyards." },
+              { id: "c6-s3", name: "Pinhao Valley Quinta", lat: 41.1897, lng: -7.5476, desc: "Settle into a quiet hillside vineyard estate for sunset." }
+            ]
+          },
+          {
+            day: 7, region: "douro", base: "Douro Valley (Night 2/3)",
+            title: "Vineyard Trails, Miradouros & Quintas",
+            transit: "Short scenic drives (15-25m)",
+            stops: [
+              { id: "c7-s1", name: "Miradouro de Sao Leonardo de Galafura", lat: 41.1753, lng: -7.6745, desc: "560m panoramic viewpoint above a dramatic bend of the Douro." },
+              { id: "c7-s2", name: "Quinta Walk & Wine Tasting", lat: 41.1904, lng: -7.5425, desc: "Terraced vineyard stroll and small-estate tasting (Quinta do Crasto or Bomfim).", bookAhead: true },
+              { id: "c7-s3", name: "Miradouro de Casal de Loivos", lat: 41.2015, lng: -7.5529, desc: "Golden-hour ridge overlook right above Pinhao." }
+            ]
+          },
+          {
+            day: 8, region: "douro", base: "Douro Valley (Night 3/3)",
+            title: "Rabelo River Boat & Tua Nature Park",
+            transit: "30m scenic drive or boat",
+            stops: [
+              { id: "c8-s1", name: "Pinhao Rabelo River Boat", lat: 41.1886, lng: -7.5484, desc: "Calm 1-2h morning wooden-boat cruise past roadless estates." },
+              { id: "c8-s2", name: "Foz Tua & Vale do Tua Nature Park", lat: 41.2102, lng: -7.4285, desc: "Quiet granite canyons, olive groves, and slow riverside lunch." }
+            ]
+          },
+          {
+            day: 9, region: "porto", base: "Porto (Night 1/2)",
+            title: "Peneda-Geres National Park -> Porto",
+            transit: "2h drive via Geres -> 1h20m to Porto",
+            stops: [
+              { id: "c9-s1", name: "Cascata do Arado & Pedra Bela", lat: 41.7244, lng: -8.1289, desc: "Granite peaks, waterfalls, and wild Garrano ponies in Portugal's only national park." },
+              { id: "c9-s2", name: "Foz do Douro & Ribeira", lat: 41.1492, lng: -8.6742, desc: "Park at hotel, catch Atlantic breeze at Foz, and unwind by the river." }
+            ]
+          },
+          {
+            day: 10, region: "porto", base: "Porto (Night 2/2)",
+            title: "Chill Porto: Tiles, Gaia & Riverfront",
+            transit: "Walking",
+            stops: [
+              { id: "c10-s1", name: "Sao Bento Station & Ribeira", lat: 41.1456, lng: -8.6109, desc: "20,000 azulejo tiles and steep lanes winding down to the Douro." },
+              { id: "c10-s2", name: "Vila Nova de Gaia Port Cellars", lat: 41.1376, lng: -8.6166, desc: "Cross Dom Luis I Bridge for a relaxed Port tasting (Graham's, Taylor's, or Niepoort).", bookAhead: true },
+              { id: "c10-s3", name: "Jardins do Palacio de Cristal", lat: 41.1483, lng: -8.6257, desc: "Peacock-filled hilltop gardens overlooking the estuary at sunset." }
+            ]
+          },
+          {
+            day: 11, region: "lisbon", base: "Lisbon (Night 1/3)",
+            title: "Porto -> Obidos Walled Town -> Lisbon",
+            transit: "2h15m drive to Obidos -> 1h05m to Lisbon (drop car)",
+            stops: [
+              { id: "c11-s1", name: "Obidos Medieval Walled Town", lat: 39.3606, lng: -9.1567, desc: "Zero-backtrack stop en route south: whitewashed lanes, castle ramparts, bookshops, and ginjinha." },
+              { id: "c11-s2", name: "Alfama & Miradouro da Graca", lat: 38.7166, lng: -9.1314, desc: "Drop Car #2 in Lisbon, check into a quiet neighborhood, and catch sunset over the Tagus." }
+            ]
+          },
+          {
+            day: 12, region: "lisbon", base: "Lisbon (Night 2/3)",
+            title: "Sintra Forests, Gardens & Wild Coast",
+            transit: "40m train from Rossio to Sintra",
+            stops: [
+              { id: "c12-s1", name: "Quinta da Regaleira (Sintra)", lat: 38.7963, lng: -9.3960, desc: "Mossy botanical gardens, grottos, and spiral Initiation Well.", bookAhead: true },
+              { id: "c12-s2", name: "Pena Palace or Moorish Castle", lat: 38.7876, lng: -9.3906, desc: "First morning slot at Pena Palace, or the quieter stone ramparts of the Moorish Castle.", bookAhead: true },
+              { id: "c12-s3", name: "Cabo da Roca & Cascais Coast", lat: 38.7804, lng: -9.4991, desc: "Westernmost sea cliffs of mainland Europe, seaside dinner in Cascais, coastal train back." }
+            ]
+          },
+          {
+            day: 13, region: "lisbon", base: "Lisbon (Night 3/3)",
+            title: "Chill Lisbon: Belem, Gardens & Sunset",
+            transit: "Tram 15E / Walking",
+            stops: [
+              { id: "c13-s1", name: "Belem Waterfront & Jeronimos", lat: 38.6979, lng: -9.2067, desc: "Morning river walk, Pasteis de Belem, and optional monastery cloisters.", bookAhead: true },
+              { id: "c13-s2", name: "Principe Real Botanical Garden", lat: 38.7163, lng: -9.1489, desc: "Shaded 19th-century botanical sanctuary and cafes." },
+              { id: "c13-s3", name: "Miradouro de Santa Catarina", lat: 38.7095, lng: -9.1477, desc: "Sunset views over the Tagus and 25 de Abril Bridge." }
+            ]
+          },
+          {
+            day: 14, region: "seville", base: "Seville (Night 1/2)",
+            title: "Fly Lisbon -> Seville & Plaza de Espana",
+            transit: "1h05m direct flight LIS -> SVQ + 20m taxi",
+            stops: [
+              { id: "c14-s1", name: "Seville Airport (SVQ)", lat: 37.4180, lng: -5.8931, desc: "Quick 1h hop into Andalusia (or swap Seville for Granada via LIS -> AGP if Alhambra is a must)." },
+              { id: "c14-s2", name: "Barrio Santa Cruz", lat: 37.3860, lng: -5.9896, desc: "Orange-tree plazas, whitewashed courtyards, and car-free pedestrian alleys." },
+              { id: "c14-s3", name: "Plaza de Espana & Maria Luisa Park", lat: 37.3772, lng: -5.9869, desc: "Golden-hour stroll along tiled canal bridges and shaded park avenues." }
+            ]
+          },
+          {
+            day: 15, region: "seville", base: "Seville (Night 2/2)",
+            title: "Real Alcazar Gardens, Triana & Flamenco",
+            transit: "Walking",
+            stops: [
+              { id: "c15-s1", name: "Real Alcazar of Seville", lat: 37.3831, lng: -5.9902, desc: "Moorish-Mudejar royal palace and sprawling tranquil palm/citrus gardens.", bookAhead: true },
+              { id: "c15-s2", name: "Triana Riverfront & Intimate Flamenco", lat: 37.3842, lng: -6.0040, desc: "Evening tapas across the river and small-venue flamenco (check Feria de Abril dates if mid-April)." }
+            ]
+          },
+          {
+            day: 16, region: "ronda", base: "Ronda / White Villages (Night 1/2)",
+            title: "Drive to Zahara de la Sierra & Ronda",
+            transit: "Pick up Car #3 in Seville -> 1h45m scenic mountain drive",
+            stops: [
+              { id: "c16-s1", name: "Zahara de la Sierra", lat: 36.8405, lng: -5.3906, desc: "Quiet hilltop white village overlooking a bright turquoise reservoir inside Grazalema Natural Park." },
+              { id: "c16-s2", name: "Ronda & Puente Nuevo Gorge", lat: 36.7406, lng: -5.1659, desc: "18th-century stone bridge spanning the 120m El Tajo canyon — quiet after day-trippers leave." }
+            ]
+          },
+          {
+            day: 17, region: "ronda", base: "Ronda / White Villages (Night 2/2)",
+            title: "Hike #3: El Caminito del Rey & White Villages",
+            transit: "1h00m drive from Ronda to Ardales/El Chorro",
+            stops: [
+              { id: "c17-s1", name: "El Caminito del Rey", lat: 36.9159, lng: -4.7728, desc: "Dramatic, mostly flat 8 km cliffside boardwalk pinned to a 100m limestone gorge. Book 4-8 weeks ahead.", bookAhead: true },
+              { id: "c17-s2", name: "Sierra de Grazalema / Setenil", lat: 36.8639, lng: -5.1815, desc: "Slow farewell afternoon coffee under rock-overhang houses in Setenil or mountain views near Ronda." }
+            ]
+          },
+          {
+            day: 18, region: "ronda", base: "Departure",
+            title: "Drive to Malaga Airport (AGP) & Fly Home",
+            transit: "1h15m easy drive from Ronda to AGP",
+            stops: [
+              { id: "c18-s1", name: "Malaga Airport (AGP)", lat: 36.6749, lng: -4.4991, desc: "Drop Car #3 at AGP for your flight home." }
+            ]
+          }
+        ],
+        stopWiki: {
+          "c1-s1": { wiki: "Cristiano_Ronaldo_International_Airport", details: "Madeira's dramatic oceanfront runway built on concrete pillars — pick up a compact automatic car here." },
+          "c1-s2": { wiki: "Cabo_Girão", details: "580m sea cliff with a short glass-floor skywalk overlooking tiny terraced coastal farms." },
+          "c1-s3": { wiki: "Ponta_do_Sol", details: "Madeira's sunniest, most laid-back southwest coastal village — your single base for 5 nights." },
+          "c2-s1": { wiki: "Pico_do_Areeiro", details: "Drive straight up to 1,818m for sunrise above a sea of clouds before starting the PR1 volcanic ridge hike." },
+          "c2-s2": { wiki: "Pico_Ruivo", details: "Madeira's highest summit (1,862m), reached via PR1 ridges or the gentler PR1.2 trail from Achada do Teixeira." },
+          "c3-s1": { wiki: "Laurisilva_of_Madeira", details: "UNESCO prehistoric laurel forest on Paul da Serra — ancient twisted trees in misty open pastures, completely flat." },
+          "c3-s2": { wiki: "Porto_Moniz", details: "Natural volcanic basalt ocean swimming pools on the northwest coast — ideal post-hike recovery." },
+          "c3-s3": { wiki: "Seixal_(Porto_Moniz)", details: "Soft volcanic black-sand beach backed by sheer emerald cliffs and coastal waterfalls." },
+          "c4-s1": { wiki: "Levada", details: "Mostly flat, shaded 13 km forest walk along a historic stone irrigation channel to the 100m Caldeirao Verde waterfall." },
+          "c4-s2": { wiki: "Santana,_Madeira", details: "Lush north-coast highlands known for thatched A-frame cottages and green sea cliffs." },
+          "c5-s1": { wiki: "Monte_(Funchal)", details: "Lush hillside botanical gardens above Funchal with koi ponds, tile art, and shaded stone walkways." },
+          "c5-s2": { wiki: "Câmara_de_Lobos", details: "Colorful sheltered fishing bay painted by Winston Churchill — great for casual afternoon poncha." },
+          "c5-s3": { wiki: "Ponta_de_São_Lourenço", details: "Wind-sculpted eastern volcanic peninsula — even a 30-45m stroll out delivers huge cliff views." },
+          "c6-s1": { wiki: "Francisco_Sá_Carneiro_Airport", details: "Porto's compact airport, 1h30m straight east into the Douro Valley." },
+          "c6-s2": { wiki: "Peso_da_Régua", details: "Historic Douro wine capital; the scenic N222 hugs the river for 27 km of terraced vineyards to Pinhao." },
+          "c6-s3": { wiki: "Pinhão_railway_station", details: "Tiny riverside village in the heart of the Alto Douro UNESCO wine landscape." },
+          "c7-s1": { wiki: "Alto_Douro_Wine_Region", details: "560m ridge overlook gazing straight down into a dramatic bend of terraced schist vineyards." },
+          "c7-s2": { wiki: "Douro_DOC", details: "Family-run Douro estates pairing slow vineyard walks with seated tastings of dry reds and vintage Ports." },
+          "c7-s3": { wiki: "Douro", details: "Whitewashed hilltop village 10 minutes above Pinhao with the valley's best golden-hour panorama." },
+          "c8-s1": { wiki: "Rabelo_boat", details: "Traditional wooden Port-barrel boat gliding past roadless terraced quintas." },
+          "c8-s2": { wiki: "Tua_River", details: "Protected regional nature park of quiet granite gorges and olive groves." },
+          "c9-s1": { wiki: "Peneda-Gerês_National_Park", details: "Portugal's only national park — granite peaks, emerald waterfall lagoons, and wild Garrano ponies." },
+          "c9-s2": { wiki: "Foz_do_Douro", details: "Porto's breezy Atlantic promenade where the Douro meets the ocean." },
+          "c10-s1": { wiki: "São_Bento_railway_station", details: "Beaux-Arts rail hall lined with 20,000 blue-and-white azulejo tiles above UNESCO Ribeira." },
+          "c10-s2": { wiki: "Vila_Nova_de_Gaia", details: "Historic Port wine lodges across the Dom Luis I Bridge overlooking Porto's terracotta skyline." },
+          "c10-s3": { wiki: "Dom_Luís_I_Bridge", details: "19th-century hilltop gardens with roaming peacocks and panoramic Douro estuary views." },
+          "c11-s1": { wiki: "Óbidos,_Portugal", details: "Walled medieval hilltop town right on the drive from Porto to Lisbon — cobblestone lanes, castle ramparts, and ginjinha." },
+          "c11-s2": { wiki: "Alfama", details: "Lisbon's oldest hillside maze of Moorish alleys, tile facades, and pine-shaded miradouros." },
+          "c12-s1": { wiki: "Quinta_da_Regaleira", details: "Romantic 19th-century Sintra estate with mossy gardens, hidden grottos, and the spiral Initiation Well." },
+          "c12-s2": { wiki: "Pena_Palace", details: "Hilltop Romanticist palace above Sintra's cool forests (or opt for the quieter Moorish Castle ramparts)." },
+          "c12-s3": { wiki: "Cabo_da_Roca", details: "140m granite cliffs at mainland Europe's westernmost point, followed by Cascais." },
+          "c13-s1": { wiki: "Jerónimos_Monastery", details: "16th-century UNESCO Manueline cloisters on the Tagus riverfront beside Pasteis de Belem." },
+          "c13-s2": { wiki: "Lisbon_Botanical_Garden", details: "Quiet 19th-century hilltop botanical sanctuary tucked beside Principe Real." },
+          "c13-s3": { wiki: "25_de_Abril_Bridge", details: "Relaxed local sunset terrace looking straight down the Tagus toward Lisbon's red suspension bridge." },
+          "c14-s1": { wiki: "Seville_Airport", details: "1h direct flight from Lisbon into Andalusia." },
+          "c14-s2": { wiki: "Santa_Cruz,_Seville", details: "Car-free whitewashed alleys, shaded orange-tree plazas, and tucked-away tapas bars." },
+          "c14-s3": { wiki: "Plaza_de_España,_Seville", details: "Tiled Renaissance Revival pavilion, canal bridges, and lush Maria Luisa Park." },
+          "c15-s1": { wiki: "Alcázar_of_Seville", details: "Intricate Moorish-Mudejar royal palace surrounded by expansive, peaceful palm and citrus gardens." },
+          "c15-s2": { wiki: "Triana,_Seville", details: "Traditional riverside neighborhood across the Guadalquivir known for ceramics, tapas, and flamenco." },
+          "c16-s1": { wiki: "Zahara_de_la_Sierra", details: "Striking whitewashed hilltop pueblo blanco crowned by a Moorish tower above a turquoise reservoir." },
+          "c16-s2": { wiki: "Puente_Nuevo", details: "Ronda's dramatic 120m stone bridge spanning the El Tajo gorge." },
+          "c17-s1": { wiki: "Caminito_del_Rey", details: "Mostly flat 8 km wooden boardwalk pinned to the sheer limestone walls of the El Chorro gorge." },
+          "c17-s2": { wiki: "Sierra_de_Grazalema_Natural_Park", details: "Limestone peaks, rare Spanish fir forests, and rock-carved white villages like Setenil de las Bodegas." },
+          "c18-s1": { wiki: "Málaga_Airport", details: "Major international hub 1h15m from Ronda with easy terminal car drop-off." }
+        },
+        bookings: [
+          { id: "cb-flights", title: "Internal Flights: FNC -> OPO & LIS -> SVQ", sub: "Days 6 & 14 — Both direct (~2h and ~1h); book 1-2 months ahead" },
+          { id: "cb-cars", title: "3 Short Car Rentals (No Cross-Border Fees)", sub: "Car #1 Madeira (d1-6), Car #2 OPO->Lisbon (d6-11), Car #3 Seville->Malaga (d16-18)" },
+          { id: "cb-madeira-trails", title: "Madeira PR Trail Fees (SIMplifica)", sub: "Days 2 & 4 — ~EUR 3/person online permit for PR1 & PR9" },
+          { id: "cb-douro", title: "Douro Valley Quinta Stay & Tastings", sub: "Days 6-8 — Book small family estates well ahead" },
+          { id: "cb-gaia", title: "Gaia Port Cellar Tasting (Porto)", sub: "Day 10 — Reserve English tour slot" },
+          { id: "cb-sintra", title: "Quinta da Regaleira / Pena Palace (Sintra)", sub: "Day 12 — Timed entry slots" },
+          { id: "cb-alcazar", title: "Real Alcazar of Seville", sub: "Day 15 — Timed entry 2-4 weeks ahead (check Feria de Abril dates if mid-April!)" },
+          { id: "cb-caminito", title: "El Caminito del Rey Tickets", sub: "Day 17 — Book 4-8 weeks ahead via official site" }
+        ],
+        stays: [
+          { id: "cs-madeira", label: "Madeira — Ponta do Sol (Nights 1-5)", placeholder: "Single southwest coastal base confirmation" },
+          { id: "cs-douro", label: "Douro Valley — Pinhao Quinta (Nights 6-8)", placeholder: "Vineyard quinta confirmation" },
+          { id: "cs-porto", label: "Porto (Nights 9-10)", placeholder: "Cedofeita, Ribeira, or Foz stay (with parking for Car #2)" },
+          { id: "cs-lisbon", label: "Lisbon (Nights 11-13)", placeholder: "Principe Real, Graca, or Santos" },
+          { id: "cs-seville", label: "Seville (Nights 14-15)", placeholder: "Santa Cruz, El Arenal, or Triana" },
+          { id: "cs-ronda", label: "Ronda / White Villages (Nights 16-17)", placeholder: "Gorge-view hotel or countryside cortijo" }
+        ],
+        transitLegs: [
+          { leg: "FNC -> Ponta do Sol", car: "40m coastal highway", alt: "Limited buses", rec: "Car #1 (Days 1-6)" },
+          { leg: "Madeira (FNC) -> Porto (OPO)", car: "N/A", alt: "2h 00m direct flight", rec: "Direct flight" },
+          { leg: "OPO -> Douro -> Geres -> Porto", car: "1h30m + 3h20m loop", alt: "Geres needs car", rec: "Car #2 (Days 6-11)" },
+          { leg: "Porto -> Obidos -> Lisbon", car: "2h15m + 1h05m", alt: "No direct Obidos rail", rec: "Car #2, drop in Lisbon" },
+          { leg: "Lisbon (LIS) -> Seville (SVQ)", car: "4h45m (cross-border fee)", alt: "1h 05m direct flight", rec: "Direct flight" },
+          { leg: "Seville -> Zahara -> Ronda", car: "1h 45m scenic", alt: "2h 15m bus", rec: "Car #3 (Days 16-18)" },
+          { leg: "Ronda -> Caminito -> Malaga (AGP)", car: "1h00m + 1h15m", alt: "Limited transit", rec: "Car #3, drop at AGP" }
+        ],
+        transitNotes: [
+          "<strong>Why Madeira goes first:</strong> Flying FNC -> OPO (direct) and LIS -> SVQ (direct) avoids awkward Madeira-to-Spain connections and keeps every mainland leg moving strictly south and east.",
+          "<strong>Want Granada's Alhambra instead of Seville?</strong> Fly LIS -> AGP (1h15m) on Day 14, spend 2n in Granada + 2n in Ronda, and fly home from AGP on Day 18 — same 18-day length and 6 bases."
+        ],
+        landRoutes: [
+          [[32.6979, -16.7745], [32.6808, -17.1046], [32.7355, -16.9287], [32.7589, -16.9424], [32.8087, -17.1419], [32.8679, -17.1705], [32.7836, -16.9056], [32.7434, -16.7010], [32.6979, -16.7745]],
+          [[41.2481, -8.6814], [41.1631, -7.7897], [41.1897, -7.5476], [41.2102, -7.4285], [41.1897, -7.5476], [41.7244, -8.1289], [41.1456, -8.6109], [39.3606, -9.1567], [38.7166, -9.1314], [38.7963, -9.3960], [38.7804, -9.4991], [38.7166, -9.1314]],
+          [[37.4180, -5.8931], [37.3831, -5.9902], [36.8405, -5.3906], [36.7406, -5.1659], [36.9159, -4.7728], [36.7406, -5.1659], [36.6749, -4.4991]]
+        ],
+        flightRoutes: [
+          [[32.6979, -16.7745], [41.2481, -8.6814]],
+          [[38.7166, -9.1314], [37.4180, -5.8931]]
+        ]
       }
     };
 
@@ -1349,6 +1632,13 @@
       document.getElementById("planSubtitle").textContent = plan.subtitle;
       document.getElementById("btnZoomZone1").textContent = plan.zoomZones[0].label;
       document.getElementById("btnZoomZone2").textContent = plan.zoomZones[1].label;
+      const z3 = document.getElementById("btnZoomZone3");
+      if (plan.zoomZones[2]) {
+        z3.textContent = plan.zoomZones[2].label;
+        z3.style.display = "";
+      } else {
+        z3.style.display = "none";
+      }
 
       renderFilters();
       renderLegend();
@@ -1490,7 +1780,7 @@
       const plan = currentPlan();
       const container = document.getElementById("regionFilters");
       const chips = [
-        `<button class="chip ${activeRegion === "all" ? "active" : ""}" data-region="all">All (14d)</button>`
+        `<button class="chip ${activeRegion === "all" ? "active" : ""}" data-region="all">All (${plan.itinerary.length}d)</button>`
       ];
       Object.entries(plan.regions).forEach(([key, r]) => {
         chips.push(
@@ -1698,7 +1988,7 @@
           ${bookingRows}
         </div>
         <div class="section-card">
-          <div class="section-title"><span>Accommodation Bases (13 Nights)</span></div>
+          <div class="section-title"><span>Accommodation Bases (${plan.itinerary.length - 1} Nights)</span></div>
           ${stayRows}
         </div>
       `;
@@ -1792,6 +2082,11 @@
     document.getElementById("btnZoomZone2").addEventListener("click", () => {
       const plan = currentPlan();
       fitBoundsForDays(plan.itinerary.filter(plan.zoomZones[1].filter));
+    });
+
+    document.getElementById("btnZoomZone3").addEventListener("click", () => {
+      const plan = currentPlan();
+      if (plan.zoomZones[2]) fitBoundsForDays(plan.itinerary.filter(plan.zoomZones[2].filter));
     });
 
     document.getElementById("btnDayOnly").addEventListener("click", e => {
