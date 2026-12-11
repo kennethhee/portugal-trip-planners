@@ -779,225 +779,222 @@
     const PLANS = {
       madeira: {
         id: "madeira",
-        storageKey: "portugal_trip_planner_v3_nature",
+        storageKey: "portugal_trip_planner_madeira_lis_v1",
         title: "Portugal & Madeira (14d)",
-        subtitle: "OPO -> Douro (3n) -> Porto/Geres (2n) -> Madeira (5n) -> Lisbon/Sintra/Obidos (3n)",
+        subtitle: "LIS -> Lisbon/Sintra (2n) -> Obidos -> Douro (3n) -> Porto (2n) -> Madeira (5n) -> Lisbon (1n) -> LIS",
         zoomZones: [
           { label: "Mainland", filter: d => d.region !== "madeira" },
           { label: "Madeira",  filter: d => d.region === "madeira" }
         ],
         regions: {
-          douro:   { label: "Douro Valley",    color: "#6d435a" },
-          porto:   { label: "Porto / Geres",   color: "#3f6a58" },
-          madeira: { label: "Madeira",         color: "#c85a32" },
-          lisbon:  { label: "Lisbon / Sintra / Obidos", color: "#1b365d" }
+          lisbon:  { label: "Lisbon / Sintra / Obidos", color: "#1b365d" },
+          douro:   { label: "Douro Valley",             color: "#6d435a" },
+          porto:   { label: "Porto / Geres",            color: "#3f6a58" },
+          madeira: { label: "Madeira",                  color: "#c85a32" }
         },
         itinerary: [
           {
-            day: 1, region: "douro", base: "Douro Valley (Night 1/3)",
-            title: "Arrive Porto & Scenic Drive into Douro",
-            transit: "Arrive OPO -> Pinhao quinta (1h30m drive via N222)",
+            day: 1, region: "lisbon", base: "Lisbon (Night 1/2)",
+            title: "Arrive Lisbon (13:25) & Alfama Sunset",
+            transit: "Arrive LIS -> City center (20m metro/taxi)",
             stops: [
-              { id: "d1-s1", name: "Porto Airport (OPO)", lat: 41.2481, lng: -8.6814, desc: "Pick up rental car for Days 1-4 and head straight east into wine country." },
-              { id: "d1-s2", name: "Peso da Regua & N222 Scenic Drive", lat: 41.1631, lng: -7.7897, desc: "One of the best riverside drives in Europe, winding along terraced slopes." },
-              { id: "d1-s3", name: "Pinhao Valley Quinta", lat: 41.1897, lng: -7.5476, desc: "Check into a quiet vineyard estate and unwind over sunset and Douro reds." }
+              { id: "m1-s1", name: "Lisbon Airport (LIS)", lat: 38.7742, lng: -9.1342, desc: "Arrive 13:25 on 1-stop Qatar flight, check straight into a quiet neighborhood (Principe Real, Graca, or Santos)." },
+              { id: "m1-s2", name: "Alfama & Miradouro da Graca", lat: 38.7166, lng: -9.1314, desc: "Light jet-lag walk through Alfama lanes, pine-shaded terrace sunset, and low-key Fado dinner." }
             ]
           },
           {
-            day: 2, region: "douro", base: "Douro Valley (Night 2/3)",
-            title: "Vineyard Trails, Miradouros & Quintas",
-            transit: "Short scenic drives (15-25m)",
-            stops: [
-              { id: "d2-s1", name: "Miradouro de Sao Leonardo de Galafura", lat: 41.1753, lng: -7.6745, desc: "Sweeping amphitheater view high above the Douro River." },
-              { id: "d2-s2", name: "Quinta Walk & Wine Tasting", lat: 41.1904, lng: -7.5425, desc: "Walk terraced vineyard paths and enjoy a small-estate tasting (e.g., Quinta do Crasto, Bomfim, or Ventozelo).", bookAhead: true },
-              { id: "d2-s3", name: "Miradouro de Casal de Loivos", lat: 41.2015, lng: -7.5529, desc: "Golden-hour ridge overlook right above Pinhao." }
-            ]
-          },
-          {
-            day: 3, region: "douro", base: "Douro Valley (Night 3/3)",
-            title: "River Cruise & Tua Valley Slow Day",
-            transit: "30m scenic drive or river boat",
-            stops: [
-              { id: "d3-s1", name: "Pinhao Rabelo River Boat", lat: 41.1886, lng: -7.5484, desc: "Peaceful 1-2h morning cruise along the quietest stretch of the Douro toward Tua." },
-              { id: "d3-s2", name: "Foz Tua & Vale do Tua Nature Park", lat: 41.2102, lng: -7.4285, desc: "Quiet canyon trails, olive groves, and unhurried riverside lunch." }
-            ]
-          },
-          {
-            day: 4, region: "porto", base: "Porto (Night 1/2)",
-            title: "Peneda-Geres National Park -> Porto",
-            transit: "2h drive via Geres -> 1h20m to Porto (drop car)",
-            stops: [
-              { id: "d4-s1", name: "Cascata do Arado & Pedra Bela", lat: 41.7244, lng: -8.1289, desc: "Granite peaks, mountain waterfalls, and wild Garrano horses in Portugal's only national park." },
-              { id: "d4-s2", name: "Foz do Douro & Ribeira", lat: 41.1492, lng: -8.6742, desc: "Drop car in Porto, catch Atlantic breeze at Foz, and settle in by the river." }
-            ]
-          },
-          {
-            day: 5, region: "porto", base: "Porto (Night 2/2)",
-            title: "Chill Porto: Tiles, Gaia & Riverfront",
-            transit: "Walking",
-            stops: [
-              { id: "d5-s1", name: "Sao Bento Station & Ribeira", lat: 41.1456, lng: -8.6109, desc: "Morning coffee, azulejo tiles, and wandering the steep lanes down to the river." },
-              { id: "d5-s2", name: "Vila Nova de Gaia Port Cellars", lat: 41.1376, lng: -8.6166, desc: "Cross Dom Luis I Bridge for a relaxed tasting (Graham's, Taylor's, or Niepoort).", bookAhead: true },
-              { id: "d5-s3", name: "Jardins do Palacio de Cristal", lat: 41.1483, lng: -8.6257, desc: "Quiet sunset garden overlooking the Douro estuary." }
-            ]
-          },
-          {
-            day: 6, region: "madeira", base: "Madeira — Ponta do Sol (Night 1/5)",
-            title: "Fly Porto -> Madeira & Southwest Coast",
-            transit: "2h direct flight OPO -> FNC + 40m drive to Ponta do Sol",
-            stops: [
-              { id: "d6-s1", name: "Madeira Airport (FNC)", lat: 32.6979, lng: -16.7745, desc: "Pick up rental car (essential for trailheads) and drive west along the sunny south coast." },
-              { id: "d6-s2", name: "Ponta do Sol", lat: 32.6808, lng: -17.1046, desc: "Sunniest, most laid-back coastal village on Madeira — your single base for all 5 nights." },
-              { id: "d6-s3", name: "Cabo Girao Skywalk", lat: 32.6565, lng: -17.0044, desc: "Quick cliffside stop en route (580m sea cliff)." }
-            ]
-          },
-          {
-            day: 7, region: "madeira", base: "Madeira — Ponta do Sol (Night 2/5)",
-            title: "Hike #1: PR1 Pico do Arieiro to Pico Ruivo",
-            transit: "50m drive to Pico do Arieiro (go early for sunrise)",
-            stops: [
-              { id: "d7-s1", name: "Pico do Arieiro (1,818m)", lat: 32.7355, lng: -16.9287, desc: "Signature above-the-clouds ridge hike. Check PR1 status & book SIMplifica trail fee ahead.", bookAhead: true },
-              { id: "d7-s2", name: "Pico Ruivo (1,862m)", lat: 32.7589, lng: -16.9424, desc: "Highest peak in Madeira (or take the gentler PR1.2 from Achada do Teixeira). Lazy afternoon back at Ponta do Sol." }
-            ]
-          },
-          {
-            day: 8, region: "madeira", base: "Madeira — Ponta do Sol (Night 3/5)",
-            title: "Rest & Scenic Drive: Fanal Forest & Lava Pools",
-            transit: "40-55m scenic drives across Paul da Serra (no big hike)",
-            stops: [
-              { id: "d8-s1", name: "Fanal Forest (Laurisilva)", lat: 32.8087, lng: -17.1419, desc: "Easy, flat stroll among ancient misty laurel trees — great recovery morning." },
-              { id: "d8-s2", name: "Porto Moniz Natural Lava Pools", lat: 32.8679, lng: -17.1705, desc: "Soak tired legs in natural volcanic ocean pools and grab a long seafood lunch." },
-              { id: "d8-s3", name: "Seixal Black-Sand Beach", lat: 32.8253, lng: -17.1056, desc: "Chill afternoon stop beneath lush green sea cliffs before driving back." }
-            ]
-          },
-          {
-            day: 9, region: "madeira", base: "Madeira — Ponta do Sol (Night 4/5)",
-            title: "Hike #2: PR9 Caldeirao Verde (Gentle Levada)",
-            transit: "1h drive to Queimadas Forestry Park",
-            stops: [
-              { id: "d9-s1", name: "PR9 Caldeirao Verde (Queimadas)", lat: 32.7836, lng: -16.9056, desc: "Mostly flat, shaded emerald canyon walk to a 100m waterfall (or swap for shorter PR6 25 Fontes if preferred).", bookAhead: true },
-              { id: "d9-s2", name: "Santana / Sao Jorge Coast", lat: 32.8266, lng: -16.9080, desc: "Unhurried north-coast lunch overlooking dramatic green cliffs." }
-            ]
-          },
-          {
-            day: 10, region: "madeira", base: "Madeira — Ponta do Sol (Night 5/5)",
-            title: "Chill Day: Gardens, Harbor & Optional Short Walk",
-            transit: "25-50m coastal drives (rest day pace)",
-            stops: [
-              { id: "d10-s1", name: "Monte Palace Tropical Garden", lat: 32.6754, lng: -16.9022, desc: "Slow morning wandering lush hillside gardens, koi ponds, and tiled walkways above Funchal." },
-              { id: "d10-s2", name: "Camara de Lobos Fishing Harbor", lat: 32.6486, lng: -16.9762, desc: "Afternoon seaside coffee or poncha in a colorful, laid-back cove." },
-              { id: "d10-s3", name: "Optional: PR8 Ponta de Sao Lourenco", lat: 32.7434, lng: -16.7010, desc: "Only if legs feel fresh — walk just the first 30-45m out to the dramatic sea-cliff overlook and turn back." }
-            ]
-          },
-          {
-            day: 11, region: "lisbon", base: "Lisbon (Night 1/3)",
-            title: "Fly Madeira -> Lisbon & Alfama",
-            transit: "1h45m flight FNC -> LIS + 20m metro/taxi",
-            stops: [
-              { id: "d11-s1", name: "Lisbon Airport (LIS)", lat: 38.7742, lng: -9.1342, desc: "Drop Madeira car at FNC, fly to Lisbon, and check into a quiet neighborhood (Principe Real, Santos, or Graca)." },
-              { id: "d11-s2", name: "Alfama & Miradouro da Graca", lat: 38.7166, lng: -9.1314, desc: "Pine-shaded terrace views over the Tagus and a low-key Fado dinner." }
-            ]
-          },
-          {
-            day: 12, region: "lisbon", base: "Lisbon (Night 2/3)",
+            day: 2, region: "lisbon", base: "Lisbon (Night 2/2)",
             title: "Sintra Forests, Palaces & Wild Coast",
             transit: "40m train from Rossio to Sintra",
             stops: [
-              { id: "d12-s1", name: "Quinta da Regaleira (Sintra)", lat: 38.7963, lng: -9.3960, desc: "Mossy botanical gardens, grottos, forest paths, and the spiral Initiation Well.", bookAhead: true },
-              { id: "d12-s2", name: "Pena Palace or Moorish Castle", lat: 38.7876, lng: -9.3906, desc: "Book first morning slot for Pena Palace, or walk the quieter stone ramparts of the Moorish Castle above the forest.", bookAhead: true },
-              { id: "d12-s3", name: "Cabo da Roca & Cascais Coast", lat: 38.7804, lng: -9.4991, desc: "Westernmost cliffs of mainland Europe, relaxed seaside dinner in Cascais, then coastal train back." }
+              { id: "m2-s1", name: "Quinta da Regaleira (Sintra)", lat: 38.7963, lng: -9.3960, desc: "Mossy botanical gardens, grottos, forest paths, and spiral Initiation Well.", bookAhead: true },
+              { id: "m2-s2", name: "Pena Palace or Moorish Castle", lat: 38.7876, lng: -9.3906, desc: "Book first morning slot for Pena Palace, or walk the quieter stone ramparts of the Moorish Castle.", bookAhead: true },
+              { id: "m2-s3", name: "Cabo da Roca & Cascais Coast", lat: 38.7804, lng: -9.4991, desc: "Westernmost cliffs of mainland Europe, relaxed seaside dinner in Cascais, coastal train back." }
             ]
           },
           {
-            day: 13, region: "lisbon", base: "Lisbon (Night 3/3)",
-            title: "Obidos Walled Town & Chill Lisbon Sunset",
-            transit: "1h direct bus (Rapida Verde from Campo Grande) to Obidos",
+            day: 3, region: "douro", base: "Douro Valley (Night 1/3)",
+            title: "Lisbon -> Obidos Walled Town -> Douro Valley",
+            transit: "Pick up Car #1 -> 1h05m to Obidos -> 3h00m to Pinhao",
             stops: [
-              { id: "d13-s1", name: "Obidos Medieval Walled Town", lat: 39.3606, lng: -9.1567, desc: "Easy morning half-day trip: cobblestone lanes, castle ramparts walk, bookshops, and cherry ginjinha." },
-              { id: "d13-s2", name: "Belem Waterfront & Jeronimos", lat: 38.6979, lng: -9.2067, desc: "Afternoon return to Lisbon for riverfront walk, Pasteis de Belem, and optional monastery cloisters.", bookAhead: true },
-              { id: "d13-s3", name: "Miradouro de Santa Catarina", lat: 38.7095, lng: -9.1477, desc: "Farewell sunset overlooking the Tagus and 25 de Abril Bridge." }
+              { id: "m3-s1", name: "Obidos Medieval Walled Town", lat: 39.3606, lng: -9.1567, desc: "Zero-backtrack stop en route north: cobblestone lanes, castle ramparts walk, bookshops, and ginjinha." },
+              { id: "m3-s2", name: "Peso da Regua & N222 Drive", lat: 41.1631, lng: -7.7897, desc: "27 km riverside drive along terraced schist vineyards into the heart of the Douro." },
+              { id: "m3-s3", name: "Pinhao Valley Quinta", lat: 41.1897, lng: -7.5476, desc: "Check into a quiet hillside vineyard estate for sunset." }
+            ]
+          },
+          {
+            day: 4, region: "douro", base: "Douro Valley (Night 2/3)",
+            title: "Vineyard Trails, Miradouros & Quintas",
+            transit: "Short scenic drives (15-25m)",
+            stops: [
+              { id: "m4-s1", name: "Miradouro de Sao Leonardo de Galafura", lat: 41.1753, lng: -7.6745, desc: "Sweeping 560m viewpoint high above a bend in the Douro River." },
+              { id: "m4-s2", name: "Quinta Walk & Wine Tasting", lat: 41.1904, lng: -7.5425, desc: "Terraced vineyard stroll and small-estate tasting (e.g., Quinta do Crasto, Bomfim, or Ventozelo).", bookAhead: true },
+              { id: "m4-s3", name: "Miradouro de Casal de Loivos", lat: 41.2015, lng: -7.5529, desc: "Golden-hour ridge overlook right above Pinhao." }
+            ]
+          },
+          {
+            day: 5, region: "douro", base: "Douro Valley (Night 3/3)",
+            title: "Rabelo River Boat & Tua Nature Park",
+            transit: "30m scenic drive or river boat",
+            stops: [
+              { id: "m5-s1", name: "Pinhao Rabelo River Boat", lat: 41.1886, lng: -7.5484, desc: "Peaceful 1-2h morning wooden-boat cruise past roadless terraced estates." },
+              { id: "m5-s2", name: "Foz Tua & Vale do Tua Nature Park", lat: 41.2102, lng: -7.4285, desc: "Quiet granite canyons, olive groves, and unhurried riverside lunch." }
+            ]
+          },
+          {
+            day: 6, region: "porto", base: "Porto (Night 1/2)",
+            title: "Peneda-Geres National Park -> Porto",
+            transit: "2h drive via Geres -> 1h20m to Porto (drop Car #1)",
+            stops: [
+              { id: "m6-s1", name: "Cascata do Arado & Pedra Bela", lat: 41.7244, lng: -8.1289, desc: "Granite peaks, waterfalls, and wild Garrano horses in Portugal's only national park." },
+              { id: "m6-s2", name: "Foz do Douro & Ribeira", lat: 41.1492, lng: -8.6742, desc: "Drop Car #1 in Porto, catch Atlantic breeze at Foz, and settle in by the river." }
+            ]
+          },
+          {
+            day: 7, region: "porto", base: "Porto (Night 2/2)",
+            title: "Chill Porto: Tiles, Gaia & Riverfront",
+            transit: "Walking",
+            stops: [
+              { id: "m7-s1", name: "Sao Bento Station & Ribeira", lat: 41.1456, lng: -8.6109, desc: "Morning coffee, 20,000 azulejo tiles, and steep lanes winding down to the Douro." },
+              { id: "m7-s2", name: "Vila Nova de Gaia Port Cellars", lat: 41.1376, lng: -8.6166, desc: "Cross Dom Luis I Bridge for a relaxed Port tasting (Graham's, Taylor's, or Niepoort).", bookAhead: true },
+              { id: "m7-s3", name: "Jardins do Palacio de Cristal", lat: 41.1483, lng: -8.6257, desc: "Quiet sunset garden overlooking the Douro estuary." }
+            ]
+          },
+          {
+            day: 8, region: "madeira", base: "Madeira — Ponta do Sol (Night 1/5)",
+            title: "Fly Porto -> Madeira & Southwest Coast",
+            transit: "2h direct flight OPO -> FNC + 40m drive to Ponta do Sol",
+            stops: [
+              { id: "m8-s1", name: "Madeira Airport (FNC)", lat: 32.6979, lng: -16.7745, desc: "Pick up Car #2 (compact automatic recommended for steep mountain roads)." },
+              { id: "m8-s2", name: "Cabo Girao Skywalk", lat: 32.6565, lng: -17.0044, desc: "Quick 580m sea-cliff stop en route west." },
+              { id: "m8-s3", name: "Ponta do Sol", lat: 32.6808, lng: -17.1046, desc: "Sunniest, chillest coastal village on Madeira — your single base for all 5 nights." }
+            ]
+          },
+          {
+            day: 9, region: "madeira", base: "Madeira — Ponta do Sol (Night 2/5)",
+            title: "Hike #1: PR1 Pico do Arieiro to Pico Ruivo",
+            transit: "Shared sunrise transfer (or park at Ribeira das Cales for PR1+PR3)",
+            stops: [
+              { id: "m9-s1", name: "Pico do Arieiro (1,818m)", lat: 32.7355, lng: -16.9287, desc: "Sunrise above the clouds on Madeira's signature volcanic ridge. Book SIMplifica PR1 permit ahead.", bookAhead: true },
+              { id: "m9-s2", name: "Pico Ruivo (1,862m)", lat: 32.7589, lng: -16.9424, desc: "Highest peak in Madeira (exit via PR1.2 to Achada do Teixeira, or do PR1 Pedra Rija sampler + PR3 downhill)." }
+            ]
+          },
+          {
+            day: 10, region: "madeira", base: "Madeira — Ponta do Sol (Night 3/5)",
+            title: "Rest & Scenic Drive: Fanal Forest & Lava Pools",
+            transit: "40-55m scenic drives across Paul da Serra (no big hike)",
+            stops: [
+              { id: "m10-s1", name: "Fanal Forest (Laurisilva)", lat: 32.8087, lng: -17.1419, desc: "Easy, flat morning stroll among ancient misty laurel trees." },
+              { id: "m10-s2", name: "Porto Moniz Natural Lava Pools", lat: 32.8679, lng: -17.1705, desc: "Soak tired legs in natural volcanic ocean pools and enjoy a long seafood lunch." },
+              { id: "m10-s3", name: "Seixal Black-Sand Beach", lat: 32.8253, lng: -17.1056, desc: "Chill afternoon beneath sheer emerald sea cliffs." }
+            ]
+          },
+          {
+            day: 11, region: "madeira", base: "Madeira — Ponta do Sol (Night 4/5)",
+            title: "Hike #2: PR9 Caldeirao Verde (Gentle Levada)",
+            transit: "1h drive to Queimadas Forestry Park",
+            stops: [
+              { id: "m11-s1", name: "PR9 Caldeirao Verde (Queimadas)", lat: 32.7836, lng: -16.9056, desc: "Mostly flat, shaded emerald canyon walk to a 100m waterfall (or swap for shorter PR6 25 Fontes).", bookAhead: true },
+              { id: "m11-s2", name: "Santana / Sao Jorge Coast", lat: 32.8266, lng: -16.9080, desc: "Unhurried north-coast lunch overlooking green sea cliffs." }
+            ]
+          },
+          {
+            day: 12, region: "madeira", base: "Madeira — Ponta do Sol (Night 5/5)",
+            title: "Chill Day: Gardens, Harbor & Optional Short Walk",
+            transit: "25-50m coastal drives (rest day pace)",
+            stops: [
+              { id: "m12-s1", name: "Monte Palace Tropical Garden", lat: 32.6754, lng: -16.9022, desc: "Slow morning wandering hillside gardens, koi ponds, and tiled walkways above Funchal." },
+              { id: "m12-s2", name: "Camara de Lobos Fishing Harbor", lat: 32.6486, lng: -16.9762, desc: "Afternoon seaside coffee or poncha in a colorful cove." },
+              { id: "m12-s3", name: "Optional: PR8 Ponta de Sao Lourenco", lat: 32.7434, lng: -16.7010, desc: "Only if legs feel fresh — walk 30-45m out to the dramatic sea-cliff overlook." }
+            ]
+          },
+          {
+            day: 13, region: "lisbon", base: "Lisbon (Buffer Night)",
+            title: "Fly Madeira -> Lisbon, Belem & Farewell Sunset",
+            transit: "Drop Car #2 at FNC -> 1h45m flight FNC -> LIS",
+            stops: [
+              { id: "m13-s1", name: "Belem Waterfront & Jeronimos", lat: 38.6979, lng: -9.2067, desc: "Stress-free buffer night in Lisbon before long-haul flight: riverfront walk, Pasteis de Belem, and optional cloisters.", bookAhead: true },
+              { id: "m13-s2", name: "Miradouro de Santa Catarina", lat: 38.7095, lng: -9.1477, desc: "Farewell sunset overlooking the Tagus and 25 de Abril Bridge." }
             ]
           },
           {
             day: 14, region: "lisbon", base: "Departure",
-            title: "Fly Home from Lisbon (LIS)",
+            title: "Fly Home from Lisbon (LIS -> SYD)",
             transit: "20m metro or taxi to LIS",
             stops: [
-              { id: "d14-s1", name: "Lisbon Airport (LIS)", lat: 38.7742, lng: -9.1342, desc: "Easy final morning in Lisbon before your flight home." }
+              { id: "m14-s1", name: "Lisbon Airport (LIS)", lat: 38.7742, lng: -9.1342, desc: "Easy final morning in Lisbon before your 1-stop Qatar Airways flight home." }
             ]
           }
         ],
         stopWiki: {
-          "d1-s1": { wiki: "Francisco_Sá_Carneiro_Airport", details: "Porto's compact international airport, 20 minutes from downtown and the fastest gateway straight east onto the A4 highway into the Douro Valley." },
-          "d1-s2": { wiki: "Peso_da_Régua", details: "The historic capital of the Douro wine region. From here, the famous N222 road hugs the southern bank of the river through 27 km of hand-terraced schist vineyards to Pinhao." },
-          "d1-s3": { wiki: "Pinhão_railway_station", details: "A tiny riverside village right in the heart of the Alto Douro UNESCO wine landscape. Staying at a surrounding hillside quinta gives you silent mornings, vineyard trails, and sunset views over the river." },
-          "d2-s1": { wiki: "Alto_Douro_Wine_Region", details: "One of the highest, quietest viewpoints in the valley (560m elevation), looking straight down into a dramatic bend of the Douro flanked by centuries-old terraced vineyards." },
-          "d2-s2": { wiki: "Douro_DOC", details: "Many Douro estates remain family-run. Pair a slow vineyard walk with a seated tasting of dry Douro reds, crisp whites, and vintage Ports." },
-          "d2-s3": { wiki: "Douro", details: "Perched in a tiny whitewashed hilltop village 10 minutes above Pinhao — widely considered the single best golden-hour panorama in the Douro Valley." },
-          "d3-s1": { wiki: "Rabelo_boat", details: "Flat-bottomed wooden boats originally built to haul Port barrels downriver to Porto. A 1-2 hour morning cruise from Pinhao glides past estates you cannot reach by road." },
-          "d3-s2": { wiki: "Tua_River", details: "Where the wild Tua River meets the Douro inside a protected regional nature park — quiet granite gorges, olive groves, and far fewer tour buses." },
-          "d4-s1": { wiki: "Peneda-Gerês_National_Park", details: "Portugal's only national park: rugged granite mountains, emerald waterfall lagoons (Cascata do Arado), stone shepherd villages, and free-roaming Garrano wild ponies." },
-          "d4-s2": { wiki: "Foz_do_Douro", details: "Porto's relaxed seaside quarter where the Douro River pours into the Atlantic. Great for a flat coastal promenade walk, lighthouse views, and oceanfront cafes." },
-          "d5-s1": { wiki: "São_Bento_railway_station", details: "Beaux-Arts train hall lined with 20,000 hand-painted blue-and-white azulejo tiles, leading downhill into the UNESCO-listed Ribeira riverfront district." },
-          "d5-s2": { wiki: "Vila_Nova_de_Gaia", details: "Across the Dom Luis I Bridge from Ribeira, centuries-old Port wine lodges age casks in cool riverside cellars with sweeping views back over Porto's terracotta skyline." },
-          "d5-s3": { wiki: "Dom_Luís_I_Bridge", details: "Romantic 19th-century landscaped gardens with roaming peacocks, shaded camellia paths, and panoramic cliffside viewpoints over the Douro estuary." },
-          "d6-s1": { wiki: "Cristiano_Ronaldo_International_Airport", details: "Famous for its oceanfront runway built on concrete pillars — pick up a compact automatic car here to handle Madeira's steep mountain roads comfortably." },
-          "d6-s2": { wiki: "Ponta_do_Sol", details: "The sunniest village on Madeira's southwest coast, tucked into a quiet valley of banana terraces with pastel cliffside houses, a pebble cove, and laid-back cafes." },
-          "d6-s3": { wiki: "Cabo_Girão", details: "One of Europe's highest sea cliffs (580m), featuring a short glass-floor skywalk looking straight down onto tiny terraced coastal farms and the Atlantic." },
-          "d7-s1": { wiki: "Pico_do_Areeiro", details: "At 1,818m, you drive right up to the jagged volcanic ridge — one of the easiest places to watch sunrise above a sea of clouds before starting the PR1 trail." },
-          "d7-s2": { wiki: "Pico_Ruivo", details: "Madeira's highest summit (1,862m), reached via carved rock tunnels and volcanic knife-edge ridges (PR1) or a gentler 5.6 km out-and-back walk from Achada do Teixeira (PR1.2)." },
-          "d8-s1": { wiki: "Laurisilva_of_Madeira", details: "UNESCO-listed prehistoric laurel forest high on the Paul da Serra plateau, where centuries-old twisted trees stand in open misty pastures — flat, surreal, and zero hard climbing." },
-          "d8-s2": { wiki: "Porto_Moniz", details: "Natural ocean swimming pools sculpted out of black volcanic basalt on the northwest coast, constantly refreshed by Atlantic waves — ideal for soaking sore legs after PR1." },
-          "d8-s3": { wiki: "Seixal_(Porto_Moniz)", details: "A dramatic crescent of soft volcanic black sand backed by sheer emerald cliffs and waterfalls spilling straight toward the sea." },
-          "d9-s1": { wiki: "Levada", details: "Madeira's historic stone irrigation channels double as gentle, nearly flat forest walking trails. PR9 Caldeirao Verde winds through dense laurel jungle to a 100m waterfall." },
-          "d9-s2": { wiki: "Santana,_Madeira", details: "Lush north-coast highlands known for traditional steep-pitched thatched A-frame cottages and sweeping views over green sea cliffs." },
-          "d10-s1": { wiki: "Monte_(Funchal)", details: "Lush hillside botanical estate above Funchal blending tropical flora, Japanese-inspired koi ponds, tile art, and shaded stone paths." },
-          "d10-s2": { wiki: "Câmara_de_Lobos", details: "A sheltered, postcard-pretty fishing bay painted by Winston Churchill in 1950, lined with colorful wooden boats and casual bars serving fresh Madeiran poncha." },
-          "d10-s3": { wiki: "Ponta_de_São_Lourenço", details: "Madeira's dry, wind-sculpted eastern peninsula — reddish volcanic cliffs dropping into turquoise water. Even walking the first 30-45 minutes delivers huge coastal views." },
-          "d11-s1": { wiki: "Lisbon_Airport", details: "Just 20 minutes by metro or taxi from central Lisbon, making the arrival from Madeira and final departure completely stress-free." },
-          "d11-s2": { wiki: "Alfama", details: "Lisbon's oldest hillside quarter, a quiet maze of Moorish alleys, tile facades, and pine-shaded miradouros with traditional Fado houses." },
-          "d12-s1": { wiki: "Quinta_da_Regaleira", details: "A romantic 19th-century UNESCO estate in Sintra's cool forested hills, famous for mossy botanical gardens, hidden grottoes, and the spiral stone Initiation Well." },
-          "d12-s2": { wiki: "Pena_Palace", details: "Colorful hilltop Romanticist palace above Sintra's misty forests — book the first morning slot to beat crowds, or opt for the quieter Moorish Castle ramparts next door." },
-          "d12-s3": { wiki: "Cabo_da_Roca", details: "Mainland Europe's westernmost headland — 140m granite cliffs and lighthouse overlooking the Atlantic, paired with a breezy evening in Cascais." },
-          "d13-s1": { wiki: "Óbidos,_Portugal", details: "A compact, completely walled medieval hilltop town 1 hour north of Lisbon — flower-draped whitewashed lanes, walkable castle ramparts, independent bookshops, and cherry ginjinha." },
-          "d13-s2": { wiki: "Jerónimos_Monastery", details: "16th-century UNESCO masterpiece of ornate Manueline limestone carving along the Tagus riverfront, steps from the original Pasteis de Belem." },
-          "d13-s3": { wiki: "25_de_Abril_Bridge", details: "A local sunset terrace in Lisbon's Bica/Santa Catarina quarter looking straight down the Tagus River toward the iconic red suspension bridge." },
-          "d14-s1": { wiki: "Lisbon_Airport", details: "Easy 20-minute morning transfer from central Lisbon for your flight home." }
+          "m1-s1": { wiki: "Lisbon_Airport", details: "Just 20 minutes by metro or taxi from central Lisbon — arriving at 13:25 lets you check in cleanly and beat jet lag." },
+          "m1-s2": { wiki: "Alfama", details: "Lisbon's oldest hillside quarter, a quiet maze of Moorish alleys, tile facades, and pine-shaded miradouros with traditional Fado houses." },
+          "m2-s1": { wiki: "Quinta_da_Regaleira", details: "Romantic 19th-century UNESCO estate in Sintra's cool forested hills, famous for mossy botanical gardens, grottos, and the spiral Initiation Well." },
+          "m2-s2": { wiki: "Pena_Palace", details: "Colorful hilltop Romanticist palace above Sintra's forests — book the first morning slot to beat crowds, or opt for the quieter Moorish Castle ramparts." },
+          "m2-s3": { wiki: "Cabo_da_Roca", details: "Mainland Europe's westernmost headland: 140m granite cliffs and lighthouse above the Atlantic, paired with a breezy evening in Cascais." },
+          "m3-s1": { wiki: "Óbidos,_Portugal", details: "Compact walled medieval hilltop town right on the drive from Lisbon to Douro — flower-draped whitewashed lanes, walkable castle ramparts, and cherry ginjinha." },
+          "m3-s2": { wiki: "Peso_da_Régua", details: "Historic Douro wine capital; from here the scenic N222 hugs the river for 27 km of hand-terraced schist vineyards to Pinhao." },
+          "m3-s3": { wiki: "Pinhão_railway_station", details: "Tiny riverside village in the heart of the Alto Douro UNESCO wine landscape, surrounded by silent hillside quintas." },
+          "m4-s1": { wiki: "Alto_Douro_Wine_Region", details: "560m viewpoint high above a dramatic bend of the Douro flanked by centuries-old terraced vineyards." },
+          "m4-s2": { wiki: "Douro_DOC", details: "Family-run Douro estates pairing slow vineyard walks with seated tastings of dry reds, crisp whites, and vintage Ports." },
+          "m4-s3": { wiki: "Douro", details: "Whitewashed hilltop village 10 minutes above Pinhao with the valley's best golden-hour panorama." },
+          "m5-s1": { wiki: "Rabelo_boat", details: "Traditional flat-bottomed wooden Port-barrel boat gliding past roadless terraced estates." },
+          "m5-s2": { wiki: "Tua_River", details: "Protected regional nature park of quiet granite gorges, olive groves, and far fewer visitors." },
+          "m6-s1": { wiki: "Peneda-Gerês_National_Park", details: "Portugal's only national park — granite peaks, emerald waterfall lagoons (Cascata do Arado), and wild Garrano ponies." },
+          "m6-s2": { wiki: "Foz_do_Douro", details: "Porto's breezy Atlantic quarter where the Douro River pours into the ocean." },
+          "m7-s1": { wiki: "São_Bento_railway_station", details: "Beaux-Arts rail hall lined with 20,000 blue-and-white azulejo tiles leading downhill into UNESCO Ribeira." },
+          "m7-s2": { wiki: "Vila_Nova_de_Gaia", details: "Historic Port wine lodges across the Dom Luis I Bridge with sweeping views back over Porto's terracotta skyline." },
+          "m7-s3": { wiki: "Dom_Luís_I_Bridge", details: "19th-century landscaped hilltop gardens with roaming peacocks and panoramic Douro estuary views." },
+          "m8-s1": { wiki: "Cristiano_Ronaldo_International_Airport", details: "Dramatic oceanfront runway built on concrete pillars — pick up a compact automatic car here." },
+          "m8-s2": { wiki: "Cabo_Girão", details: "580m sea cliff with a short glass-floor skywalk overlooking tiny terraced coastal farms." },
+          "m8-s3": { wiki: "Ponta_do_Sol", details: "Sunniest, most laid-back southwest coastal village on Madeira — your single base for 5 nights." },
+          "m9-s1": { wiki: "Pico_do_Areeiro", details: "Drive or shuttle straight up to 1,818m for sunrise above a sea of clouds before starting PR1." },
+          "m9-s2": { wiki: "Pico_Ruivo", details: "Madeira's highest summit (1,862m), reached via PR1 volcanic ridges (exit PR1.2 to Achada do Teixeira)." },
+          "m10-s1": { wiki: "Laurisilva_of_Madeira", details: "UNESCO prehistoric laurel forest on Paul da Serra — ancient twisted trees in misty open pastures, completely flat." },
+          "m10-s2": { wiki: "Porto_Moniz", details: "Natural black-basalt volcanic ocean swimming pools on the northwest coast — ideal post-hike recovery." },
+          "m10-s3": { wiki: "Seixal_(Porto_Moniz)", details: "Soft volcanic black-sand beach backed by sheer emerald cliffs and coastal waterfalls." },
+          "m11-s1": { wiki: "Levada", details: "Mostly flat, shaded 13 km forest walk along a historic stone irrigation channel to the 100m Caldeirao Verde waterfall." },
+          "m11-s2": { wiki: "Santana,_Madeira", details: "Lush north-coast highlands known for thatched A-frame cottages and sweeping green sea cliffs." },
+          "m12-s1": { wiki: "Monte_(Funchal)", details: "Lush hillside botanical estate above Funchal with koi ponds, tile art, and shaded stone paths." },
+          "m12-s2": { wiki: "Câmara_de_Lobos", details: "Colorful sheltered fishing bay painted by Winston Churchill — great for casual afternoon poncha." },
+          "m12-s3": { wiki: "Ponta_de_São_Lourenço", details: "Wind-sculpted eastern volcanic peninsula — even a 30-45m walk out delivers huge cliff views." },
+          "m13-s1": { wiki: "Jerónimos_Monastery", details: "16th-century UNESCO Manueline cloisters on the Tagus riverfront beside Pasteis de Belem." },
+          "m13-s2": { wiki: "25_de_Abril_Bridge", details: "Relaxed local sunset terrace looking straight down the Tagus toward Lisbon's red suspension bridge." },
+          "m14-s1": { wiki: "Lisbon_Airport", details: "Easy 20-minute morning transfer from central Lisbon for your flight home." }
         },
         bookings: [
-          { id: "bk-flights-mad", title: "Domestic Flights: OPO -> FNC & FNC -> LIS", sub: "Days 6 & 11 — TAP / easyJet / Ryanair direct (~2h each); book 1-2 months ahead" },
-          { id: "bk-car-douro", title: "Car Rental #1: Porto Airport (Days 1-4)", sub: "Pick up at OPO, drop off in Porto city/airport on Day 4" },
-          { id: "bk-car-madeira", title: "Car Rental #2: Madeira FNC (Days 6-11)", sub: "Compact car with good hill power (automatic recommended for steep roads)" },
-          { id: "bk-douro-quinta", title: "Douro Valley Quinta Stay & Tastings", sub: "Days 1-3 — Book small family estates well ahead" },
-          { id: "bk-gaia", title: "Gaia Port Cellar Tasting (Porto)", sub: "Day 5 — Reserve English tour slot" },
-          { id: "bk-madeira-trails", title: "Madeira PR Trail Fees (SIMplifica)", sub: "Days 7 & 9 — ~EUR 3/person online permit for PR1 & PR9 (plus PR8 if doing Day 10 optional walk)" },
-          { id: "bk-regaleira", title: "Quinta da Regaleira / Pena Palace (Sintra)", sub: "Day 12 — Timed entry slots" },
-          { id: "bk-jeronimos", title: "Jeronimos Monastery (Lisbon, optional)", sub: "Day 13 — Timed entry if going inside" }
+          { id: "bk-intl-lis", title: "Return Flights: SYD <-> LIS (1-stop Qatar Airways)", sub: "Round-trip Lisbon avoids open-jaw fees and arrives 13:25" },
+          { id: "bk-flights-mad", title: "Domestic Flights: OPO -> FNC & FNC -> LIS", sub: "Days 8 & 13 — TAP / easyJet / Ryanair direct (~2h each)" },
+          { id: "bk-car-pt", title: "Car Rental #1: Lisbon -> Porto (Days 3-6)", sub: "Pick up Lisbon city/airport, drive via Obidos & Douro, drop in Porto" },
+          { id: "bk-car-madeira", title: "Car Rental #2: Madeira FNC (Days 8-13)", sub: "Compact automatic recommended for steep mountain roads" },
+          { id: "bk-douro-quinta", title: "Douro Valley Quinta Stay & Tastings", sub: "Days 3-5 — Book small family estates well ahead" },
+          { id: "bk-gaia", title: "Gaia Port Cellar Tasting (Porto)", sub: "Day 7 — Reserve English tour slot" },
+          { id: "bk-madeira-trails", title: "Madeira PR1 Transfer + SIMplifica Permits", sub: "Day 9 (PR1 ~EUR 10.50 + sunrise shuttle) & Day 11 (PR9 ~EUR 3)" },
+          { id: "bk-sintra", title: "Quinta da Regaleira / Pena Palace (Sintra)", sub: "Day 2 — Timed entry slots" }
         ],
         stays: [
-          { id: "stay-douro", label: "Douro Valley — Pinhao / Alijo Quinta (Nights 1-3)", placeholder: "Vineyard quinta confirmation" },
-          { id: "stay-porto", label: "Porto (Nights 4-5)", placeholder: "Hotel / guesthouse (Cedofeita, Ribeira, or Foz)" },
-          { id: "stay-madeira", label: "Madeira — Ponta do Sol (Nights 6-10)", placeholder: "Chill coastal base confirmation (1 base for all 5 nights)" },
-          { id: "stay-lisbon", label: "Lisbon (Nights 11-13)", placeholder: "Quiet neighborhood stay (Principe Real, Graca, or Santos)" }
+          { id: "stay-lisbon-1", label: "Lisbon (Nights 1-2)", placeholder: "Principe Real, Graca, or Santos" },
+          { id: "stay-douro", label: "Douro Valley — Pinhao Quinta (Nights 3-5)", placeholder: "Vineyard quinta confirmation" },
+          { id: "stay-porto", label: "Porto (Nights 6-7)", placeholder: "Cedofeita, Ribeira, or Foz" },
+          { id: "stay-madeira", label: "Madeira — Ponta do Sol (Nights 8-12)", placeholder: "Single southwest coastal base (5 nights)" },
+          { id: "stay-lisbon-2", label: "Lisbon Buffer Night (Night 13)", placeholder: "Final night before SYD flight" }
         ],
         transitLegs: [
-          { leg: "OPO -> Douro Valley", car: "1h 30m (A4/N222)", alt: "2h 20m Linha do Douro", rec: "Car (for quintas & miradouros)" },
-          { leg: "Douro -> Geres -> Porto", car: "3h 20m scenic loop", alt: "N/A (Geres needs car)", rec: "Car, drop off in Porto" },
-          { leg: "Porto (OPO) -> Madeira (FNC)", car: "N/A", alt: "2h 00m direct flight", rec: "Direct flight (TAP / easyJet)" },
-          { leg: "Madeira Trailheads (from Ponta do Sol)", car: "35-60m each way", alt: "Limited buses", rec: "Rental car" },
-          { leg: "Madeira (FNC) -> Lisbon (LIS)", car: "N/A", alt: "1h 45m direct flight", rec: "Direct flight" },
           { leg: "Lisbon -> Sintra & Coast", car: "40m (tight parking)", alt: "40m CP Rossio train", rec: "Train" },
-          { leg: "Lisbon -> Obidos (Half-Day)", car: "1h 05m (A8)", alt: "1h 00m Rapida Verde bus", rec: "Direct bus (Campo Grande)" },
-          { leg: "Lisbon -> Airport (LIS)", car: "15-20m taxi/Uber", alt: "25m Metro Red Line", rec: "Metro or Uber" }
+          { leg: "Lisbon -> Obidos -> Douro", car: "1h05m + 3h00m", alt: "No direct rail", rec: "Car #1 (Days 3-6)" },
+          { leg: "Douro -> Geres -> Porto", car: "3h 20m scenic loop", alt: "Geres needs car", rec: "Car #1, drop in Porto" },
+          { leg: "Porto (OPO) -> Madeira (FNC)", car: "N/A", alt: "2h 00m direct flight", rec: "Direct flight" },
+          { leg: "Madeira Trailheads", car: "35-60m each way", alt: "PR1 sunrise shuttle", rec: "Car #2 + PR1 transfer" },
+          { leg: "Madeira (FNC) -> Lisbon (LIS)", car: "N/A", alt: "1h 45m direct flight", rec: "Direct flight (Day 13)" },
+          { leg: "Lisbon -> Airport (LIS)", car: "20m taxi/Uber", alt: "25m Metro Red Line", rec: "Metro or Uber" }
         ],
         transitNotes: [
-          "<strong>Two short car rentals, zero city driving:</strong> Rent a car at Porto Airport for Days 1-4 (Douro + Peneda-Geres), and a second car at Madeira FNC for Days 6-11. In Porto and Lisbon, walk and use metro/trains.",
-          "<strong>Madeira weather &amp; trail permits:</strong> Classified PR trails require a small online permit (~EUR 3/hike via Madeira SIMplifica). Because Ponta do Sol is 45-60m from every trailhead, swap hike days freely based on morning mountain webcams."
+          "<strong>Round-trip LIS advantage:</strong> Flying 1-stop Qatar Airways SYD <-> LIS turns Obidos into a zero-backtrack drive-through stop on Day 3, and Night 13 in Lisbon gives a stress-free buffer before your long-haul flight home.",
+          "<strong>Madeira PR1 tip:</strong> Book a shared sunrise transfer (Pico Transfers / Do It Madeira) for PR1 -> Pico Ruivo -> Achada do Teixeira, or park at Ribeira das Cales + 20m taxi up to Areeiro for the PR1 Pedra Rija sampler + PR3 downhill."
         ],
         landRoutes: [
-          [[41.2481, -8.6814], [41.1631, -7.7897], [41.1897, -7.5476], [41.2102, -7.4285], [41.1897, -7.5476], [41.7244, -8.1289], [41.1456, -8.6109]],
-          [[32.6979, -16.7745], [32.6808, -17.1046], [32.7355, -16.9287], [32.7589, -16.9424], [32.8087, -17.1419], [32.8679, -17.1705], [32.7836, -16.9056], [32.7434, -16.7010], [32.6979, -16.7745]],
-          [[38.7742, -9.1342], [38.7166, -9.1314], [38.7963, -9.3960], [38.7804, -9.4991], [38.7166, -9.1314], [39.3606, -9.1567], [38.7166, -9.1314]]
+          [[38.7742, -9.1342], [38.7166, -9.1314], [38.7963, -9.3960], [38.7804, -9.4991], [38.7166, -9.1314], [39.3606, -9.1567], [41.1631, -7.7897], [41.1897, -7.5476], [41.2102, -7.4285], [41.1897, -7.5476], [41.7244, -8.1289], [41.1456, -8.6109], [41.2481, -8.6814]],
+          [[32.6979, -16.7745], [32.6808, -17.1046], [32.7355, -16.9287], [32.7589, -16.9424], [32.8087, -17.1419], [32.8679, -17.1705], [32.7836, -16.9056], [32.7434, -16.7010], [32.6979, -16.7745]]
         ],
         flightRoutes: [
           [[41.2481, -8.6814], [32.6979, -16.7745]],
@@ -1007,85 +1004,85 @@
 
       spain: {
         id: "spain",
-        storageKey: "portugal_spain_trip_planner_v1",
+        storageKey: "portugal_spain_trip_planner_lis_v1",
         title: "Portugal & Southern Spain (14d)",
-        subtitle: "OPO -> Douro (3n) -> Obidos -> Lisbon/Sintra (3n) -> Seville (3n) -> Ronda (2n) -> Granada (2n) -> AGP",
+        subtitle: "LIS -> Lisbon/Sintra (3n) -> Obidos -> Douro (3n) -> OPO -> SVQ Seville (3n) -> Ronda (2n) -> Granada (2n) -> AGP",
         zoomZones: [
           { label: "Portugal",  filter: d => d.region === "douro" || d.region === "lisbon" },
           { label: "Andalusia", filter: d => d.region !== "douro" && d.region !== "lisbon" }
         ],
         regions: {
-          douro:   { label: "Douro Valley",     color: "#6d435a" },
-          lisbon:  { label: "Obidos & Lisbon",  color: "#1b365d" },
-          seville: { label: "Seville",          color: "#b87d1e" },
-          ronda:   { label: "Ronda & Gorges",   color: "#c85a32" },
-          granada: { label: "Granada & Sierra", color: "#3f6a58" }
+          lisbon:  { label: "Lisbon / Sintra / Obidos", color: "#1b365d" },
+          douro:   { label: "Douro Valley",             color: "#6d435a" },
+          seville: { label: "Seville",                  color: "#b87d1e" },
+          ronda:   { label: "Ronda & Gorges",           color: "#c85a32" },
+          granada: { label: "Granada & Sierra",         color: "#3f6a58" }
         },
         itinerary: [
           {
-            day: 1, region: "douro", base: "Douro Valley (Night 1/3)",
-            title: "Arrive Porto & Scenic Drive into Douro",
-            transit: "Arrive OPO -> Pinhao quinta (1h30m drive via N222)",
+            day: 1, region: "lisbon", base: "Lisbon (Night 1/3)",
+            title: "Arrive Lisbon (13:25) & Alfama Sunset",
+            transit: "Arrive LIS -> City center (20m metro/taxi)",
             stops: [
-              { id: "s1-s1", name: "Porto Airport (OPO)", lat: 41.2481, lng: -8.6814, desc: "Pick up rental car for Days 1-4 (drop in Lisbon) and drive east into wine country." },
-              { id: "s1-s2", name: "Peso da Regua & N222 Drive", lat: 41.1631, lng: -7.7897, desc: "27 km riverside drive along terraced schist vineyards to Pinhao." },
-              { id: "s1-s3", name: "Pinhao Valley Quinta", lat: 41.1897, lng: -7.5476, desc: "Check into a quiet vineyard estate and unwind over sunset." }
+              { id: "s1-s1", name: "Lisbon Airport (LIS)", lat: 38.7742, lng: -9.1342, desc: "Arrive 13:25 on 1-stop Qatar flight, check in and decompress." },
+              { id: "s1-s2", name: "Alfama & Miradouro da Graca", lat: 38.7166, lng: -9.1314, desc: "Light afternoon walk through Alfama alleys, terrace sunset, and Fado dinner." }
             ]
           },
           {
-            day: 2, region: "douro", base: "Douro Valley (Night 2/3)",
-            title: "Vineyard Trails, Miradouros & Quintas",
-            transit: "Short scenic drives (15-25m)",
-            stops: [
-              { id: "s2-s1", name: "Miradouro de Sao Leonardo de Galafura", lat: 41.1753, lng: -7.6745, desc: "Sweeping 560m viewpoint high above a bend in the Douro River." },
-              { id: "s2-s2", name: "Quinta Walk & Wine Tasting", lat: 41.1904, lng: -7.5425, desc: "Terraced vineyard walk and seated small-estate tasting (e.g., Quinta do Crasto or Bomfim).", bookAhead: true },
-              { id: "s2-s3", name: "Miradouro de Casal de Loivos", lat: 41.2015, lng: -7.5529, desc: "Golden-hour hilltop overlook right above Pinhao." }
-            ]
-          },
-          {
-            day: 3, region: "douro", base: "Douro Valley (Night 3/3)",
-            title: "Rabelo River Boat & Tua Nature Park",
-            transit: "30m scenic drive or boat",
-            stops: [
-              { id: "s3-s1", name: "Pinhao Rabelo River Boat", lat: 41.1886, lng: -7.5484, desc: "Peaceful 1-2h morning cruise along the quietest stretch of the Douro." },
-              { id: "s3-s2", name: "Foz Tua & Vale do Tua Nature Park", lat: 41.2102, lng: -7.4285, desc: "Quiet granite canyons, olive groves, and a slow riverside lunch." }
-            ]
-          },
-          {
-            day: 4, region: "lisbon", base: "Lisbon (Night 1/3)",
-            title: "Douro -> Obidos Walled Town -> Lisbon",
-            transit: "3h00m drive to Obidos -> 1h05m to Lisbon (drop car)",
-            stops: [
-              { id: "s4-s1", name: "Obidos Medieval Walled Town", lat: 39.3606, lng: -9.1567, desc: "Zero-backtrack stop en route south: whitewashed lanes, castle ramparts walk, bookshops, and ginjinha." },
-              { id: "s4-s2", name: "Alfama & Miradouro da Graca", lat: 38.7166, lng: -9.1314, desc: "Drop car in Lisbon, check into a quiet neighborhood, and catch sunset over the Tagus." }
-            ]
-          },
-          {
-            day: 5, region: "lisbon", base: "Lisbon (Night 2/3)",
+            day: 2, region: "lisbon", base: "Lisbon (Night 2/3)",
             title: "Sintra Forests, Palaces & Wild Coast",
             transit: "40m train from Rossio to Sintra",
             stops: [
-              { id: "s5-s1", name: "Quinta da Regaleira (Sintra)", lat: 38.7963, lng: -9.3960, desc: "Mossy gardens, grottos, forest paths, and the spiral Initiation Well.", bookAhead: true },
-              { id: "s5-s2", name: "Pena Palace or Moorish Castle", lat: 38.7876, lng: -9.3906, desc: "Book first slot for Pena Palace, or walk the quieter stone ramparts of the Moorish Castle above the forest.", bookAhead: true },
-              { id: "s5-s3", name: "Cabo da Roca & Cascais Coast", lat: 38.7804, lng: -9.4991, desc: "Westernmost cliffs of mainland Europe, then seaside dinner in Cascais and coastal train back." }
+              { id: "s2-s1", name: "Quinta da Regaleira (Sintra)", lat: 38.7963, lng: -9.3960, desc: "Mossy botanical gardens, grottos, forest paths, and spiral Initiation Well.", bookAhead: true },
+              { id: "s2-s2", name: "Pena Palace or Moorish Castle", lat: 38.7876, lng: -9.3906, desc: "First morning slot for Pena Palace, or the quieter stone ramparts of the Moorish Castle.", bookAhead: true },
+              { id: "s2-s3", name: "Cabo da Roca & Cascais Coast", lat: 38.7804, lng: -9.4991, desc: "Westernmost cliffs of mainland Europe, seaside dinner in Cascais, coastal train back." }
             ]
           },
           {
-            day: 6, region: "lisbon", base: "Lisbon (Night 3/3)",
+            day: 3, region: "lisbon", base: "Lisbon (Night 3/3)",
             title: "Chill Lisbon: Belem, Gardens & Sunset",
             transit: "Tram 15E / Walking",
             stops: [
-              { id: "s6-s1", name: "Belem Waterfront & Jeronimos", lat: 38.6979, lng: -9.2067, desc: "Morning riverfront walk, Pasteis de Belem, and optional monastery cloisters.", bookAhead: true },
-              { id: "s6-s2", name: "Principe Real Botanical Garden", lat: 38.7163, lng: -9.1489, desc: "Shaded 19th-century botanical sanctuary and laid-back cafes." },
-              { id: "s6-s3", name: "Miradouro de Santa Catarina", lat: 38.7095, lng: -9.1477, desc: "Local sunset terrace looking down the river to the 25 de Abril Bridge." }
+              { id: "s3-s1", name: "Belem Waterfront & Jeronimos", lat: 38.6979, lng: -9.2067, desc: "Morning riverfront walk, Pasteis de Belem, and optional monastery cloisters.", bookAhead: true },
+              { id: "s3-s2", name: "Principe Real Botanical Garden", lat: 38.7163, lng: -9.1489, desc: "Shaded 19th-century botanical sanctuary and laid-back cafes." },
+              { id: "s3-s3", name: "Miradouro de Santa Catarina", lat: 38.7095, lng: -9.1477, desc: "Local sunset terrace looking down the river to the 25 de Abril Bridge." }
+            ]
+          },
+          {
+            day: 4, region: "douro", base: "Douro Valley (Night 1/3)",
+            title: "Lisbon -> Obidos Walled Town -> Douro Valley",
+            transit: "Pick up Car #1 -> 1h05m to Obidos -> 3h00m to Pinhao",
+            stops: [
+              { id: "s4-s1", name: "Obidos Medieval Walled Town", lat: 39.3606, lng: -9.1567, desc: "Zero-backtrack stop en route north: whitewashed lanes, castle ramparts walk, bookshops, and ginjinha." },
+              { id: "s4-s2", name: "Peso da Regua & N222 Drive", lat: 41.1631, lng: -7.7897, desc: "27 km riverside drive along terraced schist vineyards to Pinhao." },
+              { id: "s4-s3", name: "Pinhao Valley Quinta", lat: 41.1897, lng: -7.5476, desc: "Check into a quiet vineyard estate for sunset." }
+            ]
+          },
+          {
+            day: 5, region: "douro", base: "Douro Valley (Night 2/3)",
+            title: "Vineyard Trails, Miradouros & Quintas",
+            transit: "Short scenic drives (15-25m)",
+            stops: [
+              { id: "s5-s1", name: "Miradouro de Sao Leonardo de Galafura", lat: 41.1753, lng: -7.6745, desc: "Sweeping 560m viewpoint high above a bend in the Douro River." },
+              { id: "s5-s2", name: "Quinta Walk & Wine Tasting", lat: 41.1904, lng: -7.5425, desc: "Terraced vineyard walk and small-estate tasting (e.g., Quinta do Crasto or Bomfim).", bookAhead: true },
+              { id: "s5-s3", name: "Miradouro de Casal de Loivos", lat: 41.2015, lng: -7.5529, desc: "Golden-hour hilltop overlook right above Pinhao." }
+            ]
+          },
+          {
+            day: 6, region: "douro", base: "Douro Valley (Night 3/3)",
+            title: "Rabelo River Boat & Tua Nature Park",
+            transit: "30m scenic drive or boat",
+            stops: [
+              { id: "s6-s1", name: "Pinhao Rabelo River Boat", lat: 41.1886, lng: -7.5484, desc: "Peaceful 1-2h morning cruise along the quietest stretch of the Douro." },
+              { id: "s6-s2", name: "Foz Tua & Vale do Tua Nature Park", lat: 41.2102, lng: -7.4285, desc: "Quiet granite canyons, olive groves, and slow riverside lunch." }
             ]
           },
           {
             day: 7, region: "seville", base: "Seville (Night 1/3)",
-            title: "Fly Lisbon -> Seville & Plaza de Espana",
-            transit: "1h05m direct flight LIS -> SVQ + 20m taxi",
+            title: "Drive to OPO, Fly -> Seville & Plaza de Espana",
+            transit: "1h30m drive to OPO (drop Car #1) + 1h15m direct flight OPO -> SVQ",
             stops: [
-              { id: "s7-s1", name: "Seville Airport (SVQ)", lat: 37.4180, lng: -5.8931, desc: "Quick hop across the border — skips a 9h rail detour via Madrid. No car needed in Seville." },
+              { id: "s7-s1", name: "Seville Airport (SVQ)", lat: 37.4180, lng: -5.8931, desc: "Direct hop from Porto into Andalusia — no car needed in Seville." },
               { id: "s7-s2", name: "Barrio Santa Cruz", lat: 37.3860, lng: -5.9896, desc: "Orange-tree plazas, whitewashed courtyards, and car-free pedestrian alleys." },
               { id: "s7-s3", name: "Plaza de Espana & Maria Luisa Park", lat: 37.3772, lng: -5.9869, desc: "Golden-hour stroll along tiled canal bridges and shaded park avenues." }
             ]
@@ -1111,10 +1108,10 @@
           {
             day: 10, region: "ronda", base: "Ronda / White Villages (Night 1/2)",
             title: "Drive to Zahara de la Sierra & Ronda",
-            transit: "Pick up car in Seville -> 1h45m scenic mountain drive",
+            transit: "Pick up Car #2 in Seville -> 1h45m scenic mountain drive",
             stops: [
               { id: "s10-s1", name: "Zahara de la Sierra", lat: 36.8405, lng: -5.3906, desc: "Quiet whitewashed hilltop village perched above a bright turquoise reservoir inside Grazalema Natural Park." },
-              { id: "s10-s2", name: "Ronda & Puente Nuevo Gorge", lat: 36.7406, lng: -5.1659, desc: "18th-century stone bridge spanning the 120m El Tajo canyon — peaceful once day-trippers leave at dusk." }
+              { id: "s10-s2", name: "Ronda & Puente Nuevo Gorge", lat: 36.7406, lng: -5.1659, desc: "18th-century stone bridge spanning the 120m El Tajo canyon — peaceful once day-trippers leave." }
             ]
           },
           {
@@ -1122,7 +1119,7 @@
             title: "Hike #1: El Caminito del Rey & White Villages",
             transit: "1h00m drive from Ronda to Ardales/El Chorro",
             stops: [
-              { id: "s11-s1", name: "El Caminito del Rey", lat: 36.9159, lng: -4.7728, desc: "Spectacular, mostly flat 8 km cliffside boardwalk pinned to a 100m limestone gorge. Book tickets weeks ahead.", bookAhead: true },
+              { id: "s11-s1", name: "El Caminito del Rey", lat: 36.9159, lng: -4.7728, desc: "Spectacular, mostly flat 8 km cliffside boardwalk pinned to a 100m limestone gorge. Book 4-8 weeks ahead.", bookAhead: true },
               { id: "s11-s2", name: "Sierra de Grazalema / Setenil", lat: 36.8639, lng: -5.1815, desc: "Slow afternoon coffee under rock-overhang houses in Setenil or mountain views back toward Ronda." }
             ]
           },
@@ -1140,242 +1137,240 @@
             title: "Chill Nature Day: Las Alpujarras (Sierra Nevada)",
             transit: "1h15m mountain drive south of Granada",
             stops: [
-              { id: "s13-s1", name: "Las Alpujarras (Pampaneira & Capileira)", lat: 36.9403, lng: -3.3612, desc: "Peaceful white mountain villages on the southern flank of Sierra Nevada — optional gentle valley walk between villages and long mountain lunch." }
+              { id: "s13-s1", name: "Las Alpujarras (Pampaneira & Capileira)", lat: 36.9403, lng: -3.3612, desc: "Peaceful white mountain villages on the southern flank of Sierra Nevada — optional gentle valley walk and long lunch." }
             ]
           },
           {
             day: 14, region: "granada", base: "Departure",
-            title: "Drive to Malaga Airport (AGP) & Fly Home",
-            transit: "1h30m easy motorway drive from Granada to AGP",
+            title: "Drive to Malaga (AGP) & Fly Home",
+            transit: "1h30m drive to AGP (or 1h15m hop AGP -> LIS if round-trip)",
             stops: [
-              { id: "s14-s1", name: "Malaga Airport (AGP)", lat: 36.6749, lng: -4.4991, desc: "Drop rental car at AGP for your flight home." }
+              { id: "s14-s1", name: "Malaga Airport (AGP)", lat: 36.6749, lng: -4.4991, desc: "Drop Car #2 at AGP for Qatar/multi-city flight home (or short AGP -> LIS hop for round-trip LIS)." }
             ]
           }
         ],
         stopWiki: {
-          "s1-s1": { wiki: "Francisco_Sá_Carneiro_Airport", details: "Porto's compact international airport and the quickest gateway straight east onto the A4 highway into the Douro Valley." },
-          "s1-s2": { wiki: "Peso_da_Régua", details: "The historic heart of the Douro wine region; from here, the N222 hugs the river through 27 km of hand-terraced schist vineyards to Pinhao." },
-          "s1-s3": { wiki: "Pinhão_railway_station", details: "A tiny riverside village surrounded by steep hillside quintas — silent mornings, vineyard trails, and golden-hour views over the Douro." },
-          "s2-s1": { wiki: "Alto_Douro_Wine_Region", details: "One of the highest, quietest viewpoints in the valley (560m), looking straight down into a sweeping bend of terraced vineyards." },
-          "s2-s2": { wiki: "Douro_DOC", details: "Family-run Douro estates where you can pair a slow vineyard walk with a seated tasting of dry reds, crisp whites, and vintage Ports." },
-          "s2-s3": { wiki: "Douro", details: "Perched in a whitewashed hilltop village 10 minutes above Pinhao — widely considered the finest sunset panorama in the Douro Valley." },
-          "s3-s1": { wiki: "Rabelo_boat", details: "Traditional flat-bottomed wooden boats originally built to haul Port barrels downriver — a calm 1-2h cruise past roadless estates." },
-          "s3-s2": { wiki: "Tua_River", details: "Protected regional nature park where the Tua meets the Douro: quiet granite gorges, olive groves, and far fewer visitors." },
-          "s4-s1": { wiki: "Óbidos,_Portugal", details: "A compact, completely walled medieval hilltop town right on the route from Douro to Lisbon — cobblestone lanes, flower-draped whitewashed houses, castle rampart views, and cherry ginjinha." },
-          "s4-s2": { wiki: "Alfama", details: "Lisbon's oldest hillside quarter — Moorish alleys, tile facades, pine-shaded miradouros, and traditional Fado houses." },
-          "s5-s1": { wiki: "Quinta_da_Regaleira", details: "A romantic 19th-century UNESCO estate in Sintra's cool forested hills, famous for mossy botanical gardens, hidden tunnels, and the spiral Initiation Well." },
-          "s5-s2": { wiki: "Pena_Palace", details: "Colorful hilltop Romanticist palace above Sintra's misty forests — book the first morning slot to beat crowds, or opt for the quieter Moorish Castle ramparts next door." },
-          "s5-s3": { wiki: "Cabo_da_Roca", details: "Mainland Europe's westernmost headland: 140m granite cliffs and lighthouse above the Atlantic, paired with a breezy evening in Cascais." },
-          "s6-s1": { wiki: "Jerónimos_Monastery", details: "16th-century UNESCO masterpiece of ornate Manueline limestone carving along the Tagus riverfront, steps from the original Pasteis de Belem." },
-          "s6-s2": { wiki: "Lisbon_Botanical_Garden", details: "A tranquil 19th-century hilltop botanical sanctuary tucked beside Principe Real's leafy plaza and independent cafes." },
-          "s6-s3": { wiki: "25_de_Abril_Bridge", details: "A relaxed local sunset terrace looking straight down the Tagus River toward Lisbon's iconic red suspension bridge." },
-          "s7-s1": { wiki: "Seville_Airport", details: "Direct 1h flight from Lisbon into Andalusia, avoiding a 9-hour train detour via Madrid." },
+          "s1-s1": { wiki: "Lisbon_Airport", details: "20 minutes from central Lisbon — arriving 13:25 lets you settle in cleanly." },
+          "s1-s2": { wiki: "Alfama", details: "Lisbon's oldest hillside quarter — Moorish alleys, tile facades, pine-shaded miradouros, and traditional Fado houses." },
+          "s2-s1": { wiki: "Quinta_da_Regaleira", details: "Romantic 19th-century UNESCO estate in Sintra's cool forested hills, famous for mossy gardens, tunnels, and the spiral Initiation Well." },
+          "s2-s2": { wiki: "Pena_Palace", details: "Colorful hilltop Romanticist palace above Sintra's misty forests — book first slot or opt for the quieter Moorish Castle ramparts." },
+          "s2-s3": { wiki: "Cabo_da_Roca", details: "Mainland Europe's westernmost headland: 140m granite cliffs and lighthouse above the Atlantic, paired with Cascais." },
+          "s3-s1": { wiki: "Jerónimos_Monastery", details: "16th-century UNESCO masterpiece of ornate Manueline limestone carving along the Tagus riverfront, beside Pasteis de Belem." },
+          "s3-s2": { wiki: "Lisbon_Botanical_Garden", details: "Tranquil 19th-century hilltop botanical sanctuary tucked beside Principe Real's leafy plaza and cafes." },
+          "s3-s3": { wiki: "25_de_Abril_Bridge", details: "Relaxed local sunset terrace looking straight down the Tagus River toward Lisbon's red suspension bridge." },
+          "s4-s1": { wiki: "Óbidos,_Portugal", details: "Compact walled medieval hilltop town right on the drive from Lisbon to Douro — cobblestone lanes, castle ramparts, and cherry ginjinha." },
+          "s4-s2": { wiki: "Peso_da_Régua", details: "Historic heart of the Douro wine region; the N222 hugs the river through 27 km of hand-terraced schist vineyards to Pinhao." },
+          "s4-s3": { wiki: "Pinhão_railway_station", details: "Tiny riverside village surrounded by steep hillside quintas — silent mornings, vineyard trails, and golden-hour views." },
+          "s5-s1": { wiki: "Alto_Douro_Wine_Region", details: "One of the highest, quietest viewpoints in the valley (560m), looking straight down into a sweeping bend of terraced vineyards." },
+          "s5-s2": { wiki: "Douro_DOC", details: "Family-run Douro estates where you can pair a slow vineyard walk with a seated tasting of dry reds and vintage Ports." },
+          "s5-s3": { wiki: "Douro", details: "Perched in a whitewashed hilltop village 10 minutes above Pinhao — finest sunset panorama in the Douro Valley." },
+          "s6-s1": { wiki: "Rabelo_boat", details: "Traditional flat-bottomed wooden boats originally built to haul Port barrels downriver — calm 1-2h cruise past roadless estates." },
+          "s6-s2": { wiki: "Tua_River", details: "Protected regional nature park where the Tua meets the Douro: quiet granite gorges, olive groves, and far fewer visitors." },
+          "s7-s1": { wiki: "Seville_Airport", details: "Direct 1h15m flight from Porto (OPO) straight into Andalusia." },
           "s7-s2": { wiki: "Santa_Cruz,_Seville", details: "Seville's historic Jewish quarter: car-free whitewashed alleys, shaded orange-tree squares, and tucked-away tapas bars." },
-          "s7-s3": { wiki: "Plaza_de_España,_Seville", details: "Sweeping semi-circular Renaissance Revival pavilion framed by tiled provincial alcoves, canal bridges, and lush Maria Luisa Park." },
-          "s8-s1": { wiki: "Alcázar_of_Seville", details: "Europe's oldest royal palace still in use — intricate Moorish-Mudejar courtyards surrounded by expansive, peaceful palm and citrus gardens." },
-          "s8-s2": { wiki: "Triana,_Seville", details: "Seville's traditional riverside neighborhood across the Guadalquivir, famous for hand-painted ceramics, flamenco roots, and unhurried evening tapas." },
-          "s9-s1": { wiki: "Casa_de_Pilatos", details: "An uncrowded 16th-century Andalusian palace with lush courtyard gardens and azulejo tilework, paired with sunset views from Las Setas." },
-          "s9-s2": { wiki: "Flamenco", details: "Experience authentic, unamplified Andalusian flamenco in an intimate small courtyard venue rather than a large tourist hall." },
-          "s10-s1": { wiki: "Zahara_de_la_Sierra", details: "One of Andalusia's most striking white villages (pueblos blancos), crowned by a Moorish tower overlooking a bright turquoise mountain reservoir." },
-          "s10-s2": { wiki: "Puente_Nuevo", details: "Ronda's dramatic 120m stone bridge spanning the El Tajo gorge — staying overnight lets you enjoy the quiet cliffs and old town after day-trippers depart." },
-          "s11-s1": { wiki: "Caminito_del_Rey", details: "A thrilling yet mostly flat 8 km wooden boardwalk pinned to the sheer limestone walls of the El Chorro gorge — one of Spain's best half-day nature walks." },
-          "s11-s2": { wiki: "Sierra_de_Grazalema_Natural_Park", details: "Limestone peaks, rare Spanish fir forests, griffon vultures, and quiet rock-carved white villages like Setenil de las Bodegas." },
-          "s12-s1": { wiki: "Alhambra", details: "Granada's breathtaking hilltop Nasrid palace complex and Generalife water gardens set against the snow-dusted Sierra Nevada mountains." },
-          "s12-s2": { wiki: "Albaicín", details: "UNESCO-listed hillside maze of cobbled lanes, jasmine-scented carmenes, and the iconic Mirador de San Nicolas sunset view." },
-          "s13-s1": { wiki: "Alpujarras", details: "Quiet, whitewashed Berber-style mountain villages (Pampaneira, Bubion, Capileira) terraced across the sunny southern slopes of the Sierra Nevada — ideal for a gentle valley walk." },
+          "s7-s3": { wiki: "Plaza_de_España,_Seville", details: "Sweeping semi-circular Renaissance Revival pavilion framed by tiled provincial alcoves, canal bridges, and Maria Luisa Park." },
+          "s8-s1": { wiki: "Alcázar_of_Seville", details: "Europe's oldest royal palace still in use — intricate Moorish-Mudejar courtyards surrounded by expansive palm and citrus gardens." },
+          "s8-s2": { wiki: "Triana,_Seville", details: "Traditional riverside neighborhood across the Guadalquivir, famous for hand-painted ceramics, flamenco roots, and evening tapas." },
+          "s9-s1": { wiki: "Casa_de_Pilatos", details: "Uncrowded 16th-century Andalusian palace with lush courtyard gardens and azulejo tilework, paired with sunset views from Las Setas." },
+          "s9-s2": { wiki: "Flamenco", details: "Experience authentic, unamplified Andalusian flamenco in an intimate small courtyard venue." },
+          "s10-s1": { wiki: "Zahara_de_la_Sierra", details: "One of Andalusia's most striking white villages, crowned by a Moorish tower overlooking a bright turquoise reservoir." },
+          "s10-s2": { wiki: "Puente_Nuevo", details: "Ronda's dramatic 120m stone bridge spanning the El Tajo gorge — peaceful once day-trippers depart." },
+          "s11-s1": { wiki: "Caminito_del_Rey", details: "Thrilling yet mostly flat 8 km wooden boardwalk pinned to the sheer limestone walls of the El Chorro gorge." },
+          "s11-s2": { wiki: "Sierra_de_Grazalema_Natural_Park", details: "Limestone peaks, rare Spanish fir forests, and quiet rock-carved white villages like Setenil de las Bodegas." },
+          "s12-s1": { wiki: "Alhambra", details: "Granada's breathtaking hilltop Nasrid palace complex and Generalife water gardens set against the Sierra Nevada." },
+          "s12-s2": { wiki: "Albaicín", details: "UNESCO hillside maze of cobbled lanes, walled gardens, and the iconic Mirador de San Nicolas sunset view." },
+          "s13-s1": { wiki: "Alpujarras", details: "Quiet whitewashed Berber-style mountain villages terraced across the sunny southern slopes of the Sierra Nevada." },
           "s14-s1": { wiki: "Málaga_Airport", details: "Major international hub 1h30m from Granada with easy rental car drop-off right at the terminal." }
         },
         bookings: [
-          { id: "bk-alhambra", title: "Alhambra & Nasrid Palaces (Granada)", sub: "Day 12 — Book 2-3 months ahead (sells out fastest of anything on this trip)" },
-          { id: "bk-caminito", title: "El Caminito del Rey Tickets", sub: "Day 11 — Book 4-8 weeks ahead via official site (timed entry + shuttle)" },
+          { id: "bk-alhambra", title: "Alhambra & Nasrid Palaces (Granada)", sub: "Day 12 — Book 2-3 months ahead (sells out fastest)" },
+          { id: "bk-caminito", title: "El Caminito del Rey Tickets", sub: "Day 11 — Book 4-8 weeks ahead via official site" },
           { id: "bk-alcazar", title: "Real Alcazar of Seville", sub: "Day 8 — Book timed entry 2-4 weeks ahead" },
-          { id: "bk-flight-svq", title: "Direct Flight: Lisbon (LIS) -> Seville (SVQ)", sub: "Day 7 — ~1h05m (TAP / Ryanair / Vueling)" },
-          { id: "bk-car-pt", title: "Car Rental #1: Portugal (Days 1-4)", sub: "Pick up OPO, drop off in Lisbon after Obidos stop" },
-          { id: "bk-car-es", title: "Car Rental #2: Andalusia (Days 10-14)", sub: "Pick up Seville (Santa Justa/Airport), drop off Malaga Airport (AGP)" },
-          { id: "bk-sintra", title: "Quinta da Regaleira / Pena Palace (Sintra)", sub: "Day 5 — Timed entry slots" },
-          { id: "bk-douro", title: "Douro Valley Quinta Stay & Tastings", sub: "Days 1-3 — Reserve small family estates ahead" }
+          { id: "bk-flight-svq", title: "Direct Flight: Porto (OPO) -> Seville (SVQ)", sub: "Day 7 — ~1h15m (Ryanair / Vueling)" },
+          { id: "bk-car-pt", title: "Car Rental #1: Lisbon -> Porto Airport (Days 4-7)", sub: "Pick up Lisbon, drive via Obidos & Douro, drop at OPO" },
+          { id: "bk-car-es", title: "Car Rental #2: Andalusia (Days 10-14)", sub: "Pick up Seville, drop off Malaga Airport (AGP)" },
+          { id: "bk-sintra", title: "Quinta da Regaleira / Pena Palace (Sintra)", sub: "Day 2 — Timed entry slots" },
+          { id: "bk-douro", title: "Douro Valley Quinta Stay & Tastings", sub: "Days 4-6 — Reserve small family estates ahead" }
         ],
         stays: [
-          { id: "stay-douro", label: "Douro Valley — Pinhao Quinta (Nights 1-3)", placeholder: "Vineyard quinta confirmation" },
-          { id: "stay-lisbon", label: "Lisbon (Nights 4-6)", placeholder: "Quiet neighborhood (Principe Real, Graca, or Santos)" },
-          { id: "stay-seville", label: "Seville (Nights 7-9)", placeholder: "Santa Cruz, El Arenal, or Triana hotel" },
+          { id: "stay-lisbon", label: "Lisbon (Nights 1-3)", placeholder: "Principe Real, Graca, or Santos" },
+          { id: "stay-douro", label: "Douro Valley — Pinhao Quinta (Nights 4-6)", placeholder: "Vineyard quinta confirmation" },
+          { id: "stay-seville", label: "Seville (Nights 7-9)", placeholder: "Santa Cruz, El Arenal, or Triana" },
           { id: "stay-ronda", label: "Ronda / White Villages (Nights 10-11)", placeholder: "Gorge-view hotel or countryside cortijo" },
           { id: "stay-granada", label: "Granada (Nights 12-13)", placeholder: "Albaicin or Realejo boutique stay" }
         ],
         transitLegs: [
-          { leg: "OPO -> Douro Valley", car: "1h 30m (A4/N222)", alt: "2h 20m train", rec: "Car (for quintas)" },
-          { leg: "Douro -> Obidos -> Lisbon", car: "3h 00m + 1h 05m", alt: "No direct train", rec: "Car, drop in Lisbon" },
           { leg: "Lisbon -> Sintra & Coast", car: "40m (tight parking)", alt: "40m CP Rossio train", rec: "Train" },
-          { leg: "Lisbon -> Obidos (Half-Day)", car: "1h 05m (A8)", alt: "1h 00m Rapida Verde bus", rec: "Direct bus (Campo Grande)" },
-          { leg: "Lisbon (LIS) -> Seville (SVQ)", car: "4h 45m (cross-border fee)", alt: "1h 05m direct flight", rec: "Direct flight" },
-          { leg: "Seville -> Zahara -> Ronda", car: "1h 45m scenic", alt: "2h 15m bus", rec: "Car (Days 10-14)" },
-          { leg: "Ronda -> Caminito del Rey", car: "1h 00m", alt: "Limited transit", rec: "Car" },
-          { leg: "Ronda -> Granada", car: "2h 00m", alt: "2h 30m train/bus", rec: "Car" },
-          { leg: "Granada -> Malaga (AGP)", car: "1h 30m (A-92)", alt: "1h 45m bus", rec: "Car, drop at AGP" }
+          { leg: "Lisbon -> Obidos -> Douro", car: "1h05m + 3h00m", alt: "No direct rail", rec: "Car #1 (Days 4-7)" },
+          { leg: "Douro -> OPO -> Seville (SVQ)", car: "1h30m to OPO", alt: "1h15m direct flight", rec: "Drop Car #1 at OPO, fly SVQ" },
+          { leg: "Seville -> Zahara -> Ronda", car: "1h 45m scenic", alt: "2h 15m bus", rec: "Car #2 (Days 10-14)" },
+          { leg: "Ronda -> Caminito del Rey", car: "1h 00m", alt: "Limited transit", rec: "Car #2" },
+          { leg: "Ronda -> Granada", car: "2h 00m", alt: "2h 30m train/bus", rec: "Car #2" },
+          { leg: "Granada -> Malaga (AGP)", car: "1h 30m (A-92)", alt: "1h 45m bus", rec: "Drop Car #2 at AGP" }
         ],
         transitNotes: [
-          "<strong>Avoid cross-border car drop fees:</strong> Rent Car #1 in Portugal (OPO -> Lisbon, Days 1-4) and Car #2 in Spain (Seville -> Malaga, Days 10-14). Dropping a Portuguese car in Spain usually incurs EUR 300-600+ in international drop fees; the 1h LIS -> SVQ flight avoids that completely.",
-          "<strong>Season tip:</strong> Seville and Granada reach 38-42 C in July-August. Best in April-June or September-November."
+          "<strong>Return flight flexibility:</strong> Book Qatar Multi-city (SYD -> LIS / AGP -> SYD) or book round-trip SYD <-> LIS and add a 1h15m AGP -> LIS hop on Day 14.",
+          "<strong>Avoid cross-border drop fees:</strong> Keep Car #1 inside Portugal (Lisbon -> OPO) and Car #2 inside Spain (Seville -> AGP) — saves EUR 300-600+ in international drop fees."
         ],
         landRoutes: [
-          [[41.2481, -8.6814], [41.1631, -7.7897], [41.1897, -7.5476], [41.2102, -7.4285], [41.1897, -7.5476], [39.3606, -9.1567], [38.7166, -9.1314], [38.7963, -9.3960], [38.7804, -9.4991], [38.7166, -9.1314]],
+          [[38.7742, -9.1342], [38.7166, -9.1314], [38.7963, -9.3960], [38.7804, -9.4991], [38.7166, -9.1314], [39.3606, -9.1567], [41.1631, -7.7897], [41.1897, -7.5476], [41.2102, -7.4285], [41.1897, -7.5476], [41.2481, -8.6814]],
           [[37.4180, -5.8931], [37.3831, -5.9902], [36.8405, -5.3906], [36.7406, -5.1659], [36.9159, -4.7728], [36.7406, -5.1659], [37.1761, -3.5881], [36.9403, -3.3612], [37.1761, -3.5881], [36.6749, -4.4991]]
         ],
         flightRoutes: [
-          [[38.7166, -9.1314], [37.4180, -5.8931]]
+          [[41.2481, -8.6814], [37.4180, -5.8931]]
         ]
       },
 
       combined: {
         id: "combined",
-        storageKey: "portugal_combined_18d_planner_v1",
+        storageKey: "portugal_combined_18d_lis_v1",
         title: "Combined Iberia + Madeira (18d)",
-        subtitle: "FNC Madeira (5n) -> Douro (3n) -> Porto (2n) -> Obidos/Lisbon/Sintra (3n) -> Seville (2n) -> Ronda (2n) -> AGP",
+        subtitle: "LIS -> Lisbon/Sintra (3n) -> Obidos -> Douro (3n) -> Porto (2n) -> Madeira (5n) -> Seville (2n) -> Ronda (2n) -> AGP",
         zoomZones: [
+          { label: "Portugal",  filter: d => d.region === "lisbon" || d.region === "douro" || d.region === "porto" },
           { label: "Madeira",   filter: d => d.region === "madeira" },
-          { label: "Portugal",  filter: d => d.region === "douro" || d.region === "porto" || d.region === "lisbon" },
           { label: "Andalusia", filter: d => d.region === "seville" || d.region === "ronda" }
         ],
         regions: {
-          madeira: { label: "Madeira",         color: "#c85a32" },
-          douro:   { label: "Douro Valley",    color: "#6d435a" },
-          porto:   { label: "Porto / Geres",   color: "#3f6a58" },
-          lisbon:  { label: "Obidos & Lisbon", color: "#1b365d" },
-          seville: { label: "Seville",         color: "#b87d1e" },
-          ronda:   { label: "Ronda & Gorges",  color: "#8f3d2e" }
+          lisbon:  { label: "Lisbon / Sintra / Obidos", color: "#1b365d" },
+          douro:   { label: "Douro Valley",             color: "#6d435a" },
+          porto:   { label: "Porto / Geres",            color: "#3f6a58" },
+          madeira: { label: "Madeira",                  color: "#c85a32" },
+          seville: { label: "Seville",                  color: "#b87d1e" },
+          ronda:   { label: "Ronda & Gorges",           color: "#8f3d2e" }
         },
         itinerary: [
           {
-            day: 1, region: "madeira", base: "Madeira — Ponta do Sol (Night 1/5)",
-            title: "Arrive Madeira & Southwest Coast",
-            transit: "Arrive FNC -> Ponta do Sol (40m scenic drive)",
+            day: 1, region: "lisbon", base: "Lisbon (Night 1/3)",
+            title: "Arrive Lisbon (13:25) & Alfama Sunset",
+            transit: "Arrive LIS -> City center (20m metro/taxi)",
             stops: [
-              { id: "c1-s1", name: "Madeira Airport (FNC)", lat: 32.6979, lng: -16.7745, desc: "Pick up Car #1 (compact automatic recommended for steep mountain roads)." },
-              { id: "c1-s2", name: "Cabo Girao Skywalk", lat: 32.6565, lng: -17.0044, desc: "Quick 580m sea-cliff overlook on the drive west." },
-              { id: "c1-s3", name: "Ponta do Sol", lat: 32.6808, lng: -17.1046, desc: "Sunniest, chillest coastal village on Madeira — your single base for all 5 nights." }
+              { id: "c1-s1", name: "Lisbon Airport (LIS)", lat: 38.7742, lng: -9.1342, desc: "Arrive 13:25 on 1-stop Qatar flight, check into Principe Real, Graca, or Santos." },
+              { id: "c1-s2", name: "Alfama & Miradouro da Graca", lat: 38.7166, lng: -9.1314, desc: "Light afternoon walk through Alfama alleys, terrace sunset, and Fado dinner." }
             ]
           },
           {
-            day: 2, region: "madeira", base: "Madeira — Ponta do Sol (Night 2/5)",
-            title: "Hike #1: PR1 Pico do Arieiro to Pico Ruivo",
-            transit: "50m drive to Pico do Arieiro (early for sunrise)",
-            stops: [
-              { id: "c2-s1", name: "Pico do Arieiro (1,818m)", lat: 32.7355, lng: -16.9287, desc: "Sunrise above the clouds on Madeira's signature volcanic ridge. Book SIMplifica permit ahead.", bookAhead: true },
-              { id: "c2-s2", name: "Pico Ruivo (1,862m)", lat: 32.7589, lng: -16.9424, desc: "Highest summit in Madeira (or gentler PR1.2 from Achada do Teixeira). Lazy afternoon at Ponta do Sol." }
-            ]
-          },
-          {
-            day: 3, region: "madeira", base: "Madeira — Ponta do Sol (Night 3/5)",
-            title: "Rest & Scenic Drive: Fanal Forest & Lava Pools",
-            transit: "40-55m scenic drives across Paul da Serra (no big hike)",
-            stops: [
-              { id: "c3-s1", name: "Fanal Forest (Laurisilva)", lat: 32.8087, lng: -17.1419, desc: "Flat, surreal morning stroll among ancient misty laurel trees." },
-              { id: "c3-s2", name: "Porto Moniz Natural Lava Pools", lat: 32.8679, lng: -17.1705, desc: "Soak tired legs in volcanic ocean pools and enjoy a long north-coast seafood lunch." },
-              { id: "c3-s3", name: "Seixal Black-Sand Beach", lat: 32.8253, lng: -17.1056, desc: "Chill afternoon below sheer emerald sea cliffs." }
-            ]
-          },
-          {
-            day: 4, region: "madeira", base: "Madeira — Ponta do Sol (Night 4/5)",
-            title: "Hike #2: PR9 Caldeirao Verde (Gentle Levada)",
-            transit: "1h drive to Queimadas Forestry Park",
-            stops: [
-              { id: "c4-s1", name: "PR9 Caldeirao Verde (Queimadas)", lat: 32.7836, lng: -16.9056, desc: "Mostly flat, shaded emerald canyon walk to a 100m waterfall (or swap for shorter PR6 25 Fontes).", bookAhead: true },
-              { id: "c4-s2", name: "Santana / Sao Jorge Coast", lat: 32.8266, lng: -16.9080, desc: "Relaxed north-coast lunch overlooking green cliffs." }
-            ]
-          },
-          {
-            day: 5, region: "madeira", base: "Madeira — Ponta do Sol (Night 5/5)",
-            title: "Chill Day: Gardens, Harbor & Optional Short Walk",
-            transit: "25-50m coastal drives (rest day pace)",
-            stops: [
-              { id: "c5-s1", name: "Monte Palace Tropical Garden", lat: 32.6754, lng: -16.9022, desc: "Unhurried hillside botanical gardens, koi ponds, and tiled walkways above Funchal." },
-              { id: "c5-s2", name: "Camara de Lobos Fishing Harbor", lat: 32.6486, lng: -16.9762, desc: "Seaside coffee or poncha in a colorful cove." },
-              { id: "c5-s3", name: "Optional: PR8 Ponta de Sao Lourenco", lat: 32.7434, lng: -16.7010, desc: "Only if legs feel fresh — walk 30-45m out to the dramatic sea-cliff overlook." }
-            ]
-          },
-          {
-            day: 6, region: "douro", base: "Douro Valley (Night 1/3)",
-            title: "Fly Madeira -> Porto & Drive into Douro",
-            transit: "2h direct flight FNC -> OPO + 1h30m drive via N222",
-            stops: [
-              { id: "c6-s1", name: "Porto Airport (OPO)", lat: 41.2481, lng: -8.6814, desc: "Pick up Car #2 (Days 6-11, drop in Lisbon) and head east into the Douro." },
-              { id: "c6-s2", name: "Peso da Regua & N222 Drive", lat: 41.1631, lng: -7.7897, desc: "27 km riverside drive along hand-terraced schist vineyards." },
-              { id: "c6-s3", name: "Pinhao Valley Quinta", lat: 41.1897, lng: -7.5476, desc: "Settle into a quiet hillside vineyard estate for sunset." }
-            ]
-          },
-          {
-            day: 7, region: "douro", base: "Douro Valley (Night 2/3)",
-            title: "Vineyard Trails, Miradouros & Quintas",
-            transit: "Short scenic drives (15-25m)",
-            stops: [
-              { id: "c7-s1", name: "Miradouro de Sao Leonardo de Galafura", lat: 41.1753, lng: -7.6745, desc: "560m panoramic viewpoint above a dramatic bend of the Douro." },
-              { id: "c7-s2", name: "Quinta Walk & Wine Tasting", lat: 41.1904, lng: -7.5425, desc: "Terraced vineyard stroll and small-estate tasting (Quinta do Crasto or Bomfim).", bookAhead: true },
-              { id: "c7-s3", name: "Miradouro de Casal de Loivos", lat: 41.2015, lng: -7.5529, desc: "Golden-hour ridge overlook right above Pinhao." }
-            ]
-          },
-          {
-            day: 8, region: "douro", base: "Douro Valley (Night 3/3)",
-            title: "Rabelo River Boat & Tua Nature Park",
-            transit: "30m scenic drive or boat",
-            stops: [
-              { id: "c8-s1", name: "Pinhao Rabelo River Boat", lat: 41.1886, lng: -7.5484, desc: "Calm 1-2h morning wooden-boat cruise past roadless estates." },
-              { id: "c8-s2", name: "Foz Tua & Vale do Tua Nature Park", lat: 41.2102, lng: -7.4285, desc: "Quiet granite canyons, olive groves, and slow riverside lunch." }
-            ]
-          },
-          {
-            day: 9, region: "porto", base: "Porto (Night 1/2)",
-            title: "Peneda-Geres National Park -> Porto",
-            transit: "2h drive via Geres -> 1h20m to Porto",
-            stops: [
-              { id: "c9-s1", name: "Cascata do Arado & Pedra Bela", lat: 41.7244, lng: -8.1289, desc: "Granite peaks, waterfalls, and wild Garrano ponies in Portugal's only national park." },
-              { id: "c9-s2", name: "Foz do Douro & Ribeira", lat: 41.1492, lng: -8.6742, desc: "Park at hotel, catch Atlantic breeze at Foz, and unwind by the river." }
-            ]
-          },
-          {
-            day: 10, region: "porto", base: "Porto (Night 2/2)",
-            title: "Chill Porto: Tiles, Gaia & Riverfront",
-            transit: "Walking",
-            stops: [
-              { id: "c10-s1", name: "Sao Bento Station & Ribeira", lat: 41.1456, lng: -8.6109, desc: "20,000 azulejo tiles and steep lanes winding down to the Douro." },
-              { id: "c10-s2", name: "Vila Nova de Gaia Port Cellars", lat: 41.1376, lng: -8.6166, desc: "Cross Dom Luis I Bridge for a relaxed Port tasting (Graham's, Taylor's, or Niepoort).", bookAhead: true },
-              { id: "c10-s3", name: "Jardins do Palacio de Cristal", lat: 41.1483, lng: -8.6257, desc: "Peacock-filled hilltop gardens overlooking the estuary at sunset." }
-            ]
-          },
-          {
-            day: 11, region: "lisbon", base: "Lisbon (Night 1/3)",
-            title: "Porto -> Obidos Walled Town -> Lisbon",
-            transit: "2h15m drive to Obidos -> 1h05m to Lisbon (drop car)",
-            stops: [
-              { id: "c11-s1", name: "Obidos Medieval Walled Town", lat: 39.3606, lng: -9.1567, desc: "Zero-backtrack stop en route south: whitewashed lanes, castle ramparts, bookshops, and ginjinha." },
-              { id: "c11-s2", name: "Alfama & Miradouro da Graca", lat: 38.7166, lng: -9.1314, desc: "Drop Car #2 in Lisbon, check into a quiet neighborhood, and catch sunset over the Tagus." }
-            ]
-          },
-          {
-            day: 12, region: "lisbon", base: "Lisbon (Night 2/3)",
-            title: "Sintra Forests, Gardens & Wild Coast",
+            day: 2, region: "lisbon", base: "Lisbon (Night 2/3)",
+            title: "Sintra Forests, Palaces & Wild Coast",
             transit: "40m train from Rossio to Sintra",
             stops: [
-              { id: "c12-s1", name: "Quinta da Regaleira (Sintra)", lat: 38.7963, lng: -9.3960, desc: "Mossy botanical gardens, grottos, and spiral Initiation Well.", bookAhead: true },
-              { id: "c12-s2", name: "Pena Palace or Moorish Castle", lat: 38.7876, lng: -9.3906, desc: "First morning slot at Pena Palace, or the quieter stone ramparts of the Moorish Castle.", bookAhead: true },
-              { id: "c12-s3", name: "Cabo da Roca & Cascais Coast", lat: 38.7804, lng: -9.4991, desc: "Westernmost sea cliffs of mainland Europe, seaside dinner in Cascais, coastal train back." }
+              { id: "c2-s1", name: "Quinta da Regaleira (Sintra)", lat: 38.7963, lng: -9.3960, desc: "Mossy botanical gardens, grottos, and spiral Initiation Well.", bookAhead: true },
+              { id: "c2-s2", name: "Pena Palace or Moorish Castle", lat: 38.7876, lng: -9.3906, desc: "First morning slot at Pena Palace, or quieter stone ramparts of Moorish Castle.", bookAhead: true },
+              { id: "c2-s3", name: "Cabo da Roca & Cascais Coast", lat: 38.7804, lng: -9.4991, desc: "Westernmost sea cliffs of mainland Europe, seaside dinner in Cascais, coastal train back." }
             ]
           },
           {
-            day: 13, region: "lisbon", base: "Lisbon (Night 3/3)",
+            day: 3, region: "lisbon", base: "Lisbon (Night 3/3)",
             title: "Chill Lisbon: Belem, Gardens & Sunset",
             transit: "Tram 15E / Walking",
             stops: [
-              { id: "c13-s1", name: "Belem Waterfront & Jeronimos", lat: 38.6979, lng: -9.2067, desc: "Morning river walk, Pasteis de Belem, and optional monastery cloisters.", bookAhead: true },
-              { id: "c13-s2", name: "Principe Real Botanical Garden", lat: 38.7163, lng: -9.1489, desc: "Shaded 19th-century botanical sanctuary and cafes." },
-              { id: "c13-s3", name: "Miradouro de Santa Catarina", lat: 38.7095, lng: -9.1477, desc: "Sunset views over the Tagus and 25 de Abril Bridge." }
+              { id: "c3-s1", name: "Belem Waterfront & Jeronimos", lat: 38.6979, lng: -9.2067, desc: "Morning river walk, Pasteis de Belem, and optional monastery cloisters.", bookAhead: true },
+              { id: "c3-s2", name: "Principe Real Botanical Garden", lat: 38.7163, lng: -9.1489, desc: "Shaded 19th-century botanical sanctuary and cafes." },
+              { id: "c3-s3", name: "Miradouro de Santa Catarina", lat: 38.7095, lng: -9.1477, desc: "Sunset views over the Tagus and 25 de Abril Bridge." }
+            ]
+          },
+          {
+            day: 4, region: "douro", base: "Douro Valley (Night 1/3)",
+            title: "Lisbon -> Obidos Walled Town -> Douro Valley",
+            transit: "Pick up Car #1 -> 1h05m to Obidos -> 3h00m to Pinhao",
+            stops: [
+              { id: "c4-s1", name: "Obidos Medieval Walled Town", lat: 39.3606, lng: -9.1567, desc: "Zero-backtrack stop en route north: whitewashed lanes, castle ramparts, bookshops, and ginjinha." },
+              { id: "c4-s2", name: "Peso da Regua & N222 Drive", lat: 41.1631, lng: -7.7897, desc: "27 km riverside drive along hand-terraced schist vineyards." },
+              { id: "c4-s3", name: "Pinhao Valley Quinta", lat: 41.1897, lng: -7.5476, desc: "Settle into a quiet hillside vineyard estate for sunset." }
+            ]
+          },
+          {
+            day: 5, region: "douro", base: "Douro Valley (Night 2/3)",
+            title: "Vineyard Trails, Miradouros & Quintas",
+            transit: "Short scenic drives (15-25m)",
+            stops: [
+              { id: "c5-s1", name: "Miradouro de Sao Leonardo de Galafura", lat: 41.1753, lng: -7.6745, desc: "560m panoramic viewpoint above a dramatic bend of the Douro." },
+              { id: "c5-s2", name: "Quinta Walk & Wine Tasting", lat: 41.1904, lng: -7.5425, desc: "Terraced vineyard stroll and small-estate tasting (Quinta do Crasto or Bomfim).", bookAhead: true },
+              { id: "c5-s3", name: "Miradouro de Casal de Loivos", lat: 41.2015, lng: -7.5529, desc: "Golden-hour ridge overlook right above Pinhao." }
+            ]
+          },
+          {
+            day: 6, region: "douro", base: "Douro Valley (Night 3/3)",
+            title: "Rabelo River Boat & Tua Nature Park",
+            transit: "30m scenic drive or boat",
+            stops: [
+              { id: "c6-s1", name: "Pinhao Rabelo River Boat", lat: 41.1886, lng: -7.5484, desc: "Calm 1-2h morning wooden-boat cruise past roadless estates." },
+              { id: "c6-s2", name: "Foz Tua & Vale do Tua Nature Park", lat: 41.2102, lng: -7.4285, desc: "Quiet granite canyons, olive groves, and slow riverside lunch." }
+            ]
+          },
+          {
+            day: 7, region: "porto", base: "Porto (Night 1/2)",
+            title: "Peneda-Geres National Park -> Porto",
+            transit: "2h drive via Geres -> 1h20m to Porto (drop Car #1)",
+            stops: [
+              { id: "c7-s1", name: "Cascata do Arado & Pedra Bela", lat: 41.7244, lng: -8.1289, desc: "Granite peaks, waterfalls, and wild Garrano ponies in Portugal's only national park." },
+              { id: "c7-s2", name: "Foz do Douro & Ribeira", lat: 41.1492, lng: -8.6742, desc: "Drop Car #1 in Porto, catch Atlantic breeze at Foz, and unwind by the river." }
+            ]
+          },
+          {
+            day: 8, region: "porto", base: "Porto (Night 2/2)",
+            title: "Chill Porto: Tiles, Gaia & Riverfront",
+            transit: "Walking",
+            stops: [
+              { id: "c8-s1", name: "Sao Bento Station & Ribeira", lat: 41.1456, lng: -8.6109, desc: "20,000 azulejo tiles and steep lanes winding down to the Douro." },
+              { id: "c8-s2", name: "Vila Nova de Gaia Port Cellars", lat: 41.1376, lng: -8.6166, desc: "Cross Dom Luis I Bridge for a relaxed Port tasting (Graham's, Taylor's, or Niepoort).", bookAhead: true },
+              { id: "c8-s3", name: "Jardins do Palacio de Cristal", lat: 41.1483, lng: -8.6257, desc: "Peacock-filled hilltop gardens overlooking the estuary at sunset." }
+            ]
+          },
+          {
+            day: 9, region: "madeira", base: "Madeira — Ponta do Sol (Night 1/5)",
+            title: "Fly Porto -> Madeira & Southwest Coast",
+            transit: "2h direct flight OPO -> FNC + 40m drive to Ponta do Sol",
+            stops: [
+              { id: "c9-s1", name: "Madeira Airport (FNC)", lat: 32.6979, lng: -16.7745, desc: "Pick up Car #2 (compact automatic recommended for steep mountain roads)." },
+              { id: "c9-s2", name: "Cabo Girao Skywalk", lat: 32.6565, lng: -17.0044, desc: "Quick 580m sea-cliff overlook on the drive west." },
+              { id: "c9-s3", name: "Ponta do Sol", lat: 32.6808, lng: -17.1046, desc: "Sunniest, chillest coastal village on Madeira — your single base for all 5 nights." }
+            ]
+          },
+          {
+            day: 10, region: "madeira", base: "Madeira — Ponta do Sol (Night 2/5)",
+            title: "Hike #1: PR1 Pico do Arieiro to Pico Ruivo",
+            transit: "Shared sunrise transfer (or park at Ribeira das Cales for PR1+PR3)",
+            stops: [
+              { id: "c10-s1", name: "Pico do Arieiro (1,818m)", lat: 32.7355, lng: -16.9287, desc: "Sunrise above the clouds on Madeira's signature volcanic ridge. Book SIMplifica permit ahead.", bookAhead: true },
+              { id: "c10-s2", name: "Pico Ruivo (1,862m)", lat: 32.7589, lng: -16.9424, desc: "Highest summit in Madeira (exit PR1.2 to Achada do Teixeira, or PR1 Pedra Rija sampler + PR3 downhill)." }
+            ]
+          },
+          {
+            day: 11, region: "madeira", base: "Madeira — Ponta do Sol (Night 3/5)",
+            title: "Rest & Scenic Drive: Fanal Forest & Lava Pools",
+            transit: "40-55m scenic drives across Paul da Serra (no big hike)",
+            stops: [
+              { id: "c11-s1", name: "Fanal Forest (Laurisilva)", lat: 32.8087, lng: -17.1419, desc: "Flat, surreal morning stroll among ancient misty laurel trees." },
+              { id: "c11-s2", name: "Porto Moniz Natural Lava Pools", lat: 32.8679, lng: -17.1705, desc: "Soak tired legs in volcanic ocean pools and enjoy a long north-coast seafood lunch." },
+              { id: "c11-s3", name: "Seixal Black-Sand Beach", lat: 32.8253, lng: -17.1056, desc: "Chill afternoon below sheer emerald sea cliffs." }
+            ]
+          },
+          {
+            day: 12, region: "madeira", base: "Madeira — Ponta do Sol (Night 4/5)",
+            title: "Hike #2: PR9 Caldeirao Verde (Gentle Levada)",
+            transit: "1h drive to Queimadas Forestry Park",
+            stops: [
+              { id: "c12-s1", name: "PR9 Caldeirao Verde (Queimadas)", lat: 32.7836, lng: -16.9056, desc: "Mostly flat, shaded emerald canyon walk to a 100m waterfall (or swap for shorter PR6 25 Fontes).", bookAhead: true },
+              { id: "c12-s2", name: "Santana / Sao Jorge Coast", lat: 32.8266, lng: -16.9080, desc: "Relaxed north-coast lunch overlooking green cliffs." }
+            ]
+          },
+          {
+            day: 13, region: "madeira", base: "Madeira — Ponta do Sol (Night 5/5)",
+            title: "Chill Day: Gardens, Harbor & Optional Short Walk",
+            transit: "25-50m coastal drives (rest day pace)",
+            stops: [
+              { id: "c13-s1", name: "Monte Palace Tropical Garden", lat: 32.6754, lng: -16.9022, desc: "Unhurried hillside botanical gardens, koi ponds, and tiled walkways above Funchal." },
+              { id: "c13-s2", name: "Camara de Lobos Fishing Harbor", lat: 32.6486, lng: -16.9762, desc: "Seaside coffee or poncha in a colorful cove." },
+              { id: "c13-s3", name: "Optional: PR8 Ponta de Sao Lourenco", lat: 32.7434, lng: -16.7010, desc: "Only if legs feel fresh — walk 30-45m out to the dramatic sea-cliff overlook." }
             ]
           },
           {
             day: 14, region: "seville", base: "Seville (Night 1/2)",
-            title: "Fly Lisbon -> Seville & Plaza de Espana",
-            transit: "1h05m direct flight LIS -> SVQ + 20m taxi",
+            title: "Fly Madeira -> Seville & Plaza de Espana",
+            transit: "Drop Car #2 at FNC -> flight FNC -> SVQ (via LIS) or direct FNC -> AGP",
             stops: [
-              { id: "c14-s1", name: "Seville Airport (SVQ)", lat: 37.4180, lng: -5.8931, desc: "Quick 1h hop into Andalusia (or swap Seville for Granada via LIS -> AGP if Alhambra is a must)." },
+              { id: "c14-s1", name: "Seville Airport (SVQ)", lat: 37.4180, lng: -5.8931, desc: "Arrive in Andalusia (no car needed in Seville; or flip to Ronda first if flying direct FNC -> AGP)." },
               { id: "c14-s2", name: "Barrio Santa Cruz", lat: 37.3860, lng: -5.9896, desc: "Orange-tree plazas, whitewashed courtyards, and car-free pedestrian alleys." },
               { id: "c14-s3", name: "Plaza de Espana & Maria Luisa Park", lat: 37.3772, lng: -5.9869, desc: "Golden-hour stroll along tiled canal bridges and shaded park avenues." }
             ]
@@ -1386,7 +1381,7 @@
             transit: "Walking",
             stops: [
               { id: "c15-s1", name: "Real Alcazar of Seville", lat: 37.3831, lng: -5.9902, desc: "Moorish-Mudejar royal palace and sprawling tranquil palm/citrus gardens.", bookAhead: true },
-              { id: "c15-s2", name: "Triana Riverfront & Intimate Flamenco", lat: 37.3842, lng: -6.0040, desc: "Evening tapas across the river and small-venue flamenco (check Feria de Abril dates if mid-April)." }
+              { id: "c15-s2", name: "Triana Riverfront & Intimate Flamenco", lat: 37.3842, lng: -6.0040, desc: "Evening tapas across the river and small-venue flamenco." }
             ]
           },
           {
@@ -1409,49 +1404,49 @@
           },
           {
             day: 18, region: "ronda", base: "Departure",
-            title: "Drive to Malaga Airport (AGP) & Fly Home",
-            transit: "1h15m easy drive from Ronda to AGP",
+            title: "Drive to Malaga (AGP) & Fly Home",
+            transit: "1h15m drive to AGP (or 1h15m hop AGP -> LIS if round-trip)",
             stops: [
-              { id: "c18-s1", name: "Malaga Airport (AGP)", lat: 36.6749, lng: -4.4991, desc: "Drop Car #3 at AGP for your flight home." }
+              { id: "c18-s1", name: "Malaga Airport (AGP)", lat: 36.6749, lng: -4.4991, desc: "Drop Car #3 at AGP for your flight home (or short hop AGP -> LIS for round-trip LIS)." }
             ]
           }
         ],
         stopWiki: {
-          "c1-s1": { wiki: "Cristiano_Ronaldo_International_Airport", details: "Madeira's dramatic oceanfront runway built on concrete pillars — pick up a compact automatic car here." },
-          "c1-s2": { wiki: "Cabo_Girão", details: "580m sea cliff with a short glass-floor skywalk overlooking tiny terraced coastal farms." },
-          "c1-s3": { wiki: "Ponta_do_Sol", details: "Madeira's sunniest, most laid-back southwest coastal village — your single base for 5 nights." },
-          "c2-s1": { wiki: "Pico_do_Areeiro", details: "Drive straight up to 1,818m for sunrise above a sea of clouds before starting the PR1 volcanic ridge hike." },
-          "c2-s2": { wiki: "Pico_Ruivo", details: "Madeira's highest summit (1,862m), reached via PR1 ridges or the gentler PR1.2 trail from Achada do Teixeira." },
-          "c3-s1": { wiki: "Laurisilva_of_Madeira", details: "UNESCO prehistoric laurel forest on Paul da Serra — ancient twisted trees in misty open pastures, completely flat." },
-          "c3-s2": { wiki: "Porto_Moniz", details: "Natural volcanic basalt ocean swimming pools on the northwest coast — ideal post-hike recovery." },
-          "c3-s3": { wiki: "Seixal_(Porto_Moniz)", details: "Soft volcanic black-sand beach backed by sheer emerald cliffs and coastal waterfalls." },
-          "c4-s1": { wiki: "Levada", details: "Mostly flat, shaded 13 km forest walk along a historic stone irrigation channel to the 100m Caldeirao Verde waterfall." },
-          "c4-s2": { wiki: "Santana,_Madeira", details: "Lush north-coast highlands known for thatched A-frame cottages and green sea cliffs." },
-          "c5-s1": { wiki: "Monte_(Funchal)", details: "Lush hillside botanical gardens above Funchal with koi ponds, tile art, and shaded stone walkways." },
-          "c5-s2": { wiki: "Câmara_de_Lobos", details: "Colorful sheltered fishing bay painted by Winston Churchill — great for casual afternoon poncha." },
-          "c5-s3": { wiki: "Ponta_de_São_Lourenço", details: "Wind-sculpted eastern volcanic peninsula — even a 30-45m stroll out delivers huge cliff views." },
-          "c6-s1": { wiki: "Francisco_Sá_Carneiro_Airport", details: "Porto's compact airport, 1h30m straight east into the Douro Valley." },
-          "c6-s2": { wiki: "Peso_da_Régua", details: "Historic Douro wine capital; the scenic N222 hugs the river for 27 km of terraced vineyards to Pinhao." },
-          "c6-s3": { wiki: "Pinhão_railway_station", details: "Tiny riverside village in the heart of the Alto Douro UNESCO wine landscape." },
-          "c7-s1": { wiki: "Alto_Douro_Wine_Region", details: "560m ridge overlook gazing straight down into a dramatic bend of terraced schist vineyards." },
-          "c7-s2": { wiki: "Douro_DOC", details: "Family-run Douro estates pairing slow vineyard walks with seated tastings of dry reds and vintage Ports." },
-          "c7-s3": { wiki: "Douro", details: "Whitewashed hilltop village 10 minutes above Pinhao with the valley's best golden-hour panorama." },
-          "c8-s1": { wiki: "Rabelo_boat", details: "Traditional wooden Port-barrel boat gliding past roadless terraced quintas." },
-          "c8-s2": { wiki: "Tua_River", details: "Protected regional nature park of quiet granite gorges and olive groves." },
-          "c9-s1": { wiki: "Peneda-Gerês_National_Park", details: "Portugal's only national park — granite peaks, emerald waterfall lagoons, and wild Garrano ponies." },
-          "c9-s2": { wiki: "Foz_do_Douro", details: "Porto's breezy Atlantic promenade where the Douro meets the ocean." },
-          "c10-s1": { wiki: "São_Bento_railway_station", details: "Beaux-Arts rail hall lined with 20,000 blue-and-white azulejo tiles above UNESCO Ribeira." },
-          "c10-s2": { wiki: "Vila_Nova_de_Gaia", details: "Historic Port wine lodges across the Dom Luis I Bridge overlooking Porto's terracotta skyline." },
-          "c10-s3": { wiki: "Dom_Luís_I_Bridge", details: "19th-century hilltop gardens with roaming peacocks and panoramic Douro estuary views." },
-          "c11-s1": { wiki: "Óbidos,_Portugal", details: "Walled medieval hilltop town right on the drive from Porto to Lisbon — cobblestone lanes, castle ramparts, and ginjinha." },
-          "c11-s2": { wiki: "Alfama", details: "Lisbon's oldest hillside maze of Moorish alleys, tile facades, and pine-shaded miradouros." },
-          "c12-s1": { wiki: "Quinta_da_Regaleira", details: "Romantic 19th-century Sintra estate with mossy gardens, hidden grottos, and the spiral Initiation Well." },
-          "c12-s2": { wiki: "Pena_Palace", details: "Hilltop Romanticist palace above Sintra's cool forests (or opt for the quieter Moorish Castle ramparts)." },
-          "c12-s3": { wiki: "Cabo_da_Roca", details: "140m granite cliffs at mainland Europe's westernmost point, followed by Cascais." },
-          "c13-s1": { wiki: "Jerónimos_Monastery", details: "16th-century UNESCO Manueline cloisters on the Tagus riverfront beside Pasteis de Belem." },
-          "c13-s2": { wiki: "Lisbon_Botanical_Garden", details: "Quiet 19th-century hilltop botanical sanctuary tucked beside Principe Real." },
-          "c13-s3": { wiki: "25_de_Abril_Bridge", details: "Relaxed local sunset terrace looking straight down the Tagus toward Lisbon's red suspension bridge." },
-          "c14-s1": { wiki: "Seville_Airport", details: "1h direct flight from Lisbon into Andalusia." },
+          "c1-s1": { wiki: "Lisbon_Airport", details: "20 minutes from central Lisbon — arriving 13:25 lets you settle in cleanly." },
+          "c1-s2": { wiki: "Alfama", details: "Lisbon's oldest hillside maze of Moorish alleys, tile facades, and pine-shaded miradouros." },
+          "c2-s1": { wiki: "Quinta_da_Regaleira", details: "Romantic 19th-century Sintra estate with mossy gardens, hidden grottos, and spiral Initiation Well." },
+          "c2-s2": { wiki: "Pena_Palace", details: "Hilltop Romanticist palace above Sintra's cool forests (or opt for quieter Moorish Castle ramparts)." },
+          "c2-s3": { wiki: "Cabo_da_Roca", details: "140m granite cliffs at mainland Europe's westernmost point, followed by Cascais." },
+          "c3-s1": { wiki: "Jerónimos_Monastery", details: "16th-century UNESCO Manueline cloisters on the Tagus riverfront beside Pasteis de Belem." },
+          "c3-s2": { wiki: "Lisbon_Botanical_Garden", details: "Quiet 19th-century hilltop botanical sanctuary tucked beside Principe Real." },
+          "c3-s3": { wiki: "25_de_Abril_Bridge", details: "Relaxed local sunset terrace looking straight down the Tagus toward Lisbon's red suspension bridge." },
+          "c4-s1": { wiki: "Óbidos,_Portugal", details: "Walled medieval hilltop town right on the drive from Lisbon to Douro — cobblestone lanes, castle ramparts, and ginjinha." },
+          "c4-s2": { wiki: "Peso_da_Régua", details: "Historic Douro wine capital; the scenic N222 hugs the river for 27 km of terraced vineyards to Pinhao." },
+          "c4-s3": { wiki: "Pinhão_railway_station", details: "Tiny riverside village in the heart of the Alto Douro UNESCO wine landscape." },
+          "c5-s1": { wiki: "Alto_Douro_Wine_Region", details: "560m ridge overlook gazing straight down into a dramatic bend of terraced schist vineyards." },
+          "c5-s2": { wiki: "Douro_DOC", details: "Family-run Douro estates pairing slow vineyard walks with seated tastings of dry reds and vintage Ports." },
+          "c5-s3": { wiki: "Douro", details: "Whitewashed hilltop village 10 minutes above Pinhao with the valley's best golden-hour panorama." },
+          "c6-s1": { wiki: "Rabelo_boat", details: "Traditional wooden Port-barrel boat gliding past roadless terraced quintas." },
+          "c6-s2": { wiki: "Tua_River", details: "Protected regional nature park of quiet granite gorges and olive groves." },
+          "c7-s1": { wiki: "Peneda-Gerês_National_Park", details: "Portugal's only national park — granite peaks, emerald waterfall lagoons, and wild Garrano ponies." },
+          "c7-s2": { wiki: "Foz_do_Douro", details: "Porto's breezy Atlantic promenade where the Douro meets the ocean." },
+          "c8-s1": { wiki: "São_Bento_railway_station", details: "Beaux-Arts rail hall lined with 20,000 blue-and-white azulejo tiles above UNESCO Ribeira." },
+          "c8-s2": { wiki: "Vila_Nova_de_Gaia", details: "Historic Port wine lodges across the Dom Luis I Bridge overlooking Porto's terracotta skyline." },
+          "c8-s3": { wiki: "Dom_Luís_I_Bridge", details: "19th-century hilltop gardens with roaming peacocks and panoramic Douro estuary views." },
+          "c9-s1": { wiki: "Cristiano_Ronaldo_International_Airport", details: "Madeira's dramatic oceanfront runway built on concrete pillars — pick up a compact automatic car here." },
+          "c9-s2": { wiki: "Cabo_Girão", details: "580m sea cliff with a short glass-floor skywalk overlooking tiny terraced coastal farms." },
+          "c9-s3": { wiki: "Ponta_do_Sol", details: "Madeira's sunniest, most laid-back southwest coastal village — your single base for 5 nights." },
+          "c10-s1": { wiki: "Pico_do_Areeiro", details: "Drive or shuttle straight up to 1,818m for sunrise above a sea of clouds before starting PR1." },
+          "c10-s2": { wiki: "Pico_Ruivo", details: "Madeira's highest summit (1,862m), reached via PR1 volcanic ridges (exit PR1.2 to Achada do Teixeira)." },
+          "c11-s1": { wiki: "Laurisilva_of_Madeira", details: "UNESCO prehistoric laurel forest on Paul da Serra — ancient twisted trees in misty open pastures, completely flat." },
+          "c11-s2": { wiki: "Porto_Moniz", details: "Natural volcanic basalt ocean swimming pools on the northwest coast — ideal post-hike recovery." },
+          "c11-s3": { wiki: "Seixal_(Porto_Moniz)", details: "Soft volcanic black-sand beach backed by sheer emerald cliffs and coastal waterfalls." },
+          "c12-s1": { wiki: "Levada", details: "Mostly flat, shaded 13 km forest walk along a historic stone irrigation channel to the 100m Caldeirao Verde waterfall." },
+          "c12-s2": { wiki: "Santana,_Madeira", details: "Lush north-coast highlands known for thatched A-frame cottages and green sea cliffs." },
+          "c13-s1": { wiki: "Monte_(Funchal)", details: "Lush hillside botanical gardens above Funchal with koi ponds, tile art, and shaded stone walkways." },
+          "c13-s2": { wiki: "Câmara_de_Lobos", details: "Colorful sheltered fishing bay painted by Winston Churchill — great for casual afternoon poncha." },
+          "c13-s3": { wiki: "Ponta_de_São_Lourenço", details: "Wind-sculpted eastern volcanic peninsula — even a 30-45m stroll out delivers huge cliff views." },
+          "c14-s1": { wiki: "Seville_Airport", details: "Gateway into Andalusia — no car needed in Seville." },
           "c14-s2": { wiki: "Santa_Cruz,_Seville", details: "Car-free whitewashed alleys, shaded orange-tree plazas, and tucked-away tapas bars." },
           "c14-s3": { wiki: "Plaza_de_España,_Seville", details: "Tiled Renaissance Revival pavilion, canal bridges, and lush Maria Luisa Park." },
           "c15-s1": { wiki: "Alcázar_of_Seville", details: "Intricate Moorish-Mudejar royal palace surrounded by expansive, peaceful palm and citrus gardens." },
@@ -1463,48 +1458,47 @@
           "c18-s1": { wiki: "Málaga_Airport", details: "Major international hub 1h15m from Ronda with easy terminal car drop-off." }
         },
         bookings: [
-          { id: "cb-flights", title: "Internal Flights: FNC -> OPO & LIS -> SVQ", sub: "Days 6 & 14 — Both direct (~2h and ~1h); book 1-2 months ahead" },
-          { id: "cb-cars", title: "3 Short Car Rentals (No Cross-Border Fees)", sub: "Car #1 Madeira (d1-6), Car #2 OPO->Lisbon (d6-11), Car #3 Seville->Malaga (d16-18)" },
-          { id: "cb-madeira-trails", title: "Madeira PR Trail Fees (SIMplifica)", sub: "Days 2 & 4 — ~EUR 3/person online permit for PR1 & PR9" },
-          { id: "cb-douro", title: "Douro Valley Quinta Stay & Tastings", sub: "Days 6-8 — Book small family estates well ahead" },
-          { id: "cb-gaia", title: "Gaia Port Cellar Tasting (Porto)", sub: "Day 10 — Reserve English tour slot" },
-          { id: "cb-sintra", title: "Quinta da Regaleira / Pena Palace (Sintra)", sub: "Day 12 — Timed entry slots" },
-          { id: "cb-alcazar", title: "Real Alcazar of Seville", sub: "Day 15 — Timed entry 2-4 weeks ahead (check Feria de Abril dates if mid-April!)" },
-          { id: "cb-caminito", title: "El Caminito del Rey Tickets", sub: "Day 17 — Book 4-8 weeks ahead via official site" }
+          { id: "cb-intl", title: "Long-Haul Flights: SYD -> LIS (1-stop Qatar Airways)", sub: "Return via AGP -> DOH -> SYD (multi-city) or round-trip LIS <-> SYD" },
+          { id: "cb-flights", title: "Regional Flights: OPO -> FNC & FNC -> SVQ/AGP", sub: "Days 9 & 14 — Book 1-2 months ahead" },
+          { id: "cb-cars", title: "3 Short Car Rentals (No Cross-Border Fees)", sub: "Car #1 Lisbon->Porto (d4-7), Car #2 Madeira (d9-14), Car #3 Seville->Malaga (d16-18)" },
+          { id: "cb-sintra", title: "Quinta da Regaleira / Pena Palace (Sintra)", sub: "Day 2 — Timed entry slots" },
+          { id: "cb-douro", title: "Douro Valley Quinta Stay & Tastings", sub: "Days 4-6 — Book small family estates well ahead" },
+          { id: "cb-gaia", title: "Gaia Port Cellar Tasting (Porto)", sub: "Day 8 — Reserve English tour slot" },
+          { id: "cb-madeira-trails", title: "Madeira PR1 Transfer + SIMplifica Permits", sub: "Day 10 (PR1 ~EUR 10.50 + sunrise shuttle) & Day 12 (PR9 ~EUR 3)" },
+          { id: "cb-alcazar", title: "Real Alcazar of Seville & Caminito del Rey", sub: "Days 15 & 17 — Book timed entries 4-8 weeks ahead" }
         ],
         stays: [
-          { id: "cs-madeira", label: "Madeira — Ponta do Sol (Nights 1-5)", placeholder: "Single southwest coastal base confirmation" },
-          { id: "cs-douro", label: "Douro Valley — Pinhao Quinta (Nights 6-8)", placeholder: "Vineyard quinta confirmation" },
-          { id: "cs-porto", label: "Porto (Nights 9-10)", placeholder: "Cedofeita, Ribeira, or Foz stay (with parking for Car #2)" },
-          { id: "cs-lisbon", label: "Lisbon (Nights 11-13)", placeholder: "Principe Real, Graca, or Santos" },
+          { id: "cs-lisbon", label: "Lisbon (Nights 1-3)", placeholder: "Principe Real, Graca, or Santos" },
+          { id: "cs-douro", label: "Douro Valley — Pinhao Quinta (Nights 4-6)", placeholder: "Vineyard quinta confirmation" },
+          { id: "cs-porto", label: "Porto (Nights 7-8)", placeholder: "Cedofeita, Ribeira, or Foz" },
+          { id: "cs-madeira", label: "Madeira — Ponta do Sol (Nights 9-13)", placeholder: "Single southwest coastal base (5 nights)" },
           { id: "cs-seville", label: "Seville (Nights 14-15)", placeholder: "Santa Cruz, El Arenal, or Triana" },
           { id: "cs-ronda", label: "Ronda / White Villages (Nights 16-17)", placeholder: "Gorge-view hotel or countryside cortijo" }
         ],
         transitLegs: [
-          { leg: "FNC -> Ponta do Sol", car: "40m coastal highway", alt: "Limited buses", rec: "Car #1 (Days 1-6)" },
-          { leg: "Madeira (FNC) -> Porto (OPO)", car: "N/A", alt: "2h 00m direct flight", rec: "Direct flight" },
-          { leg: "OPO -> Douro -> Geres -> Porto", car: "1h30m + 3h20m loop", alt: "Geres needs car", rec: "Car #2 (Days 6-11)" },
-          { leg: "Porto -> Obidos -> Lisbon", car: "2h15m + 1h05m", alt: "No direct Obidos rail", rec: "Car #2, drop in Lisbon" },
-          { leg: "Lisbon (LIS) -> Seville (SVQ)", car: "4h45m (cross-border fee)", alt: "1h 05m direct flight", rec: "Direct flight" },
+          { leg: "Lisbon -> Sintra & Coast", car: "40m (tight parking)", alt: "40m CP Rossio train", rec: "Train" },
+          { leg: "Lisbon -> Obidos -> Douro", car: "1h05m + 3h00m", alt: "No direct rail", rec: "Car #1 (Days 4-7)" },
+          { leg: "Douro -> Geres -> Porto", car: "3h 20m scenic loop", alt: "Geres needs car", rec: "Car #1, drop in Porto" },
+          { leg: "Porto (OPO) -> Madeira (FNC)", car: "N/A", alt: "2h 00m direct flight", rec: "Direct flight" },
+          { leg: "Madeira (FNC) -> Seville (SVQ)", car: "N/A", alt: "Via LIS (or direct FNC->AGP)", rec: "Flight" },
           { leg: "Seville -> Zahara -> Ronda", car: "1h 45m scenic", alt: "2h 15m bus", rec: "Car #3 (Days 16-18)" },
-          { leg: "Ronda -> Caminito -> Malaga (AGP)", car: "1h00m + 1h15m", alt: "Limited transit", rec: "Car #3, drop at AGP" }
+          { leg: "Ronda -> Caminito -> Malaga (AGP)", car: "1h00m + 1h15m", alt: "Limited transit", rec: "Drop Car #3 at AGP" }
         ],
         transitNotes: [
-          "<strong>Why Madeira goes first:</strong> Flying FNC -> OPO (direct) and LIS -> SVQ (direct) avoids awkward Madeira-to-Spain connections and keeps every mainland leg moving strictly south and east.",
-          "<strong>Want Granada's Alhambra instead of Seville?</strong> Fly LIS -> AGP (1h15m) on Day 14, spend 2n in Granada + 2n in Ronda, and fly home from AGP on Day 18 — same 18-day length and 6 bases."
+          "<strong>Lisbon-first flow:</strong> Arrive 13:25 on 1-stop Qatar Airways, recover in Lisbon/Sintra with zero car stress, then drive north via Obidos -> Douro -> Geres -> Porto before flying out to Madeira and finishing in Andalusia.",
+          "<strong>Madeira -> Andalusia tip:</strong> If a direct seasonal FNC -> AGP flight operates on Day 14, fly into Malaga and flip Ronda (2n) -> Seville (2n), or keep FNC -> LIS -> SVQ."
         ],
         landRoutes: [
+          [[38.7742, -9.1342], [38.7166, -9.1314], [38.7963, -9.3960], [38.7804, -9.4991], [38.7166, -9.1314], [39.3606, -9.1567], [41.1631, -7.7897], [41.1897, -7.5476], [41.2102, -7.4285], [41.1897, -7.5476], [41.7244, -8.1289], [41.1456, -8.6109], [41.2481, -8.6814]],
           [[32.6979, -16.7745], [32.6808, -17.1046], [32.7355, -16.9287], [32.7589, -16.9424], [32.8087, -17.1419], [32.8679, -17.1705], [32.7836, -16.9056], [32.7434, -16.7010], [32.6979, -16.7745]],
-          [[41.2481, -8.6814], [41.1631, -7.7897], [41.1897, -7.5476], [41.2102, -7.4285], [41.1897, -7.5476], [41.7244, -8.1289], [41.1456, -8.6109], [39.3606, -9.1567], [38.7166, -9.1314], [38.7963, -9.3960], [38.7804, -9.4991], [38.7166, -9.1314]],
           [[37.4180, -5.8931], [37.3831, -5.9902], [36.8405, -5.3906], [36.7406, -5.1659], [36.9159, -4.7728], [36.7406, -5.1659], [36.6749, -4.4991]]
         ],
         flightRoutes: [
-          [[32.6979, -16.7745], [41.2481, -8.6814]],
-          [[38.7166, -9.1314], [37.4180, -5.8931]]
+          [[41.2481, -8.6814], [32.6979, -16.7745]],
+          [[32.6979, -16.7745], [37.4180, -5.8931]]
         ]
       }
     };
-
     const LAST_PLAN_KEY = "portugal_planner_active_plan";
     const wikiPhotoCache = {};
     const fetchedPlans = new Set();
