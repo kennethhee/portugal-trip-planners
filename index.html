@@ -1507,6 +1507,65 @@
     const wikiPhotoCache = {};
     const fetchedPlans = new Set();
 
+    const GMAPS_QUERIES = {
+      "Francisco_Sá_Carneiro_Airport": "Porto Airport (OPO), Portugal",
+      "Peso_da_Régua": "Peso da Régua, Douro, Portugal",
+      "Pinhão_railway_station": "Pinhão, Douro Valley, Portugal",
+      "Alto_Douro_Wine_Region": "Miradouro de São Leonardo de Galafura, Portugal",
+      "Douro_DOC": "Quinta do Bomfim, Pinhão, Portugal",
+      "Douro": "Miradouro de Casal de Loivos, Portugal",
+      "Rabelo_boat": "Cais do Pinhão, Douro, Portugal",
+      "Tua_River": "Foz Tua, Douro, Portugal",
+      "Peneda-Gerês_National_Park": "Cascata do Arado, Gerês, Portugal",
+      "Foz_do_Douro": "Foz do Douro, Porto, Portugal",
+      "São_Bento_railway_station": "Estação de São Bento, Porto, Portugal",
+      "Vila_Nova_de_Gaia": "Caves de Vinho do Porto, Vila Nova de Gaia, Portugal",
+      "Dom_Luís_I_Bridge": "Jardins do Palácio de Cristal, Porto, Portugal",
+      "Cristiano_Ronaldo_International_Airport": "Madeira Airport (FNC), Portugal",
+      "Ponta_do_Sol": "Ponta do Sol, Madeira, Portugal",
+      "Cabo_Girão": "Cabo Girão Skywalk, Madeira, Portugal",
+      "Pico_do_Areeiro": "Pico do Arieiro, Madeira, Portugal",
+      "Pico_Ruivo": "Pico Ruivo, Madeira, Portugal",
+      "Laurisilva_of_Madeira": "Fanal Forest, Madeira, Portugal",
+      "Porto_Moniz": "Piscinas Naturais de Porto Moniz, Madeira, Portugal",
+      "Seixal_(Porto_Moniz)": "Praia do Porto do Seixal, Madeira, Portugal",
+      "Levada": "PR9 Levada do Caldeirão Verde, Queimadas, Madeira, Portugal",
+      "Santana,_Madeira": "Santana, Madeira, Portugal",
+      "Monte_(Funchal)": "Monte Palace Madeira, Funchal, Portugal",
+      "Câmara_de_Lobos": "Câmara de Lobos, Madeira, Portugal",
+      "Ponta_de_São_Lourenço": "PR8 Vereda da Ponta de São Lourenço, Madeira, Portugal",
+      "Óbidos,_Portugal": "Castelo de Óbidos, Portugal",
+      "Lisbon_Airport": "Lisbon Airport (LIS), Portugal",
+      "Alfama": "Miradouro da Graça, Alfama, Lisbon, Portugal",
+      "Quinta_da_Regaleira": "Quinta da Regaleira, Sintra, Portugal",
+      "Pena_Palace": "Park and National Palace of Pena, Sintra, Portugal",
+      "Cabo_da_Roca": "Cabo da Roca, Sintra, Portugal",
+      "Cascais": "Cascais, Portugal",
+      "Jerónimos_Monastery": "Jerónimos Monastery, Belém, Lisbon, Portugal",
+      "Lisbon_Botanical_Garden": "Jardim Botânico de Lisboa, Príncipe Real, Portugal",
+      "25_de_Abril_Bridge": "Miradouro de Santa Catarina, Lisbon, Portugal",
+      "Seville_Airport": "Seville Airport (SVQ), Spain",
+      "Santa_Cruz,_Seville": "Barrio Santa Cruz, Seville, Spain",
+      "Plaza_de_España,_Seville": "Plaza de España, Seville, Spain",
+      "Alcázar_of_Seville": "Real Alcázar de Sevilla, Spain",
+      "Triana,_Seville": "Triana, Seville, Spain",
+      "Casa_de_Pilatos": "Casa de Pilatos, Seville, Spain",
+      "Flamenco": "Casa de la Memoria, Seville, Spain",
+      "Zahara_de_la_Sierra": "Zahara de la Sierra, Cádiz, Spain",
+      "Puente_Nuevo": "Puente Nuevo, Ronda, Spain",
+      "Caminito_del_Rey": "El Caminito del Rey, Ardales, Málaga, Spain",
+      "Sierra_de_Grazalema_Natural_Park": "Setenil de las Bodegas, Cádiz, Spain",
+      "Alhambra": "Alhambra, Granada, Spain",
+      "Albaicín": "Mirador de San Nicolás, Granada, Spain",
+      "Alpujarras": "Pampaneira, Las Alpujarras, Granada, Spain",
+      "Málaga_Airport": "Málaga-Costa del Sol Airport (AGP), Spain"
+    };
+
+    function getGoogleMapsUrl(stop, meta) {
+      const q = (meta && meta.wiki && GMAPS_QUERIES[meta.wiki]) || stop.name;
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+    }
+
     let activePlanId = resolveInitialPlan();
     let state = loadState(activePlanId);
     let activeRegion = "all";
@@ -1732,7 +1791,7 @@
           const bookHtml = stop.bookAhead
             ? `<div style="margin-top:4px;font-size:0.72rem;font-weight:700;color:#c85a32;">BOOK AHEAD RECOMMENDED</div>`
             : "";
-          const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.name)}&query_place_id=&center=${stop.lat},${stop.lng}`;
+          const gmapsUrl = getGoogleMapsUrl(stop, meta);
           const wikiUrl = meta.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(meta.wiki)}` : null;
 
           marker.bindPopup(`
@@ -1742,7 +1801,7 @@
             <div class="popup-desc">${escapeHtml(meta.details || stop.desc)}</div>
             ${bookHtml}
             <div class="popup-links">
-              <a href="https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lng}" target="_blank" rel="noopener">Google Maps &rarr;</a>
+              <a href="${gmapsUrl}" target="_blank" rel="noopener">Google Maps &rarr;</a>
               ${wikiUrl ? `<a href="${wikiUrl}" target="_blank" rel="noopener">Wikipedia &rarr;</a>` : ""}
             </div>
           `, { maxWidth: 300, minWidth: 250 });
@@ -1963,6 +2022,7 @@
           if (stop.name.includes("Airport")) return;
           const meta = plan.stopWiki[stop.id] || {};
           const imgUrl = meta.wiki ? wikiPhotoCache[meta.wiki] : null;
+          const gmapsLink = getGoogleMapsUrl(stop, meta);
           const wikiLink = meta.wiki
             ? `https://en.wikipedia.org/wiki/${encodeURIComponent(meta.wiki)}`
             : null;
@@ -1986,7 +2046,10 @@
                 <p class="photo-desc">${escapeHtml(meta.details || stop.desc)}</p>
                 <div class="photo-footer">
                   <button class="btn" data-photo-focus-day="${d.day}" data-photo-focus-stop="${stop.id}">Show on Map</button>
-                  ${wikiLink ? `<a class="photo-link" href="${wikiLink}" target="_blank" rel="noopener">Wikipedia &rarr;</a>` : ""}
+                  <div style="display:flex;gap:10px;">
+                    <a class="photo-link" href="${gmapsLink}" target="_blank" rel="noopener">Google Maps &rarr;</a>
+                    ${wikiLink ? `<a class="photo-link" href="${wikiLink}" target="_blank" rel="noopener">Wikipedia &rarr;</a>` : ""}
+                  </div>
                 </div>
               </div>
             </article>
