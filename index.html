@@ -1731,30 +1731,6 @@
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
     }
 
-    let activePlanId = resolveInitialPlan();
-    let state = loadState(activePlanId);
-    let activeRegion = "all";
-    let selectedDay = null;
-    let openPopupStopId = null;
-    let isRebuildingMap = false;
-    let showDayOnly = false;
-    let activeTileIdx = 0;
-
-    function resolveInitialPlan() {
-      const params = new URLSearchParams(window.location.search);
-      const fromUrl = params.get("plan");
-      if (fromUrl && PLANS[fromUrl]) return fromUrl;
-      try {
-        const saved = localStorage.getItem(LAST_PLAN_KEY);
-        if (saved && PLANS[saved]) return saved;
-      } catch {}
-      return "madeira";
-    }
-
-    function currentPlan() {
-      return PLANS[activePlanId];
-    }
-
     const BUDGET_CATS = {
       flights:    { label: "Flights",       color: "#1b365d" },
       stays:      { label: "Accommodation", color: "#6d435a" },
@@ -1793,6 +1769,30 @@
         { id: "bc-6", cat: "activities", name: "PR1 Transfer, Permits, Sintra, Alcazar & Caminito", mode: "pp", amount: 360, paid: false }
       ]
     };
+
+    let activePlanId = resolveInitialPlan();
+    let state = loadState(activePlanId);
+    let activeRegion = "all";
+    let selectedDay = null;
+    let openPopupStopId = null;
+    let isRebuildingMap = false;
+    let showDayOnly = false;
+    let activeTileIdx = 0;
+
+    function resolveInitialPlan() {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get("plan");
+      if (fromUrl && PLANS[fromUrl]) return fromUrl;
+      try {
+        const saved = localStorage.getItem(LAST_PLAN_KEY);
+        if (saved && PLANS[saved]) return saved;
+      } catch {}
+      return "madeira";
+    }
+
+    function currentPlan() {
+      return PLANS[activePlanId];
+    }
 
     function defaultBudgetForPlan(planId) {
       return {
