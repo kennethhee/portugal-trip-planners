@@ -781,7 +781,7 @@
         id: "madeira",
         storageKey: "portugal_trip_planner_v3_nature",
         title: "Portugal & Madeira (14d)",
-        subtitle: "OPO -> Douro (3n) -> Porto/Geres (2n) -> Madeira (5n) -> Lisbon (3n)",
+        subtitle: "OPO -> Douro (3n) -> Porto/Geres (2n) -> Madeira (5n) -> Lisbon/Sintra/Obidos (3n)",
         zoomZones: [
           { label: "Mainland", filter: d => d.region !== "madeira" },
           { label: "Madeira",  filter: d => d.region === "madeira" }
@@ -790,7 +790,7 @@
           douro:   { label: "Douro Valley",    color: "#6d435a" },
           porto:   { label: "Porto / Geres",   color: "#3f6a58" },
           madeira: { label: "Madeira",         color: "#c85a32" },
-          lisbon:  { label: "Lisbon / Sintra", color: "#1b365d" }
+          lisbon:  { label: "Lisbon / Sintra / Obidos", color: "#1b365d" }
         },
         itinerary: [
           {
@@ -900,22 +900,22 @@
           },
           {
             day: 12, region: "lisbon", base: "Lisbon (Night 2/3)",
-            title: "Sintra Gardens & Relaxed Coast",
+            title: "Sintra Forests, Palaces & Wild Coast",
             transit: "40m train from Rossio to Sintra",
             stops: [
-              { id: "d12-s1", name: "Quinta da Regaleira & Sintra Forest", lat: 38.7963, lng: -9.3960, desc: "Shaded mossy gardens, grottos, and easy forest strolls (skip Pena Palace crowds).", bookAhead: true },
-              { id: "d12-s2", name: "Cabo da Roca Overlook", lat: 38.7804, lng: -9.4991, desc: "Easy cliffside viewpoint at Europe's westernmost point (optional short detour toward Praia da Ursa)." },
-              { id: "d12-s3", name: "Cascais Coastal Return", lat: 38.6979, lng: -9.4215, desc: "Relaxed seaside lunch/dinner, then direct coastal train back to Lisbon." }
+              { id: "d12-s1", name: "Quinta da Regaleira (Sintra)", lat: 38.7963, lng: -9.3960, desc: "Mossy botanical gardens, grottos, forest paths, and the spiral Initiation Well.", bookAhead: true },
+              { id: "d12-s2", name: "Pena Palace or Moorish Castle", lat: 38.7876, lng: -9.3906, desc: "Book first morning slot for Pena Palace, or walk the quieter stone ramparts of the Moorish Castle above the forest.", bookAhead: true },
+              { id: "d12-s3", name: "Cabo da Roca & Cascais Coast", lat: 38.7804, lng: -9.4991, desc: "Westernmost cliffs of mainland Europe, relaxed seaside dinner in Cascais, then coastal train back." }
             ]
           },
           {
             day: 13, region: "lisbon", base: "Lisbon (Night 3/3)",
-            title: "Belem Riverfront, Botanical Garden & Sunset",
-            transit: "Tram 15E / Walking",
+            title: "Obidos Walled Town & Chill Lisbon Sunset",
+            transit: "1h direct bus (Rapida Verde from Campo Grande) to Obidos",
             stops: [
-              { id: "d13-s1", name: "Belem Waterfront & Jeronimos", lat: 38.6979, lng: -9.2067, desc: "Morning river walk, Pasteis de Belem, and optional monastery visit.", bookAhead: true },
-              { id: "d13-s2", name: "Principe Real Botanical Garden", lat: 38.7163, lng: -9.1489, desc: "Shaded 19th-century botanical garden and quiet cafes." },
-              { id: "d13-s3", name: "Miradouro de Santa Catarina", lat: 38.7095, lng: -9.1477, desc: "Farewell sunset overlooking the river and 25 de Abril Bridge." }
+              { id: "d13-s1", name: "Obidos Medieval Walled Town", lat: 39.3606, lng: -9.1567, desc: "Easy morning half-day trip: cobblestone lanes, castle ramparts walk, bookshops, and cherry ginjinha." },
+              { id: "d13-s2", name: "Belem Waterfront & Jeronimos", lat: 38.6979, lng: -9.2067, desc: "Afternoon return to Lisbon for riverfront walk, Pasteis de Belem, and optional monastery cloisters.", bookAhead: true },
+              { id: "d13-s3", name: "Miradouro de Santa Catarina", lat: 38.7095, lng: -9.1477, desc: "Farewell sunset overlooking the Tagus and 25 de Abril Bridge." }
             ]
           },
           {
@@ -957,10 +957,10 @@
           "d11-s1": { wiki: "Lisbon_Airport", details: "Just 20 minutes by metro or taxi from central Lisbon, making the arrival from Madeira and final departure completely stress-free." },
           "d11-s2": { wiki: "Alfama", details: "Lisbon's oldest hillside quarter, a quiet maze of Moorish alleys, tile facades, and pine-shaded miradouros with traditional Fado houses." },
           "d12-s1": { wiki: "Quinta_da_Regaleira", details: "A romantic 19th-century UNESCO estate in Sintra's cool forested hills, famous for mossy botanical gardens, hidden grottoes, and the spiral stone Initiation Well." },
-          "d12-s2": { wiki: "Cabo_da_Roca", details: "Mainland Europe's westernmost headland — 140m granite cliffs and lighthouse overlooking the open Atlantic." },
-          "d12-s3": { wiki: "Cascais", details: "A breezy former royal fishing town at the end of the scenic Lisbon coastal rail line, ideal for a relaxed seafood dinner by the bay." },
-          "d13-s1": { wiki: "Jerónimos_Monastery", details: "16th-century UNESCO masterpiece of ornate Manueline limestone carving along the Tagus riverfront, steps from the original Pasteis de Belem." },
-          "d13-s2": { wiki: "Lisbon_Botanical_Garden", details: "A tranquil 19th-century hilltop botanical sanctuary tucked beside Principe Real's leafy plaza and independent cafes." },
+          "d12-s2": { wiki: "Pena_Palace", details: "Colorful hilltop Romanticist palace above Sintra's misty forests — book the first morning slot to beat crowds, or opt for the quieter Moorish Castle ramparts next door." },
+          "d12-s3": { wiki: "Cabo_da_Roca", details: "Mainland Europe's westernmost headland — 140m granite cliffs and lighthouse overlooking the Atlantic, paired with a breezy evening in Cascais." },
+          "d13-s1": { wiki: "Óbidos,_Portugal", details: "A compact, completely walled medieval hilltop town 1 hour north of Lisbon — flower-draped whitewashed lanes, walkable castle ramparts, independent bookshops, and cherry ginjinha." },
+          "d13-s2": { wiki: "Jerónimos_Monastery", details: "16th-century UNESCO masterpiece of ornate Manueline limestone carving along the Tagus riverfront, steps from the original Pasteis de Belem." },
           "d13-s3": { wiki: "25_de_Abril_Bridge", details: "A local sunset terrace in Lisbon's Bica/Santa Catarina quarter looking straight down the Tagus River toward the iconic red suspension bridge." },
           "d14-s1": { wiki: "Lisbon_Airport", details: "Easy 20-minute morning transfer from central Lisbon for your flight home." }
         },
@@ -971,7 +971,7 @@
           { id: "bk-douro-quinta", title: "Douro Valley Quinta Stay & Tastings", sub: "Days 1-3 — Book small family estates well ahead" },
           { id: "bk-gaia", title: "Gaia Port Cellar Tasting (Porto)", sub: "Day 5 — Reserve English tour slot" },
           { id: "bk-madeira-trails", title: "Madeira PR Trail Fees (SIMplifica)", sub: "Days 7 & 9 — ~EUR 3/person online permit for PR1 & PR9 (plus PR8 if doing Day 10 optional walk)" },
-          { id: "bk-regaleira", title: "Quinta da Regaleira (Sintra)", sub: "Day 12 — Timed entry ticket" },
+          { id: "bk-regaleira", title: "Quinta da Regaleira / Pena Palace (Sintra)", sub: "Day 12 — Timed entry slots" },
           { id: "bk-jeronimos", title: "Jeronimos Monastery (Lisbon, optional)", sub: "Day 13 — Timed entry if going inside" }
         ],
         stays: [
@@ -987,6 +987,7 @@
           { leg: "Madeira Trailheads (from Ponta do Sol)", car: "35-60m each way", alt: "Limited buses", rec: "Rental car" },
           { leg: "Madeira (FNC) -> Lisbon (LIS)", car: "N/A", alt: "1h 45m direct flight", rec: "Direct flight" },
           { leg: "Lisbon -> Sintra & Coast", car: "40m (tight parking)", alt: "40m CP Rossio train", rec: "Train" },
+          { leg: "Lisbon -> Obidos (Half-Day)", car: "1h 05m (A8)", alt: "1h 00m Rapida Verde bus", rec: "Direct bus (Campo Grande)" },
           { leg: "Lisbon -> Airport (LIS)", car: "15-20m taxi/Uber", alt: "25m Metro Red Line", rec: "Metro or Uber" }
         ],
         transitNotes: [
@@ -996,7 +997,7 @@
         landRoutes: [
           [[41.2481, -8.6814], [41.1631, -7.7897], [41.1897, -7.5476], [41.2102, -7.4285], [41.1897, -7.5476], [41.7244, -8.1289], [41.1456, -8.6109]],
           [[32.6979, -16.7745], [32.6808, -17.1046], [32.7355, -16.9287], [32.7589, -16.9424], [32.8087, -17.1419], [32.8679, -17.1705], [32.7836, -16.9056], [32.7434, -16.7010], [32.6979, -16.7745]],
-          [[38.7742, -9.1342], [38.7166, -9.1314], [38.7963, -9.3960], [38.7804, -9.4991], [38.6979, -9.4215], [38.7163, -9.1489]]
+          [[38.7742, -9.1342], [38.7166, -9.1314], [38.7963, -9.3960], [38.7804, -9.4991], [38.7166, -9.1314], [39.3606, -9.1567], [38.7166, -9.1314]]
         ],
         flightRoutes: [
           [[41.2481, -8.6814], [32.6979, -16.7745]],
@@ -1205,6 +1206,7 @@
           { leg: "OPO -> Douro Valley", car: "1h 30m (A4/N222)", alt: "2h 20m train", rec: "Car (for quintas)" },
           { leg: "Douro -> Obidos -> Lisbon", car: "3h 00m + 1h 05m", alt: "No direct train", rec: "Car, drop in Lisbon" },
           { leg: "Lisbon -> Sintra & Coast", car: "40m (tight parking)", alt: "40m CP Rossio train", rec: "Train" },
+          { leg: "Lisbon -> Obidos (Half-Day)", car: "1h 05m (A8)", alt: "1h 00m Rapida Verde bus", rec: "Direct bus (Campo Grande)" },
           { leg: "Lisbon (LIS) -> Seville (SVQ)", car: "4h 45m (cross-border fee)", alt: "1h 05m direct flight", rec: "Direct flight" },
           { leg: "Seville -> Zahara -> Ronda", car: "1h 45m scenic", alt: "2h 15m bus", rec: "Car (Days 10-14)" },
           { leg: "Ronda -> Caminito del Rey", car: "1h 00m", alt: "Limited transit", rec: "Car" },
