@@ -691,6 +691,173 @@
     .photo-link { color: var(--navy); text-decoration: none; font-weight: 600; }
     .photo-link:hover { text-decoration: underline; }
 
+    /* Budget View */
+    .budget-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .budget-ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .budget-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .budget-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .metric-box {
+      background: var(--surface-subtle);
+      border-radius: 8px;
+      padding: 9px 10px;
+    }
+
+    .metric-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .metric-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cat-bar {
+      display: flex;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      margin-bottom: 8px;
+    }
+
+    .cat-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .cat-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .budget-item {
+      display: grid;
+      grid-template-columns: 18px 1fr auto auto;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--surface-subtle);
+      font-size: 0.8rem;
+    }
+
+    .budget-item:last-child { border-bottom: none; }
+    .budget-item input[type="checkbox"] { accent-color: var(--sage); cursor: pointer; }
+    .budget-item.paid .budget-item-name { color: var(--sage); }
+
+    .budget-item-name {
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .budget-item-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .budget-amt-input {
+      width: 82px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #fcfbf9;
+      color: var(--text);
+    }
+
+    .budget-amt-input:focus { outline: none; border-color: var(--navy); background: #fff; }
+
+    .budget-row-total {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--navy);
+      min-width: 68px;
+      text-align: right;
+    }
+
+    .budget-del {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .budget-del:hover { color: var(--terracotta); }
+
+    .budget-add-form {
+      display: grid;
+      grid-template-columns: 1fr 90px 80px;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .budget-add-form input,
+    .budget-add-form select {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 7px;
+      font-size: 0.76rem;
+      background: #fcfbf9;
+    }
+
     @media (max-width: 920px) {
       .app { grid-template-columns: 1fr; grid-template-rows: 42vh 58vh; }
       .map-pane { grid-row: 1; height: 42vh; }
@@ -740,9 +907,10 @@
 
         <nav class="tabs" role="tablist">
           <button class="tab active" data-tab="itinerary">Itinerary</button>
-          <button class="tab" data-tab="photos">Photos &amp; Guide</button>
+          <button class="tab" data-tab="photos">Photos</button>
           <button class="tab" data-tab="bookings">Bookings</button>
           <button class="tab" data-tab="transit">Transit</button>
+          <button class="tab" data-tab="budget">Budget</button>
         </nav>
       </header>
 
@@ -753,6 +921,7 @@
         <section class="panel-view" id="view-photos"></section>
         <section class="panel-view" id="view-bookings"></section>
         <section class="panel-view" id="view-transit"></section>
+        <section class="panel-view" id="view-budget"></section>
       </main>
     </aside>
 
@@ -1586,17 +1755,76 @@
       return PLANS[activePlanId];
     }
 
-    function defaultState() {
-      return { checkedStops: {}, checkedBookings: {}, dayNotes: {}, stays: {} };
+    const BUDGET_CATS = {
+      flights:    { label: "Flights",       color: "#1b365d" },
+      stays:      { label: "Accommodation", color: "#6d435a" },
+      transport:  { label: "Car & Transit", color: "#c85a32" },
+      food:       { label: "Food & Wine",   color: "#b87d1e" },
+      activities: { label: "Activities",    color: "#3f6a58" }
+    };
+
+    const AUD_PER_EUR = 1.66;
+
+    const BUDGET_DEFAULTS = {
+      madeira: [
+        { id: "bm-1", cat: "flights",    name: "Long-haul Return (SYD <-> LIS, Qatar 1-stop)", mode: "pp",    amount: 1975, paid: false },
+        { id: "bm-2", cat: "flights",    name: "Domestic Flights (OPO -> FNC & FNC -> LIS)",    mode: "pp",    amount: 320,  paid: false },
+        { id: "bm-3", cat: "stays",      name: "Accommodation (13 nights, 2 rooms / villa)",    mode: "total", amount: 7200, paid: false },
+        { id: "bm-4", cat: "transport",  name: "Car Rentals (Mainland 4d + Madeira 5d)",        mode: "total", amount: 950,  paid: false },
+        { id: "bm-5", cat: "transport",  name: "Fuel / EV Charging, Tolls & Sintra Trains",     mode: "total", amount: 420,  paid: false },
+        { id: "bm-6", cat: "food",       name: "Food, Coffee & Douro/Port Tastings (~14d)",     mode: "pp",    amount: 1250, paid: false },
+        { id: "bm-7", cat: "activities", name: "PR1 Transfer, SIMplifica Permits, Sintra & Boat", mode: "pp",  amount: 260,  paid: false }
+      ],
+      spain: [
+        { id: "bs-1", cat: "flights",    name: "Long-haul Return (SYD -> LIS / AGP or CDG)",    mode: "pp",    amount: 1975, paid: false },
+        { id: "bs-2", cat: "flights",    name: "Regional Flight (OPO -> SVQ, skip if driving)", mode: "pp",    amount: 150,  paid: false },
+        { id: "bs-3", cat: "stays",      name: "Accommodation (13 nights, 2 rooms / boutique)", mode: "total", amount: 7400, paid: false },
+        { id: "bs-4", cat: "transport",  name: "Rental Car (SUV/EV + Spain Cross-Border & Tolls)", mode: "total", amount: 1550, paid: false },
+        { id: "bs-5", cat: "transport",  name: "Fuel / EV Charging & City Garages",             mode: "total", amount: 520,  paid: false },
+        { id: "bs-6", cat: "food",       name: "Food, Tapas & Douro Wine Tastings (~14d)",      mode: "pp",    amount: 1250, paid: false },
+        { id: "bs-7", cat: "activities", name: "Alhambra, Alcazar, Caminito del Rey & Sintra",  mode: "pp",    amount: 280,  paid: false }
+      ],
+      combined: [
+        { id: "bc-1", cat: "flights",    name: "Long-haul Return (SYD -> LIS / AGP or CDG)",    mode: "pp",    amount: 1975, paid: false },
+        { id: "bc-2", cat: "flights",    name: "Regional Flights (OPO -> FNC & FNC -> SVQ)",    mode: "pp",    amount: 420,  paid: false },
+        { id: "bc-3", cat: "stays",      name: "Accommodation (17 nights, 2 rooms / villa)",    mode: "total", amount: 9400, paid: false },
+        { id: "bc-4", cat: "transport",  name: "3 Short Car Rentals + Tolls & Fuel/Charging",   mode: "total", amount: 1650, paid: false },
+        { id: "bc-5", cat: "food",       name: "Food, Tapas & Douro/Port Tastings (~18d)",      mode: "pp",    amount: 1600, paid: false },
+        { id: "bc-6", cat: "activities", name: "PR1 Transfer, Permits, Sintra, Alcazar & Caminito", mode: "pp", amount: 360, paid: false }
+      ]
+    };
+
+    function defaultBudgetForPlan(planId) {
+      return {
+        travelers: 4,
+        currency: "AUD",
+        items: BUDGET_DEFAULTS[planId].map(x => ({ ...x }))
+      };
+    }
+
+    function defaultState(planId) {
+      return {
+        checkedStops: {},
+        checkedBookings: {},
+        dayNotes: {},
+        stays: {},
+        budget: defaultBudgetForPlan(planId || activePlanId)
+      };
     }
 
     function loadState(planId) {
       try {
         const raw = localStorage.getItem(PLANS[planId].storageKey);
-        if (!raw) return defaultState();
-        return Object.assign(defaultState(), JSON.parse(raw));
+        if (!raw) return defaultState(planId);
+        const parsed = JSON.parse(raw);
+        const base = defaultState(planId);
+        const merged = Object.assign(base, parsed);
+        if (!merged.budget || !Array.isArray(merged.budget.items)) {
+          merged.budget = defaultBudgetForPlan(planId);
+        }
+        return merged;
       } catch {
-        return defaultState();
+        return defaultState(planId);
       }
     }
 
@@ -1723,6 +1951,7 @@
       renderPhotos();
       renderBookings();
       renderTransit();
+      renderBudget();
       renderMap();
       fitBoundsForDays(plan.itinerary);
       fetchWikiPhotosForPlan(planId);
@@ -2155,6 +2384,187 @@
       `;
     }
 
+    function fmtMoney(audVal, currency) {
+      const val = currency === "EUR" ? audVal / AUD_PER_EUR : audVal;
+      const sym = currency === "EUR" ? "EUR " : "A$";
+      return `${sym}${Math.round(val).toLocaleString("en-AU")}`;
+    }
+
+    function renderBudget() {
+      const plan = currentPlan();
+      const container = document.getElementById("view-budget");
+      const b = state.budget || defaultBudgetForPlan(plan.id);
+      const travelers = Math.max(1, Number(b.travelers) || 4);
+      const currency = b.currency || "AUD";
+      const days = plan.itinerary.length;
+
+      let grandTotal = 0;
+      let paidTotal = 0;
+      const catTotals = {};
+      Object.keys(BUDGET_CATS).forEach(k => { catTotals[k] = 0; });
+
+      b.items.forEach(item => {
+        const amt = Math.max(0, Number(item.amount) || 0);
+        const rowTotal = item.mode === "pp" ? amt * travelers : amt;
+        grandTotal += rowTotal;
+        if (item.paid) paidTotal += rowTotal;
+        if (catTotals[item.cat] !== undefined) catTotals[item.cat] += rowTotal;
+      });
+
+      const perPerson = grandTotal / travelers;
+      const perPersonDay = perPerson / days;
+
+      const barSegs = Object.entries(BUDGET_CATS).map(([k, cfg]) => {
+        const pct = grandTotal > 0 ? (catTotals[k] / grandTotal) * 100 : 0;
+        return pct > 0 ? `<div style="width:${pct.toFixed(1)}%;background:${cfg.color};" title="${cfg.label}: ${fmtMoney(catTotals[k], currency)}"></div>` : "";
+      }).join("");
+
+      const legendHtml = Object.entries(BUDGET_CATS).map(([k, cfg]) => `
+        <span class="cat-legend-item">
+          <span class="dot" style="background:${cfg.color}"></span>
+          <span>${cfg.label}: <strong>${fmtMoney(catTotals[k], currency)}</strong></span>
+        </span>
+      `).join("");
+
+      const rowsHtml = b.items.map((item, idx) => {
+        const amt = Math.max(0, Number(item.amount) || 0);
+        const rowTotal = item.mode === "pp" ? amt * travelers : amt;
+        const catCfg = BUDGET_CATS[item.cat] || { label: item.cat, color: "#5b6472" };
+        return `
+          <div class="budget-item ${item.paid ? "paid" : ""}">
+            <input type="checkbox" ${item.paid ? "checked" : ""} data-bg-paid="${idx}" title="Mark booked / paid" />
+            <div>
+              <div class="budget-item-name">${escapeHtml(item.name)}</div>
+              <div class="budget-item-meta">
+                <span class="dot" style="background:${catCfg.color};width:6px;height:6px;margin-right:4px;"></span>${catCfg.label} &middot; ${item.mode === "pp" ? `Per person (&times;${travelers})` : "Shared total"}
+              </div>
+            </div>
+            <input class="budget-amt-input" type="number" min="0" step="10" value="${amt}" data-bg-amt="${idx}" title="Base amount in AUD (${item.mode === "pp" ? "per person" : "shared total"})" />
+            <div style="display:flex;align-items:center;gap:4px;">
+              <span class="budget-row-total">${fmtMoney(rowTotal, currency)}</span>
+              <button class="budget-del" data-bg-del="${idx}" title="Remove item">&times;</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="section-card">
+          <div class="budget-controls">
+            <div class="budget-ctrl-group">
+              <label for="bgTravelers">Travelers</label>
+              <select class="budget-select" id="bgTravelers">
+                ${[1, 2, 3, 4, 5, 6, 8].map(n => `<option value="${n}" ${n === travelers ? "selected" : ""}>${n} ${n === 1 ? "adult" : "adults"}</option>`).join("")}
+              </select>
+            </div>
+            <div class="budget-ctrl-group">
+              <label for="bgCurrency">Display</label>
+              <select class="budget-select" id="bgCurrency">
+                <option value="AUD" ${currency === "AUD" ? "selected" : ""}>AUD (A$)</option>
+                <option value="EUR" ${currency === "EUR" ? "selected" : ""}>EUR (1 EUR = ${AUD_PER_EUR} AUD)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="budget-metrics">
+            <div class="metric-box">
+              <div class="metric-label">Group Total</div>
+              <div class="metric-val">${fmtMoney(grandTotal, currency)}</div>
+              <div class="metric-sub">Paid: ${fmtMoney(paidTotal, currency)}</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Per Person</div>
+              <div class="metric-val">${fmtMoney(perPerson, currency)}</div>
+              <div class="metric-sub">${travelers} travelers</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Per Person / Day</div>
+              <div class="metric-val">${fmtMoney(perPersonDay, currency)}</div>
+              <div class="metric-sub">${days} days</div>
+            </div>
+          </div>
+
+          <div class="cat-bar">${barSegs}</div>
+          <div class="cat-legend">${legendHtml}</div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">
+            <span>Line Items (Edit amounts in AUD)</span>
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);">Check = Booked/Paid</span>
+          </div>
+          ${rowsHtml}
+
+          <div class="budget-add-form">
+            <input type="text" id="bgNewName" placeholder="Add item (e.g. Travel insurance)" />
+            <select id="bgNewMode">
+              <option value="pp">Per person</option>
+              <option value="total">Shared</option>
+            </select>
+            <input type="number" id="bgNewAmt" min="0" step="10" placeholder="A$" />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <select id="bgNewCat" class="budget-select">
+              ${Object.entries(BUDGET_CATS).map(([k, c]) => `<option value="${k}">${c.label}</option>`).join("")}
+            </select>
+            <button class="btn" id="btnAddBudgetItem">+ Add Line Item</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("bgTravelers").addEventListener("change", e => {
+        state.budget.travelers = Number(e.target.value);
+        saveState();
+        renderBudget();
+      });
+
+      document.getElementById("bgCurrency").addEventListener("change", e => {
+        state.budget.currency = e.target.value;
+        saveState();
+        renderBudget();
+      });
+
+      container.querySelectorAll("[data-bg-paid]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.budget.items[Number(cb.dataset.bgPaid)].paid = cb.checked;
+          saveState();
+          renderBudget();
+        });
+      });
+
+      container.querySelectorAll("[data-bg-amt]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          state.budget.items[Number(inp.dataset.bgAmt)].amount = Math.max(0, Number(inp.value) || 0);
+          saveState();
+          renderBudget();
+        });
+      });
+
+      container.querySelectorAll("[data-bg-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.budget.items.splice(Number(btn.dataset.bgDel), 1);
+          saveState();
+          renderBudget();
+        });
+      });
+
+      document.getElementById("btnAddBudgetItem").addEventListener("click", () => {
+        const name = document.getElementById("bgNewName").value.trim();
+        const amt = Math.max(0, Number(document.getElementById("bgNewAmt").value) || 0);
+        if (!name) return;
+        state.budget.items.push({
+          id: "custom-" + Date.now(),
+          cat: document.getElementById("bgNewCat").value,
+          name,
+          mode: document.getElementById("bgNewMode").value,
+          amount: amt,
+          paid: false
+        });
+        saveState();
+        renderBudget();
+      });
+    }
+
     // Plan Switcher
     document.querySelectorAll(".plan-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -2233,11 +2643,12 @@
     });
 
     document.getElementById("btnReset").addEventListener("click", () => {
-      if (!confirm(`Reset all checkboxes, hotel entries, and personal notes for ${currentPlan().title}?`)) return;
-      state = defaultState();
+      if (!confirm(`Reset all checkboxes, hotel entries, budget edits, and notes for ${currentPlan().title}?`)) return;
+      state = defaultState(activePlanId);
       saveState();
       renderItinerary();
       renderBookings();
+      renderBudget();
     });
 
     function escapeHtml(str) {
